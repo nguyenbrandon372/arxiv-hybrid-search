@@ -1,0 +1,1306 @@
+{
+  "evaluated_at": "2026-11-30T14:22:15.537810+00:00",
+  "queries_path": "eval\\queries.jsonl",
+  "corpus": {
+    "documents": 30,
+    "chunks": 83
+  },
+  "config": {
+    "ks": [
+      5,
+      10
+    ],
+    "candidate_k": 50,
+    "rrf_k": 60,
+    "vec_weight": 1.0,
+    "fts_weight": 1.0,
+    "ef_search": 64,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+  },
+  "reports": [
+    {
+      "mode": "fts",
+      "query_count": 15,
+      "metrics": {
+        "hit@5": 0.4,
+        "recall@5": 0.35,
+        "mrr@5": 0.4,
+        "ndcg@5": 0.3626,
+        "hit@10": 0.4,
+        "recall@10": 0.35,
+        "mrr@10": 0.4,
+        "ndcg@10": 0.3626
+      },
+      "latency_ms": {
+        "mean": 27.62,
+        "p50": 29.98,
+        "p95": 42.01
+      },
+      "details": [
+        {
+          "query_id": "q01",
+          "query": "Jev zero-shot document reranking reproducibility",
+          "retrieved_ids": [
+            "2611.37664"
+          ],
+          "relevant": {
+            "2611.37664": 2
+          },
+          "latency_ms": 45.57,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q02",
+          "query": "PocketRL reinforcement learning on single RTX 5090",
+          "retrieved_ids": [
+            "2611.37942"
+          ],
+          "relevant": {
+            "2611.37942": 2
+          },
+          "latency_ms": 31.06,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q03",
+          "query": "CiPAL probabilistic learning algebraic constraints",
+          "retrieved_ids": [
+            "2611.37861"
+          ],
+          "relevant": {
+            "2611.37861": 2
+          },
+          "latency_ms": 29.98,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q04",
+          "query": "Sat3D-Bench 3D urban scene from single satellite image",
+          "retrieved_ids": [
+            "2611.37929"
+          ],
+          "relevant": {
+            "2611.37929": 2
+          },
+          "latency_ms": 29.98,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q05",
+          "query": "preventing cyberattacks with real-time neural activation monitoring",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.37857": 2
+          },
+          "latency_ms": 30.56,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q06",
+          "query": "verifying precomputed RAG embeddings on edge NPU hardware",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.37400": 2
+          },
+          "latency_ms": 38.38,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q07",
+          "query": "editing neural network parameters directly without gradient descent",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.37936": 2
+          },
+          "latency_ms": 14.83,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q08",
+          "query": "clinical AI assistant tracking intensive care patient records over time",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.37906": 2
+          },
+          "latency_ms": 40.48,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q09",
+          "query": "reshaping language model failures against red-teaming jailbreaks using honeypots",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.37917": 2
+          },
+          "latency_ms": 30.08,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q10",
+          "query": "prioritizing hyperlinks in GitHub pull request code reviews",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.36967": 2
+          },
+          "latency_ms": 29.81,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q11",
+          "query": "multimodal key information extraction from visually rich screenshots",
+          "retrieved_ids": [
+            "2611.37351"
+          ],
+          "relevant": {
+            "2611.37351": 2
+          },
+          "latency_ms": 16.54,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q12",
+          "query": "vision-language-action world models for humanoid and robot manipulation",
+          "retrieved_ids": [
+            "2611.37854"
+          ],
+          "relevant": {
+            "2611.37948": 2,
+            "2611.37854": 2,
+            "2611.37870": 2,
+            "2611.37941": 1
+          },
+          "latency_ms": 15.08,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.25,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.4397,
+            "hit@10": 1.0,
+            "recall@10": 0.25,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.4397
+          }
+        },
+        {
+          "query_id": "q13",
+          "query": "LLM agents delegating tool calls and navigating knowledge graphs",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.37204": 2,
+            "2611.37957": 2
+          },
+          "latency_ms": 14.05,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q14",
+          "query": "sparse attention positional encoding and grokking dynamics in transformers",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.37952": 2,
+            "2611.37934": 2,
+            "2611.37938": 1
+          },
+          "latency_ms": 15.16,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q15",
+          "query": "online learning under stochastic requests abstention and conformal calibration",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.37867": 2,
+            "2611.37947": 2,
+            "2611.37953": 2
+          },
+          "latency_ms": 32.81,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "mode": "vector",
+      "query_count": 15,
+      "metrics": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9972,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9972
+      },
+      "latency_ms": {
+        "mean": 49.76,
+        "p50": 49.04,
+        "p95": 62.46
+      },
+      "details": [
+        {
+          "query_id": "q01",
+          "query": "Jev zero-shot document reranking reproducibility",
+          "retrieved_ids": [
+            "2611.37664",
+            "2611.36967",
+            "2611.37204",
+            "2611.37400",
+            "2611.37881",
+            "2611.37351",
+            "2611.37947",
+            "2611.37952",
+            "2611.37867",
+            "2611.37936"
+          ],
+          "relevant": {
+            "2611.37664": 2
+          },
+          "latency_ms": 40.79,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q02",
+          "query": "PocketRL reinforcement learning on single RTX 5090",
+          "retrieved_ids": [
+            "2611.37942",
+            "2611.37870",
+            "2611.37882",
+            "2611.37854",
+            "2611.37876",
+            "2611.37941",
+            "2611.37906",
+            "2611.37948",
+            "2611.37884",
+            "2611.37955"
+          ],
+          "relevant": {
+            "2611.37942": 2
+          },
+          "latency_ms": 47.28,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q03",
+          "query": "CiPAL probabilistic learning algebraic constraints",
+          "retrieved_ids": [
+            "2611.37861",
+            "2611.37947",
+            "2611.37867",
+            "2611.37955",
+            "2611.37884",
+            "2611.37882",
+            "2611.37204",
+            "2611.37953",
+            "2611.37899",
+            "2611.37870"
+          ],
+          "relevant": {
+            "2611.37861": 2
+          },
+          "latency_ms": 45.69,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q04",
+          "query": "Sat3D-Bench 3D urban scene from single satellite image",
+          "retrieved_ids": [
+            "2611.37929",
+            "2611.37876",
+            "2611.37905",
+            "2611.37861",
+            "2611.37948",
+            "2611.37955",
+            "2611.37870",
+            "2611.37953",
+            "2611.37854",
+            "2611.37941"
+          ],
+          "relevant": {
+            "2611.37929": 2
+          },
+          "latency_ms": 49.04,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q05",
+          "query": "preventing cyberattacks with real-time neural activation monitoring",
+          "retrieved_ids": [
+            "2611.37857",
+            "2611.37917",
+            "2611.37936",
+            "2611.37934",
+            "2611.37947",
+            "2611.37938",
+            "2611.37400",
+            "2611.37957",
+            "2611.37870",
+            "2611.37906"
+          ],
+          "relevant": {
+            "2611.37857": 2
+          },
+          "latency_ms": 59.7,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q06",
+          "query": "verifying precomputed RAG embeddings on edge NPU hardware",
+          "retrieved_ids": [
+            "2611.37400",
+            "2611.37952",
+            "2611.37899",
+            "2611.37936",
+            "2611.37929",
+            "2611.37942",
+            "2611.37857",
+            "2611.37664",
+            "2611.37947",
+            "2611.36967"
+          ],
+          "relevant": {
+            "2611.37400": 2
+          },
+          "latency_ms": 65.04,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q07",
+          "query": "editing neural network parameters directly without gradient descent",
+          "retrieved_ids": [
+            "2611.37936",
+            "2611.37948",
+            "2611.37942",
+            "2611.37861",
+            "2611.37884",
+            "2611.37947",
+            "2611.37870",
+            "2611.37938",
+            "2611.37882",
+            "2611.37952"
+          ],
+          "relevant": {
+            "2611.37936": 2
+          },
+          "latency_ms": 57.87,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q08",
+          "query": "clinical AI assistant tracking intensive care patient records over time",
+          "retrieved_ids": [
+            "2611.37906",
+            "2611.37857",
+            "2611.37876",
+            "2611.37952",
+            "2611.37204",
+            "2611.37948",
+            "2611.37936",
+            "2611.37955",
+            "2611.37938",
+            "2611.37884"
+          ],
+          "relevant": {
+            "2611.37906": 2
+          },
+          "latency_ms": 61.33,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q09",
+          "query": "reshaping language model failures against red-teaming jailbreaks using honeypots",
+          "retrieved_ids": [
+            "2611.37917",
+            "2611.37857",
+            "2611.37664",
+            "2611.37957",
+            "2611.37936",
+            "2611.37400",
+            "2611.37942",
+            "2611.37881",
+            "2611.37947",
+            "2611.37934"
+          ],
+          "relevant": {
+            "2611.37917": 2
+          },
+          "latency_ms": 34.87,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q10",
+          "query": "prioritizing hyperlinks in GitHub pull request code reviews",
+          "retrieved_ids": [
+            "2611.36967",
+            "2611.37664",
+            "2611.37936",
+            "2611.37957",
+            "2611.37204",
+            "2611.37952",
+            "2611.37917",
+            "2611.37881",
+            "2611.37400",
+            "2611.37857"
+          ],
+          "relevant": {
+            "2611.36967": 2
+          },
+          "latency_ms": 51.8,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q11",
+          "query": "multimodal key information extraction from visually rich screenshots",
+          "retrieved_ids": [
+            "2611.37351",
+            "2611.37952",
+            "2611.36967",
+            "2611.37204",
+            "2611.37934",
+            "2611.37948",
+            "2611.37929",
+            "2611.37664",
+            "2611.37899",
+            "2611.37905"
+          ],
+          "relevant": {
+            "2611.37351": 2
+          },
+          "latency_ms": 39.82,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q12",
+          "query": "vision-language-action world models for humanoid and robot manipulation",
+          "retrieved_ids": [
+            "2611.37948",
+            "2611.37854",
+            "2611.37941",
+            "2611.37870",
+            "2611.37955",
+            "2611.37882",
+            "2611.37876",
+            "2611.37881",
+            "2611.37942",
+            "2611.37351"
+          ],
+          "relevant": {
+            "2611.37948": 2,
+            "2611.37854": 2,
+            "2611.37870": 2,
+            "2611.37941": 1
+          },
+          "latency_ms": 61.36,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.9797,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9797
+          }
+        },
+        {
+          "query_id": "q13",
+          "query": "LLM agents delegating tool calls and navigating knowledge graphs",
+          "retrieved_ids": [
+            "2611.37204",
+            "2611.37957",
+            "2611.37917",
+            "2611.37936",
+            "2611.37857",
+            "2611.37955",
+            "2611.37941",
+            "2611.37948",
+            "2611.36967",
+            "2611.37906"
+          ],
+          "relevant": {
+            "2611.37204": 2,
+            "2611.37957": 2
+          },
+          "latency_ms": 56.45,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q14",
+          "query": "sparse attention positional encoding and grokking dynamics in transformers",
+          "retrieved_ids": [
+            "2611.37934",
+            "2611.37952",
+            "2611.37870",
+            "2611.37948",
+            "2611.37938",
+            "2611.37882",
+            "2611.37899",
+            "2611.37876",
+            "2611.37942",
+            "2611.37351"
+          ],
+          "relevant": {
+            "2611.37952": 2,
+            "2611.37934": 2,
+            "2611.37938": 1
+          },
+          "latency_ms": 40.19,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.979,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.979
+          }
+        },
+        {
+          "query_id": "q15",
+          "query": "online learning under stochastic requests abstention and conformal calibration",
+          "retrieved_ids": [
+            "2611.37867",
+            "2611.37947",
+            "2611.37953",
+            "2611.37882",
+            "2611.37861",
+            "2611.37870",
+            "2611.37884",
+            "2611.37204",
+            "2611.37955",
+            "2611.37938"
+          ],
+          "relevant": {
+            "2611.37867": 2,
+            "2611.37947": 2,
+            "2611.37953": 2
+          },
+          "latency_ms": 35.11,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_count": 15,
+      "metrics": {
+        "hit@5": 1.0,
+        "recall@5": 1.0,
+        "mrr@5": 1.0,
+        "ndcg@5": 0.9972,
+        "hit@10": 1.0,
+        "recall@10": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9972
+      },
+      "latency_ms": {
+        "mean": 49.75,
+        "p50": 54.24,
+        "p95": 62.02
+      },
+      "details": [
+        {
+          "query_id": "q01",
+          "query": "Jev zero-shot document reranking reproducibility",
+          "retrieved_ids": [
+            "2611.37664",
+            "2611.36967",
+            "2611.37204",
+            "2611.37400",
+            "2611.37881",
+            "2611.37351",
+            "2611.37947",
+            "2611.37952",
+            "2611.37867",
+            "2611.37936"
+          ],
+          "relevant": {
+            "2611.37664": 2
+          },
+          "latency_ms": 56.26,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q02",
+          "query": "PocketRL reinforcement learning on single RTX 5090",
+          "retrieved_ids": [
+            "2611.37942",
+            "2611.37870",
+            "2611.37882",
+            "2611.37854",
+            "2611.37876",
+            "2611.37941",
+            "2611.37906",
+            "2611.37948",
+            "2611.37884",
+            "2611.37955"
+          ],
+          "relevant": {
+            "2611.37942": 2
+          },
+          "latency_ms": 55.67,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q03",
+          "query": "CiPAL probabilistic learning algebraic constraints",
+          "retrieved_ids": [
+            "2611.37861",
+            "2611.37947",
+            "2611.37867",
+            "2611.37955",
+            "2611.37884",
+            "2611.37882",
+            "2611.37204",
+            "2611.37953",
+            "2611.37899",
+            "2611.37870"
+          ],
+          "relevant": {
+            "2611.37861": 2
+          },
+          "latency_ms": 39.83,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q04",
+          "query": "Sat3D-Bench 3D urban scene from single satellite image",
+          "retrieved_ids": [
+            "2611.37929",
+            "2611.37876",
+            "2611.37905",
+            "2611.37861",
+            "2611.37948",
+            "2611.37955",
+            "2611.37870",
+            "2611.37953",
+            "2611.37854",
+            "2611.37941"
+          ],
+          "relevant": {
+            "2611.37929": 2
+          },
+          "latency_ms": 40.18,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q05",
+          "query": "preventing cyberattacks with real-time neural activation monitoring",
+          "retrieved_ids": [
+            "2611.37857",
+            "2611.37917",
+            "2611.37936",
+            "2611.37934",
+            "2611.37947",
+            "2611.37938",
+            "2611.37400",
+            "2611.37957",
+            "2611.37870",
+            "2611.37906"
+          ],
+          "relevant": {
+            "2611.37857": 2
+          },
+          "latency_ms": 56.89,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q06",
+          "query": "verifying precomputed RAG embeddings on edge NPU hardware",
+          "retrieved_ids": [
+            "2611.37400",
+            "2611.37952",
+            "2611.37899",
+            "2611.37936",
+            "2611.37929",
+            "2611.37942",
+            "2611.37857",
+            "2611.37664",
+            "2611.37947",
+            "2611.36967"
+          ],
+          "relevant": {
+            "2611.37400": 2
+          },
+          "latency_ms": 62.3,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q07",
+          "query": "editing neural network parameters directly without gradient descent",
+          "retrieved_ids": [
+            "2611.37936",
+            "2611.37948",
+            "2611.37942",
+            "2611.37861",
+            "2611.37884",
+            "2611.37947",
+            "2611.37870",
+            "2611.37938",
+            "2611.37882",
+            "2611.37952"
+          ],
+          "relevant": {
+            "2611.37936": 2
+          },
+          "latency_ms": 61.89,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q08",
+          "query": "clinical AI assistant tracking intensive care patient records over time",
+          "retrieved_ids": [
+            "2611.37906",
+            "2611.37857",
+            "2611.37876",
+            "2611.37952",
+            "2611.37204",
+            "2611.37948",
+            "2611.37936",
+            "2611.37955",
+            "2611.37938",
+            "2611.37884"
+          ],
+          "relevant": {
+            "2611.37906": 2
+          },
+          "latency_ms": 37.1,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q09",
+          "query": "reshaping language model failures against red-teaming jailbreaks using honeypots",
+          "retrieved_ids": [
+            "2611.37917",
+            "2611.37857",
+            "2611.37664",
+            "2611.37957",
+            "2611.37936",
+            "2611.37400",
+            "2611.37942",
+            "2611.37881",
+            "2611.37947",
+            "2611.37934"
+          ],
+          "relevant": {
+            "2611.37917": 2
+          },
+          "latency_ms": 40.51,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q10",
+          "query": "prioritizing hyperlinks in GitHub pull request code reviews",
+          "retrieved_ids": [
+            "2611.36967",
+            "2611.37664",
+            "2611.37936",
+            "2611.37957",
+            "2611.37204",
+            "2611.37952",
+            "2611.37917",
+            "2611.37881",
+            "2611.37400",
+            "2611.37857"
+          ],
+          "relevant": {
+            "2611.36967": 2
+          },
+          "latency_ms": 58.69,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q11",
+          "query": "multimodal key information extraction from visually rich screenshots",
+          "retrieved_ids": [
+            "2611.37351",
+            "2611.37952",
+            "2611.36967",
+            "2611.37204",
+            "2611.37934",
+            "2611.37948",
+            "2611.37929",
+            "2611.37664",
+            "2611.37899",
+            "2611.37905"
+          ],
+          "relevant": {
+            "2611.37351": 2
+          },
+          "latency_ms": 35.32,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q12",
+          "query": "vision-language-action world models for humanoid and robot manipulation",
+          "retrieved_ids": [
+            "2611.37854",
+            "2611.37948",
+            "2611.37941",
+            "2611.37870",
+            "2611.37955",
+            "2611.37882",
+            "2611.37876",
+            "2611.37881",
+            "2611.37942",
+            "2611.37351"
+          ],
+          "relevant": {
+            "2611.37948": 2,
+            "2611.37854": 2,
+            "2611.37870": 2,
+            "2611.37941": 1
+          },
+          "latency_ms": 54.24,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.9797,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9797
+          }
+        },
+        {
+          "query_id": "q13",
+          "query": "LLM agents delegating tool calls and navigating knowledge graphs",
+          "retrieved_ids": [
+            "2611.37204",
+            "2611.37957",
+            "2611.37917",
+            "2611.37936",
+            "2611.37857",
+            "2611.37955",
+            "2611.37941",
+            "2611.37948",
+            "2611.36967",
+            "2611.37906"
+          ],
+          "relevant": {
+            "2611.37204": 2,
+            "2611.37957": 2
+          },
+          "latency_ms": 48.56,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q14",
+          "query": "sparse attention positional encoding and grokking dynamics in transformers",
+          "retrieved_ids": [
+            "2611.37934",
+            "2611.37952",
+            "2611.37870",
+            "2611.37948",
+            "2611.37938",
+            "2611.37882",
+            "2611.37899",
+            "2611.37876",
+            "2611.37942",
+            "2611.37351"
+          ],
+          "relevant": {
+            "2611.37952": 2,
+            "2611.37934": 2,
+            "2611.37938": 1
+          },
+          "latency_ms": 60.21,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.979,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.979
+          }
+        },
+        {
+          "query_id": "q15",
+          "query": "online learning under stochastic requests abstention and conformal calibration",
+          "retrieved_ids": [
+            "2611.37867",
+            "2611.37947",
+            "2611.37953",
+            "2611.37882",
+            "2611.37861",
+            "2611.37870",
+            "2611.37884",
+            "2611.37204",
+            "2611.37955",
+            "2611.37938"
+          ],
+          "relevant": {
+            "2611.37867": 2,
+            "2611.37947": 2,
+            "2611.37953": 2
+          },
+          "latency_ms": 38.57,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

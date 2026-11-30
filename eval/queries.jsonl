@@ -1,0 +1,15 @@
+{"query_id": "q01", "query": "Jev zero-shot document reranking reproducibility", "relevant": {"2611.37664": 2}, "category": "lexical", "notes": "Exact model name + IR reranking task"}
+{"query_id": "q02", "query": "PocketRL reinforcement learning on single RTX 5090", "relevant": {"2611.37942": 2}, "category": "lexical", "notes": "Exact method name + hardware constraint"}
+{"query_id": "q03", "query": "CiPAL probabilistic learning algebraic constraints", "relevant": {"2611.37861": 2}, "category": "lexical", "notes": "Exact acronym + constraint learning"}
+{"query_id": "q04", "query": "Sat3D-Bench 3D urban scene from single satellite image", "relevant": {"2611.37929": 2}, "category": "lexical", "notes": "Exact benchmark name"}
+{"query_id": "q05", "query": "preventing cyberattacks with real-time neural activation monitoring", "relevant": {"2611.37857": 2}, "category": "semantic", "notes": "Paraphrased misuse detection via activations"}
+{"query_id": "q06", "query": "verifying precomputed RAG embeddings on edge NPU hardware", "relevant": {"2611.37400": 2}, "category": "hybrid", "notes": "Hardware + offline RAG verification"}
+{"query_id": "q07", "query": "editing neural network parameters directly without gradient descent", "relevant": {"2611.37936": 2}, "category": "semantic", "notes": "Paraphrased weight-space debugging"}
+{"query_id": "q08", "query": "clinical AI assistant tracking intensive care patient records over time", "relevant": {"2611.37906": 2}, "category": "semantic", "notes": "Paraphrased longitudinal ICU agent"}
+{"query_id": "q09", "query": "reshaping language model failures against red-teaming jailbreaks using honeypots", "relevant": {"2611.37917": 2}, "category": "hybrid", "notes": "Adversarial robustness + honeypot keyword"}
+{"query_id": "q10", "query": "prioritizing hyperlinks in GitHub pull request code reviews", "relevant": {"2611.36967": 2}, "category": "semantic", "notes": "Paraphrased PR link ranking"}
+{"query_id": "q11", "query": "multimodal key information extraction from visually rich screenshots", "relevant": {"2611.37351": 2}, "category": "hybrid", "notes": "Vision-language screenshot KIE"}
+{"query_id": "q12", "query": "vision-language-action world models for humanoid and robot manipulation", "relevant": {"2611.37948": 2, "2611.37854": 2, "2611.37870": 2, "2611.37941": 1}, "category": "multi_doc", "notes": "Multi-paper robotics manipulation topic"}
+{"query_id": "q13", "query": "LLM agents delegating tool calls and navigating knowledge graphs", "relevant": {"2611.37204": 2, "2611.37957": 2}, "category": "multi_doc", "notes": "Multi-paper agent delegation & tool use"}
+{"query_id": "q14", "query": "sparse attention positional encoding and grokking dynamics in transformers", "relevant": {"2611.37952": 2, "2611.37934": 2, "2611.37938": 1}, "category": "multi_doc", "notes": "Transformer internals & training dynamics"}
+{"query_id": "q15", "query": "online learning under stochastic requests abstention and conformal calibration", "relevant": {"2611.37867": 2, "2611.37947": 2, "2611.37953": 2}, "category": "multi_doc", "notes": "Online learning theory & conformal forecasting"}
