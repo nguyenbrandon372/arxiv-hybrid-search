@@ -43,6 +43,8 @@ htmlcov/
 # Notebooks / local data
 .ipynb_checkpoints/
 *.log
+data/raw/
+
 
 # IDEs & OS
 .vscode/
