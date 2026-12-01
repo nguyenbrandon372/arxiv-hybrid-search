@@ -436,6 +436,28 @@ class HybridSearcher:
 
         if mode == "vector":
             fetch_limit = max(top_k, candidate_k) if dedupe_docs else top_k
+            has_doc_filter = bool(filter_params)
+            if has_doc_filter:
+                vec_raw_sql = f"""
+                SELECT
+                    c.id AS chunk_id,
+                    (1.0 - (c.embedding <=> %s::vector))::double precision AS vec_score
+                FROM chunks c
+                JOIN documents d ON d.id = c.document_id
+                WHERE {where_sql}
+                ORDER BY c.embedding <=> %s::vector
+                LIMIT %s
+                """
+            else:
+                vec_raw_sql = """
+                SELECT
+                    c.id AS chunk_id,
+                    (1.0 - (c.embedding <=> %s::vector))::double precision AS vec_score
+                FROM chunks c
+                ORDER BY c.embedding <=> %s::vector
+                LIMIT %s
+                """
+
             final_select = (
                 """
                 deduped AS (
@@ -465,7 +487,10 @@ class HybridSearcher:
                 """
             )
             query_sql = f"""
-            WITH ranked AS (
+            WITH vec_raw AS (
+                {vec_raw_sql}
+            ),
+            ranked AS (
                 SELECT
                     c.id AS chunk_id,
                     d.id AS document_id,
@@ -477,24 +502,18 @@ class HybridSearcher:
                     c.chunk_index,
                     c.content,
                     NULL::text AS snippet,
-                    (1.0 - (c.embedding <=> %s::vector))::double precision AS score,
+                    v.vec_score AS score,
                     NULL::bigint AS fts_rank,
                     NULL::double precision AS fts_score,
-                    ROW_NUMBER() OVER (
-                        ORDER BY c.embedding <=> %s::vector ASC, c.id ASC
-                    ) AS vec_rank,
-                    (1.0 - (c.embedding <=> %s::vector))::double precision AS vec_score
-                FROM chunks c
+                    ROW_NUMBER() OVER (ORDER BY v.vec_score DESC, c.id ASC) AS vec_rank,
+                    v.vec_score
+                FROM vec_raw v
+                JOIN chunks c ON c.id = v.chunk_id
                 JOIN documents d ON d.id = c.document_id
-                WHERE {where_sql}
-                ORDER BY c.embedding <=> %s::vector ASC, c.id ASC
-                LIMIT %s
             ),
             {final_select if dedupe_docs else "_passthrough AS (SELECT 1) " + final_select}
             """
             params = [
-                query_vector_literal,
-                query_vector_literal,
                 query_vector_literal,
                 *filter_params,
                 query_vector_literal,
@@ -505,6 +524,28 @@ class HybridSearcher:
 
         # Hybrid RRF mode
         fts_cte = _build_fts_cte(where_sql, fts_fallback=fts_fallback)
+        has_doc_filter = bool(filter_params)
+        if has_doc_filter:
+            vec_raw_sql = f"""
+            SELECT
+                c.id AS chunk_id,
+                (1.0 - (c.embedding <=> %s::vector))::double precision AS vec_score
+            FROM chunks c
+            JOIN documents d ON d.id = c.document_id
+            WHERE {where_sql}
+            ORDER BY c.embedding <=> %s::vector
+            LIMIT %s
+            """
+        else:
+            vec_raw_sql = """
+            SELECT
+                c.id AS chunk_id,
+                (1.0 - (c.embedding <=> %s::vector))::double precision AS vec_score
+            FROM chunks c
+            ORDER BY c.embedding <=> %s::vector
+            LIMIT %s
+            """
+
         final_cte = (
             """
             deduped AS (
@@ -534,18 +575,15 @@ class HybridSearcher:
 
         query_sql = f"""
         WITH {fts_cte},
+        vec_raw AS (
+            {vec_raw_sql}
+        ),
         vec_candidates AS (
             SELECT
-                c.id AS chunk_id,
-                ROW_NUMBER() OVER (
-                    ORDER BY c.embedding <=> %s::vector ASC, c.id ASC
-                ) AS vec_rank,
-                (1.0 - (c.embedding <=> %s::vector))::double precision AS vec_score
-            FROM chunks c
-            JOIN documents d ON d.id = c.document_id
-            WHERE {where_sql}
-            ORDER BY c.embedding <=> %s::vector ASC, c.id ASC
-            LIMIT %s
+                chunk_id,
+                ROW_NUMBER() OVER (ORDER BY vec_score DESC, chunk_id ASC) AS vec_rank,
+                vec_score
+            FROM vec_raw
         ),
         fused AS (
             SELECT
@@ -614,7 +652,6 @@ class HybridSearcher:
         )
         params = [
             *fts_params,
-            query_vector_literal,
             query_vector_literal,
             *filter_params,
             query_vector_literal,
