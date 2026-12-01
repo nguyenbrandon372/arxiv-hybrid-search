@@ -116,6 +116,18 @@ curl "http://127.0.0.1:8000/ingestion-runs?limit=10"
 | `semantic` | 12 | 1.0000 / 0.9276 | 0.9167 / 0.8656 | **1.0000 / 1.0000** |
 | `multi_doc` | 9 | 0.7093 / 0.7544 | 0.6537 / 0.6821 | **0.8982 / 0.8538** |
 
+### RRF Reconciliation Examples (Live `POST /search` API)
+
+Queries from [eval/queries.jsonl](eval/queries.jsonl) where `fts` and `vector` disagree on the target paper's rank, verified against the containerized API (`ef_search=64`, `rrf_k=20`, `vec_weight=1.0`, `fts_weight=1.5`, `dedupe_docs=true`):
+
+| Query ID | Target Paper | Query | `fts` Rank | `vector` Rank | `hybrid` Rank | What RRF Did |
+| :--- | :--- | :--- | :---: | :---: | :---: | :--- |
+| `q19` | `2611.29255` | `NoeVera` | **#1** | #3 | **#1** | Lexical precision rescues novel acronym |
+| `q32` | `2611.26919` | `migrating search queries to a new embedding model without reindexing the whole corpus` | #3 | **#1** | **#1** | Dense semantic match rescues paraphrase |
+| `q07` | `2611.37936` | `editing neural network parameters directly without gradient descent` | **#1** | #7 | **#1** | Preserves exact lexical hit despite dense drift |
+| `q13` | `2611.37957` | `LLM agents delegating tool calls and navigating knowledge graphs` | #6 | #7 | **#4** | Consensus lift promotes doc into top-5 |
+| `q15` | `2611.37867` | `online learning under stochastic requests abstention and conformal calibration` | >10 | **#1** | **#4** | Vector recall recovers FTS top-10 miss |
+
 ### Query-Plan Profiling (`EXPLAIN (ANALYZE, BUFFERS)`)
 - On this 1,908-chunk corpus, isolating `vec_raw` to single-key `ORDER BY c.embedding <=> %s::vector LIMIT %s` eliminated `Seq Scan` on `chunks` at `ef_search=64`, engaging `Index Scan(idx_chunks_embedding_hnsw)` alongside `Bitmap Index Scan(idx_chunks_search_tsv)` and reducing `vector` DB execution time from **9–14 ms** (6,686 buffer hits) down to **1.1–2.5 ms** (1,235–1,693 buffer hits). At `ef_search=128`, PostgreSQL's planner still prefers `Seq Scan` at ~1.9k rows; scaling to 50k–100k+ chunks is needed to benchmark high-`ef_search` HNSW scaling.
 - Re-run evaluation and sweep anytime:
