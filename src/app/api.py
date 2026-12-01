@@ -11,6 +11,8 @@ from pydantic import BaseModel, Field
 from app.config import Settings
 from app.db import get_connection
 from app.embed import Embedder
+from app.extract import ArxivExtractor
+from app.pipeline import run_ingestion
 from app.search import HybridSearcher, SearchFilters, SearchMode
 
 
@@ -113,10 +115,52 @@ class IngestionRunResponse(BaseModel):
     error_message: str | None
 
 
+class IngestRequest(BaseModel):
+    query: str = Field(
+        default="cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.IR OR cat:cs.DB",
+        min_length=1,
+        description="arXiv API search_query expression.",
+    )
+    max_results: int = Field(default=10, ge=1, le=100)
+    start: int = Field(default=0, ge=0)
+    page_size: int = Field(default=50, ge=1, le=100)
+    save_cache: bool = True
+
+
+class IngestResponse(BaseModel):
+    run_id: int
+    source: str
+    query: str
+    status: str
+    embedding_model: str
+    docs_fetched: int
+    docs_inserted: int
+    docs_updated: int
+    docs_skipped: int
+    chunks_written: int
+    raw_cache_path: str | None
+    error_message: str | None
+
+
+class CategoryCount(BaseModel):
+    category: str
+    document_count: int
+
+
+class CorpusStatsResponse(BaseModel):
+    documents_count: int
+    chunks_count: int
+    avg_chunks_per_doc: float
+    ingestion_runs_count: int
+    categories: list[CategoryCount]
+    latest_run: IngestionRunResponse | None
+
+
 def create_app(
     settings: Settings | None = None,
     *,
     embedder: Embedder | None = None,
+    extractor: ArxivExtractor | None = None,
 ) -> FastAPI:
     """Create a configured FastAPI application instance."""
     resolved_settings = settings or Settings.from_env()
@@ -338,6 +382,102 @@ def create_app(
             )
             for r in rows
         ]
+
+    @api.post("/ingest", response_model=IngestResponse, tags=["ingestion"])
+    def ingest(payload: IngestRequest) -> IngestResponse:
+        cleaned_query = payload.query.strip()
+        if not cleaned_query:
+            raise HTTPException(status_code=422, detail="Ingest query must not be blank.")
+
+        stats = run_ingestion(
+            resolved_settings,
+            query=cleaned_query,
+            max_results=payload.max_results,
+            start=payload.start,
+            page_size=payload.page_size,
+            save_cache=payload.save_cache,
+            ensure_migrations=False,
+            extractor=extractor,
+            embedder=shared_searcher._get_embedder(),
+        )
+        return IngestResponse(
+            run_id=stats.run_id,
+            source=stats.source,
+            query=stats.query,
+            status=stats.status,
+            embedding_model=stats.embedding_model,
+            docs_fetched=stats.docs_fetched,
+            docs_inserted=stats.docs_inserted,
+            docs_updated=stats.docs_updated,
+            docs_skipped=stats.docs_skipped,
+            chunks_written=stats.chunks_written,
+            raw_cache_path=stats.raw_cache_path,
+            error_message=stats.error_message,
+        )
+
+    @api.get("/stats", response_model=CorpusStatsResponse, tags=["system"])
+    def stats() -> CorpusStatsResponse:
+        with get_connection(resolved_settings.database_url) as conn, conn.cursor() as cur:
+            cur.execute("SELECT count(*) FROM documents")
+            docs_count = int(cur.fetchone()[0])  # type: ignore[index]
+            cur.execute("SELECT count(*) FROM chunks")
+            chunks_count = int(cur.fetchone()[0])  # type: ignore[index]
+            cur.execute("SELECT count(*) FROM ingestion_runs")
+            runs_count = int(cur.fetchone()[0])  # type: ignore[index]
+            cur.execute(
+                """
+                SELECT cat, count(*) AS doc_count
+                FROM documents, unnest(categories) AS cat
+                GROUP BY cat
+                ORDER BY doc_count DESC, cat ASC
+                LIMIT 20
+                """
+            )
+            cat_rows = cur.fetchall()
+            cur.execute(
+                """
+                SELECT id, source, query, status, started_at, finished_at,
+                       docs_fetched, docs_inserted, docs_updated, docs_skipped,
+                       chunks_written, embedding_model, raw_cache_path, error_message
+                FROM ingestion_runs
+                ORDER BY started_at DESC, id DESC
+                LIMIT 1
+                """
+            )
+            latest_row = cur.fetchone()
+
+        latest_run = (
+            IngestionRunResponse(
+                id=int(latest_row[0]),
+                source=str(latest_row[1]),
+                query=str(latest_row[2]),
+                status=str(latest_row[3]),
+                started_at=latest_row[4],
+                finished_at=latest_row[5],
+                docs_fetched=int(latest_row[6]),
+                docs_inserted=int(latest_row[7]),
+                docs_updated=int(latest_row[8]),
+                docs_skipped=int(latest_row[9]),
+                chunks_written=int(latest_row[10]),
+                embedding_model=str(latest_row[11]),
+                raw_cache_path=latest_row[12],
+                error_message=latest_row[13],
+            )
+            if latest_row is not None
+            else None
+        )
+
+        avg_chunks = round(chunks_count / docs_count, 2) if docs_count > 0 else 0.0
+        return CorpusStatsResponse(
+            documents_count=docs_count,
+            chunks_count=chunks_count,
+            avg_chunks_per_doc=avg_chunks,
+            ingestion_runs_count=runs_count,
+            categories=[
+                CategoryCount(category=str(c[0]), document_count=int(c[1])) for c in cat_rows
+            ],
+            latest_run=latest_run,
+        )
 
     return api
 

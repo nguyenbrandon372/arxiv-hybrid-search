@@ -12,7 +12,7 @@ flowchart LR
     D -->|"Transactional UPSERT + COPY"| E[("PostgreSQL 16 + pgvector")]
     E -->|"GIN search_tsv + HNSW embedding"| F["HybridSearcher (FTS / Vector / RRF)"]
     F --> G["CLI (scripts/search_cli.py)"]
-    F --> H["FastAPI (/search, /documents, /ingestion-runs)"]
+    F --> H["FastAPI (/search, /ingest, /documents, /stats)"]
     F --> I["Eval & Sweep (Recall@K, MRR, nDCG, EXPLAIN)"]
 ```
 
@@ -80,10 +80,15 @@ Example HTTP requests:
 
 ```bash
 curl http://127.0.0.1:8000/health
+curl http://127.0.0.1:8000/stats
 
 curl -X POST http://127.0.0.1:8000/search \
   -H "Content-Type: application/json" \
   -d '{"query": "REWEAVE HNSW index", "mode": "hybrid", "top_k": 5, "dedupe_docs": true}'
+
+curl -X POST http://127.0.0.1:8000/ingest \
+  -H "Content-Type: application/json" \
+  -d '{"query": "cat:cs.IR", "max_results": 5}'
 
 curl http://127.0.0.1:8000/documents/2611.16060
 curl "http://127.0.0.1:8000/ingestion-runs?limit=10"
@@ -116,9 +121,9 @@ curl "http://127.0.0.1:8000/ingestion-runs?limit=10"
 | `semantic` | 12 | 1.0000 / 0.9276 | 0.9167 / 0.8656 | **1.0000 / 1.0000** |
 | `multi_doc` | 9 | 0.7093 / 0.7544 | 0.6537 / 0.6821 | **0.8982 / 0.8538** |
 
-### RRF Reconciliation Examples (Live `POST /search` API)
+### Illustrative RRF Reconciliation Cases (Live `POST /search` API)
 
-Queries from [eval/queries.jsonl](eval/queries.jsonl) where `fts` and `vector` disagree on the target paper's rank, verified against the containerized API (`ef_search=64`, `rrf_k=20`, `vec_weight=1.0`, `fts_weight=1.5`, `dedupe_docs=true`):
+> **Note:** The 5 queries below are **illustrative hand-picked disagreement cases** from [eval/queries.jsonl](eval/queries.jsonl)—not a statistical significance test—showing qualitatively how RRF behaves when `fts` and `vector` rank the same target paper differently. Parameters (`ef_search=64`, `rrf_k=20`, `vec_weight=1.0`, `fts_weight=1.5`) were selected from the [eval/sweep.py](eval/sweep.py) grid over `rrf_k ∈ {10, 20, 40, 60, 100}` and `(vec_weight, fts_weight) ∈ {(1.0,1.0), (1.5,1.0), (1.0,1.5), (2.0,1.0), (1.0,2.0)}` (`1.0:1.5` won at `ef_search=64` where HNSW stays active; `2.0:1.0` won at `ef_search=128`).
 
 | Query ID | Target Paper | Query | `fts` Rank | `vector` Rank | `hybrid` Rank | What RRF Did |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
