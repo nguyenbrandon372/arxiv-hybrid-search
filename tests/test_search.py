@@ -196,3 +196,76 @@ def test_fts_vector_hybrid_filters_and_dedupe_integration() -> None:
                     "DELETE FROM documents WHERE source = 'arxiv' AND source_id LIKE %s",
                     (f"{SEARCH_TEST_PREFIX}%",),
                 )
+
+
+def test_fts_title_weight_and_relaxed_or_fallback() -> None:
+    settings = Settings.from_env()
+    apply_migrations(settings.database_url, settings.sql_dir)
+    embedder = KeywordBasisEmbedder()
+    prefix = f"{SEARCH_TEST_PREFIX}fts."
+
+    papers = [
+        RawPaper(
+            source_id=f"{prefix}title_hit",
+            title="ZephyrIndex: Adaptive Quantized Vector Storage",
+            abstract="This work studies adaptive storage layouts for large embeddings.",
+            authors=["Alice"],
+            categories=["cs.DB"],
+            published_at=datetime(2026, 1, 1, tzinfo=UTC),
+        ),
+        RawPaper(
+            source_id=f"{prefix}body_hit",
+            title="Survey of Relational Query Optimizers",
+            abstract=(
+                "Traditional optimizers contrast with systems like ZephyrIndex when handling "
+                "high-dimensional vector columns in relational storage."
+            ),
+            authors=["Bob"],
+            categories=["cs.DB"],
+            published_at=datetime(2026, 1, 2, tzinfo=UTC),
+        ),
+    ]
+    docs = [transform_paper(p, chunk_size=500, chunk_overlap=50) for p in papers]
+    embed_documents(docs, embedder, batch_size=4)
+
+    with get_connection(settings.database_url) as conn:
+        try:
+            load_documents(conn, docs, batch_size=10, embedding_dim=384)
+            searcher = HybridSearcher(settings.database_url, embedder=embedder)
+            flt = SearchFilters(source="arxiv", source_id_prefix=prefix)
+
+            # 1. Title weight ('A') must outrank body-only match ('B') on exact term.
+            title_resp = searcher.search("ZephyrIndex", mode="fts", top_k=5, filters=flt, conn=conn)
+            assert [r.source_id for r in title_resp.results] == [
+                f"{prefix}title_hit",
+                f"{prefix}body_hit",
+            ]
+            assert title_resp.results[0].score > title_resp.results[1].score
+
+            # 2. Strict AND fails when one term is absent, while relaxed OR fallback rescues it.
+            strict_only = searcher.search(
+                "ZephyrIndex nonexistentterm",
+                mode="fts",
+                top_k=5,
+                filters=flt,
+                fts_fallback=False,
+                conn=conn,
+            )
+            assert strict_only.results == []
+
+            relaxed = searcher.search(
+                "ZephyrIndex nonexistentterm",
+                mode="fts",
+                top_k=5,
+                filters=flt,
+                fts_fallback=True,
+                conn=conn,
+            )
+            assert len(relaxed.results) == 2
+            assert relaxed.results[0].source_id == f"{prefix}title_hit"
+        finally:
+            with conn.transaction(), conn.cursor() as cur:
+                cur.execute(
+                    "DELETE FROM documents WHERE source = 'arxiv' AND source_id LIKE %s",
+                    (f"{prefix}%",),
+                )

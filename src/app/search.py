@@ -18,6 +18,11 @@ from app.load import format_pgvector
 
 SearchMode = Literal["fts", "vector", "hybrid"]
 
+# PostgreSQL ts_rank / ts_rank_cd weights array {D, C, B, A}:
+# Title carries weight 'A' (1.0) and chunk body carries weight 'B' (0.4).
+_FTS_WEIGHTS = "{0.1, 0.2, 0.4, 1.0}"
+_HEADLINE_OPTS = "MaxWords=35, MinWords=15, StartSel=<<, StopSel=>>"
+
 
 @dataclass(frozen=True, slots=True)
 class SearchFilters:
@@ -190,6 +195,95 @@ def _rows_to_results(rows: Sequence[tuple[Any, ...]]) -> list[SearchResult]:
     return results
 
 
+def _build_fts_cte(where_sql: str, *, fts_fallback: bool) -> str:
+    """Build reusable strict-AND + optional relaxed-OR FTS CTE over weighted `chunks.search_tsv`."""
+    if not fts_fallback:
+        return f"""
+        q AS (
+            SELECT
+                websearch_to_tsquery('english', %s) AS strict_tsq,
+                NULL::tsquery AS relaxed_tsq
+        ),
+        fts_candidates AS (
+            SELECT
+                c.id AS chunk_id,
+                1 AS match_tier,
+                ROW_NUMBER() OVER (
+                    ORDER BY ts_rank_cd('{_FTS_WEIGHTS}', c.search_tsv, q.strict_tsq, 1) DESC,
+                             c.id ASC
+                ) AS fts_rank,
+                ts_rank_cd('{_FTS_WEIGHTS}', c.search_tsv, q.strict_tsq, 1)::double precision
+                    AS fts_score
+            FROM chunks c
+            JOIN documents d ON d.id = c.document_id
+            CROSS JOIN q
+            WHERE {where_sql}
+              AND c.search_tsv @@ q.strict_tsq
+            ORDER BY fts_score DESC, c.id ASC
+            LIMIT %s
+        )
+        """
+
+    return f"""
+    q AS (
+        SELECT
+            websearch_to_tsquery('english', %s) AS strict_tsq,
+            NULLIF(
+                regexp_replace(plainto_tsquery('english', %s)::text, '\\s*&\\s*', ' | ', 'g'),
+                ''
+            )::tsquery AS relaxed_tsq
+    ),
+    strict_fts AS (
+        SELECT
+            c.id AS chunk_id,
+            1 AS match_tier,
+            ts_rank_cd('{_FTS_WEIGHTS}', c.search_tsv, q.strict_tsq, 1)::double precision
+                AS fts_score
+        FROM chunks c
+        JOIN documents d ON d.id = c.document_id
+        CROSS JOIN q
+        WHERE {where_sql}
+          AND c.search_tsv @@ q.strict_tsq
+        ORDER BY fts_score DESC, c.id ASC
+        LIMIT %s
+    ),
+    relaxed_fts AS (
+        SELECT
+            c.id AS chunk_id,
+            2 AS match_tier,
+            ts_rank('{_FTS_WEIGHTS}', c.search_tsv, q.relaxed_tsq, 1)::double precision
+                AS fts_score
+        FROM chunks c
+        JOIN documents d ON d.id = c.document_id
+        CROSS JOIN q
+        WHERE {where_sql}
+          AND q.relaxed_tsq IS NOT NULL
+          AND c.search_tsv @@ q.relaxed_tsq
+          AND (SELECT count(*) FROM strict_fts) < %s
+          AND NOT EXISTS (SELECT 1 FROM strict_fts s WHERE s.chunk_id = c.id)
+        ORDER BY fts_score DESC, c.id ASC
+        LIMIT %s
+    ),
+    fts_combined AS (
+        SELECT chunk_id, match_tier, fts_score FROM strict_fts
+        UNION ALL
+        SELECT chunk_id, match_tier, fts_score FROM relaxed_fts
+    ),
+    fts_candidates AS (
+        SELECT
+            chunk_id,
+            match_tier,
+            ROW_NUMBER() OVER (
+                ORDER BY match_tier ASC, fts_score DESC, chunk_id ASC
+            ) AS fts_rank,
+            fts_score
+        FROM fts_combined
+        ORDER BY match_tier ASC, fts_score DESC, chunk_id ASC
+        LIMIT %s
+    )
+    """
+
+
 class HybridSearcher:
     """Executes lexical (FTS), semantic (pgvector), and RRF hybrid search against PostgreSQL."""
 
@@ -239,189 +333,178 @@ class HybridSearcher:
         vectors = self._get_embedder().embed_texts([query], batch_size=1)
         return format_pgvector(vectors[0], expected_dim=self.embedding_dim)
 
-    def _search_fts(
+    def build_sql_and_params(
         self,
-        cur: psycopg.Cursor[Any],
-        *,
         query: str,
-        top_k: int,
-        candidate_k: int,
-        filters: SearchFilters | None,
-        dedupe_docs: bool,
-    ) -> list[SearchResult]:
+        *,
+        mode: SearchMode,
+        query_vector_literal: str = "",
+        top_k: int = 10,
+        candidate_k: int = 50,
+        rrf_k: int = 60,
+        vec_weight: float = 1.0,
+        fts_weight: float = 1.0,
+        filters: SearchFilters | None = None,
+        dedupe_docs: bool = False,
+        fts_fallback: bool = True,
+        fts_min_candidates: int | None = None,
+    ) -> tuple[str, list[Any]]:
+        """Construct the parameterized SQL statement for execution or EXPLAIN profiling."""
         where_sql, filter_params = _build_filter_clause(filters)
-        fetch_limit = max(top_k, candidate_k) if dedupe_docs else top_k
+        pool_size = max(candidate_k, top_k * 2) if dedupe_docs or mode == "hybrid" else top_k
+        min_fts = fts_min_candidates if fts_min_candidates is not None else pool_size
 
-        final_select = (
-            """
-            deduped AS (
-                SELECT *,
-                       ROW_NUMBER() OVER (
-                           PARTITION BY document_id
-                           ORDER BY score DESC, chunk_id ASC
-                       ) AS doc_row
+        if mode == "fts":
+            fts_cte = _build_fts_cte(where_sql, fts_fallback=fts_fallback)
+            final_select = (
+                """
+                deduped AS (
+                    SELECT *,
+                           ROW_NUMBER() OVER (
+                               PARTITION BY document_id
+                               ORDER BY fts_rank ASC, chunk_id ASC
+                           ) AS doc_row
+                    FROM ranked
+                )
+                SELECT chunk_id, document_id, source_id, title, categories, published_at, url,
+                       chunk_index, content, snippet, score, fts_rank, fts_score,
+                       vec_rank, vec_score
+                FROM deduped
+                WHERE doc_row = 1
+                ORDER BY fts_rank ASC, chunk_id ASC
+                LIMIT %s
+                """
+                if dedupe_docs
+                else """
+                SELECT chunk_id, document_id, source_id, title, categories, published_at, url,
+                       chunk_index, content, snippet, score, fts_rank, fts_score,
+                       vec_rank, vec_score
                 FROM ranked
+                ORDER BY fts_rank ASC, chunk_id ASC
+                LIMIT %s
+                """
             )
-            SELECT chunk_id, document_id, source_id, title, categories, published_at, url,
-                   chunk_index, content, snippet, score, fts_rank, fts_score, vec_rank, vec_score
-            FROM deduped
-            WHERE doc_row = 1
-            ORDER BY score DESC, chunk_id ASC
-            LIMIT %s
-            """
-            if dedupe_docs
-            else """
-            SELECT chunk_id, document_id, source_id, title, categories, published_at, url,
-                   chunk_index, content, snippet, score, fts_rank, fts_score, vec_rank, vec_score
-            FROM ranked
-            ORDER BY score DESC, chunk_id ASC
-            LIMIT %s
-            """
-        )
-
-        query_sql = f"""
-        WITH q AS (
-            SELECT websearch_to_tsquery('english', %s) AS tsq
-        ),
-        ranked AS (
-            SELECT
-                c.id AS chunk_id,
-                d.id AS document_id,
-                d.source_id,
-                d.title,
-                d.categories,
-                d.published_at,
-                d.url,
-                c.chunk_index,
-                c.content,
-                ts_headline(
-                    'english',
+            query_sql = f"""
+            WITH {fts_cte},
+            ranked AS (
+                SELECT
+                    c.id AS chunk_id,
+                    d.id AS document_id,
+                    d.source_id,
+                    d.title,
+                    d.categories,
+                    d.published_at,
+                    d.url,
+                    c.chunk_index,
                     c.content,
-                    q.tsq,
-                    'MaxWords=35, MinWords=15, StartSel=<<, StopSel=>>'
-                ) AS snippet,
-                ts_rank_cd(c.tsv, q.tsq)::double precision AS score,
-                ROW_NUMBER() OVER (
-                    ORDER BY ts_rank_cd(c.tsv, q.tsq) DESC, c.id ASC
-                ) AS fts_rank,
-                ts_rank_cd(c.tsv, q.tsq)::double precision AS fts_score,
-                NULL::bigint AS vec_rank,
-                NULL::double precision AS vec_score
-            FROM chunks c
-            JOIN documents d ON d.id = c.document_id
-            CROSS JOIN q
-            WHERE {where_sql}
-              AND c.tsv @@ q.tsq
-            ORDER BY score DESC, c.id ASC
-            LIMIT %s
-        ),
-        {final_select if dedupe_docs else "_passthrough AS (SELECT 1) " + final_select}
-        """
-        params: list[Any] = [query, *filter_params, fetch_limit, top_k]
-        cur.execute(query_sql, params)
-        return _rows_to_results(cur.fetchall())
-
-    def _search_vector(
-        self,
-        cur: psycopg.Cursor[Any],
-        *,
-        query_vector_literal: str,
-        top_k: int,
-        candidate_k: int,
-        filters: SearchFilters | None,
-        dedupe_docs: bool,
-    ) -> list[SearchResult]:
-        where_sql, filter_params = _build_filter_clause(filters)
-        fetch_limit = max(top_k, candidate_k) if dedupe_docs else top_k
-
-        cur.execute(sql.SQL("SET LOCAL hnsw.ef_search = {}").format(sql.Literal(self.ef_search)))
-
-        final_select = (
+                    ts_headline(
+                        'english',
+                        c.content,
+                        CASE
+                            WHEN f.match_tier = 1 THEN q.strict_tsq
+                            ELSE COALESCE(q.relaxed_tsq, q.strict_tsq)
+                        END,
+                        '{_HEADLINE_OPTS}'
+                    ) AS snippet,
+                    f.fts_score AS score,
+                    f.fts_rank,
+                    f.fts_score,
+                    NULL::bigint AS vec_rank,
+                    NULL::double precision AS vec_score
+                FROM fts_candidates f
+                JOIN chunks c ON c.id = f.chunk_id
+                JOIN documents d ON d.id = c.document_id
+                CROSS JOIN q
+            ),
+            {final_select if dedupe_docs else "_passthrough AS (SELECT 1) " + final_select}
             """
-            deduped AS (
-                SELECT *,
-                       ROW_NUMBER() OVER (
-                           PARTITION BY document_id
-                           ORDER BY score DESC, chunk_id ASC
-                       ) AS doc_row
+            if fts_fallback:
+                params: list[Any] = [
+                    query,
+                    query,
+                    *filter_params,
+                    pool_size,
+                    *filter_params,
+                    min_fts,
+                    pool_size,
+                    pool_size,
+                    top_k,
+                ]
+            else:
+                params = [query, *filter_params, pool_size, top_k]
+            return query_sql, params
+
+        if mode == "vector":
+            fetch_limit = max(top_k, candidate_k) if dedupe_docs else top_k
+            final_select = (
+                """
+                deduped AS (
+                    SELECT *,
+                           ROW_NUMBER() OVER (
+                               PARTITION BY document_id
+                               ORDER BY score DESC, chunk_id ASC
+                           ) AS doc_row
+                    FROM ranked
+                )
+                SELECT chunk_id, document_id, source_id, title, categories, published_at, url,
+                       chunk_index, content, snippet, score, fts_rank, fts_score,
+                       vec_rank, vec_score
+                FROM deduped
+                WHERE doc_row = 1
+                ORDER BY score DESC, chunk_id ASC
+                LIMIT %s
+                """
+                if dedupe_docs
+                else """
+                SELECT chunk_id, document_id, source_id, title, categories, published_at, url,
+                       chunk_index, content, snippet, score, fts_rank, fts_score,
+                       vec_rank, vec_score
                 FROM ranked
+                ORDER BY score DESC, chunk_id ASC
+                LIMIT %s
+                """
             )
-            SELECT chunk_id, document_id, source_id, title, categories, published_at, url,
-                   chunk_index, content, snippet, score, fts_rank, fts_score, vec_rank, vec_score
-            FROM deduped
-            WHERE doc_row = 1
-            ORDER BY score DESC, chunk_id ASC
-            LIMIT %s
+            query_sql = f"""
+            WITH ranked AS (
+                SELECT
+                    c.id AS chunk_id,
+                    d.id AS document_id,
+                    d.source_id,
+                    d.title,
+                    d.categories,
+                    d.published_at,
+                    d.url,
+                    c.chunk_index,
+                    c.content,
+                    NULL::text AS snippet,
+                    (1.0 - (c.embedding <=> %s::vector))::double precision AS score,
+                    NULL::bigint AS fts_rank,
+                    NULL::double precision AS fts_score,
+                    ROW_NUMBER() OVER (
+                        ORDER BY c.embedding <=> %s::vector ASC, c.id ASC
+                    ) AS vec_rank,
+                    (1.0 - (c.embedding <=> %s::vector))::double precision AS vec_score
+                FROM chunks c
+                JOIN documents d ON d.id = c.document_id
+                WHERE {where_sql}
+                ORDER BY c.embedding <=> %s::vector ASC, c.id ASC
+                LIMIT %s
+            ),
+            {final_select if dedupe_docs else "_passthrough AS (SELECT 1) " + final_select}
             """
-            if dedupe_docs
-            else """
-            SELECT chunk_id, document_id, source_id, title, categories, published_at, url,
-                   chunk_index, content, snippet, score, fts_rank, fts_score, vec_rank, vec_score
-            FROM ranked
-            ORDER BY score DESC, chunk_id ASC
-            LIMIT %s
-            """
-        )
+            params = [
+                query_vector_literal,
+                query_vector_literal,
+                query_vector_literal,
+                *filter_params,
+                query_vector_literal,
+                fetch_limit,
+                top_k,
+            ]
+            return query_sql, params
 
-        query_sql = f"""
-        WITH ranked AS (
-            SELECT
-                c.id AS chunk_id,
-                d.id AS document_id,
-                d.source_id,
-                d.title,
-                d.categories,
-                d.published_at,
-                d.url,
-                c.chunk_index,
-                c.content,
-                NULL::text AS snippet,
-                (1.0 - (c.embedding <=> %s::vector))::double precision AS score,
-                NULL::bigint AS fts_rank,
-                NULL::double precision AS fts_score,
-                ROW_NUMBER() OVER (
-                    ORDER BY c.embedding <=> %s::vector ASC, c.id ASC
-                ) AS vec_rank,
-                (1.0 - (c.embedding <=> %s::vector))::double precision AS vec_score
-            FROM chunks c
-            JOIN documents d ON d.id = c.document_id
-            WHERE {where_sql}
-            ORDER BY c.embedding <=> %s::vector ASC, c.id ASC
-            LIMIT %s
-        ),
-        {final_select if dedupe_docs else "_passthrough AS (SELECT 1) " + final_select}
-        """
-        params: list[Any] = [
-            query_vector_literal,
-            query_vector_literal,
-            query_vector_literal,
-            *filter_params,
-            query_vector_literal,
-            fetch_limit,
-            top_k,
-        ]
-        cur.execute(query_sql, params)
-        return _rows_to_results(cur.fetchall())
-
-    def _search_hybrid(
-        self,
-        cur: psycopg.Cursor[Any],
-        *,
-        query: str,
-        query_vector_literal: str,
-        top_k: int,
-        candidate_k: int,
-        rrf_k: int,
-        vec_weight: float,
-        fts_weight: float,
-        filters: SearchFilters | None,
-        dedupe_docs: bool,
-    ) -> list[SearchResult]:
-        where_sql, filter_params = _build_filter_clause(filters)
-        pool_size = max(candidate_k, top_k * 2)
-
-        cur.execute(sql.SQL("SET LOCAL hnsw.ef_search = {}").format(sql.Literal(self.ef_search)))
-
+        # Hybrid RRF mode
+        fts_cte = _build_fts_cte(where_sql, fts_fallback=fts_fallback)
         final_cte = (
             """
             deduped AS (
@@ -450,9 +533,7 @@ class HybridSearcher:
         )
 
         query_sql = f"""
-        WITH q AS (
-            SELECT websearch_to_tsquery('english', %s) AS tsq
-        ),
+        WITH {fts_cte},
         vec_candidates AS (
             SELECT
                 c.id AS chunk_id,
@@ -466,21 +547,6 @@ class HybridSearcher:
             ORDER BY c.embedding <=> %s::vector ASC, c.id ASC
             LIMIT %s
         ),
-        fts_candidates AS (
-            SELECT
-                c.id AS chunk_id,
-                ROW_NUMBER() OVER (
-                    ORDER BY ts_rank_cd(c.tsv, q.tsq) DESC, c.id ASC
-                ) AS fts_rank,
-                ts_rank_cd(c.tsv, q.tsq)::double precision AS fts_score
-            FROM chunks c
-            JOIN documents d ON d.id = c.document_id
-            CROSS JOIN q
-            WHERE {where_sql}
-              AND c.tsv @@ q.tsq
-            ORDER BY fts_score DESC, c.id ASC
-            LIMIT %s
-        ),
         fused AS (
             SELECT
                 COALESCE(v.chunk_id, f.chunk_id) AS chunk_id,
@@ -488,6 +554,7 @@ class HybridSearcher:
                     COALESCE(%s::double precision / (%s + v.vec_rank), 0.0) +
                     COALESCE(%s::double precision / (%s + f.fts_rank), 0.0)
                 ) AS score,
+                f.match_tier,
                 f.fts_rank,
                 f.fts_score,
                 v.vec_rank,
@@ -510,8 +577,11 @@ class HybridSearcher:
                     WHEN f.fts_rank IS NOT NULL THEN ts_headline(
                         'english',
                         c.content,
-                        q.tsq,
-                        'MaxWords=35, MinWords=15, StartSel=<<, StopSel=>>'
+                        CASE
+                            WHEN f.match_tier = 1 THEN q.strict_tsq
+                            ELSE COALESCE(q.relaxed_tsq, q.strict_tsq)
+                        END,
+                        '{_HEADLINE_OPTS}'
                     )
                     ELSE NULL
                 END AS snippet,
@@ -527,14 +597,27 @@ class HybridSearcher:
         ),
         {final_cte if dedupe_docs else "_passthrough AS (SELECT 1) " + final_cte}
         """
-        params: list[Any] = [
-            query,
+
+        fts_params: list[Any] = (
+            [
+                query,
+                query,
+                *filter_params,
+                pool_size,
+                *filter_params,
+                min_fts,
+                pool_size,
+                pool_size,
+            ]
+            if fts_fallback
+            else [query, *filter_params, pool_size]
+        )
+        params = [
+            *fts_params,
             query_vector_literal,
             query_vector_literal,
             *filter_params,
             query_vector_literal,
-            pool_size,
-            *filter_params,
             pool_size,
             vec_weight,
             rrf_k,
@@ -542,8 +625,7 @@ class HybridSearcher:
             rrf_k,
             top_k,
         ]
-        cur.execute(query_sql, params)
-        return _rows_to_results(cur.fetchall())
+        return query_sql, params
 
     def search(
         self,
@@ -557,6 +639,8 @@ class HybridSearcher:
         fts_weight: float = 1.0,
         filters: SearchFilters | None = None,
         dedupe_docs: bool = False,
+        fts_fallback: bool = True,
+        fts_min_candidates: int | None = None,
         conn: psycopg.Connection[Any] | None = None,
     ) -> SearchResponse:
         """Run a search query in fts, vector, or hybrid (RRF) mode."""
@@ -576,42 +660,31 @@ class HybridSearcher:
         query_vector_literal = (
             self._embed_query(cleaned_query) if mode in ("vector", "hybrid") else ""
         )
+        query_sql, params = self.build_sql_and_params(
+            cleaned_query,
+            mode=mode,
+            query_vector_literal=query_vector_literal,
+            top_k=top_k,
+            candidate_k=candidate_k,
+            rrf_k=rrf_k,
+            vec_weight=vec_weight,
+            fts_weight=fts_weight,
+            filters=filters,
+            dedupe_docs=dedupe_docs,
+            fts_fallback=fts_fallback,
+            fts_min_candidates=fts_min_candidates,
+        )
 
         owns_conn = conn is None
         active_conn = conn or get_connection(self.database_url)
         try:
             with active_conn.transaction(), active_conn.cursor() as cur:
-                if mode == "fts":
-                    results = self._search_fts(
-                        cur,
-                        query=cleaned_query,
-                        top_k=top_k,
-                        candidate_k=candidate_k,
-                        filters=filters,
-                        dedupe_docs=dedupe_docs,
+                if mode in ("vector", "hybrid"):
+                    cur.execute(
+                        sql.SQL("SET LOCAL hnsw.ef_search = {}").format(sql.Literal(self.ef_search))
                     )
-                elif mode == "vector":
-                    results = self._search_vector(
-                        cur,
-                        query_vector_literal=query_vector_literal,
-                        top_k=top_k,
-                        candidate_k=candidate_k,
-                        filters=filters,
-                        dedupe_docs=dedupe_docs,
-                    )
-                else:
-                    results = self._search_hybrid(
-                        cur,
-                        query=cleaned_query,
-                        query_vector_literal=query_vector_literal,
-                        top_k=top_k,
-                        candidate_k=candidate_k,
-                        rrf_k=rrf_k,
-                        vec_weight=vec_weight,
-                        fts_weight=fts_weight,
-                        filters=filters,
-                        dedupe_docs=dedupe_docs,
-                    )
+                cur.execute(query_sql, params)
+                results = _rows_to_results(cur.fetchall())
         finally:
             if owns_conn:
                 active_conn.close()
@@ -624,3 +697,56 @@ class HybridSearcher:
             latency_ms=latency_ms,
             dedupe_docs=dedupe_docs,
         )
+
+    def explain_query(
+        self,
+        query: str,
+        *,
+        mode: SearchMode = "hybrid",
+        top_k: int = 10,
+        candidate_k: int = 50,
+        rrf_k: int = 60,
+        vec_weight: float = 1.0,
+        fts_weight: float = 1.0,
+        filters: SearchFilters | None = None,
+        dedupe_docs: bool = True,
+        fts_fallback: bool = True,
+        conn: psycopg.Connection[Any] | None = None,
+    ) -> dict[str, Any]:
+        """Run EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) for a search query."""
+        cleaned_query = query.strip()
+        query_vector_literal = (
+            self._embed_query(cleaned_query) if mode in ("vector", "hybrid") else ""
+        )
+        query_sql, params = self.build_sql_and_params(
+            cleaned_query,
+            mode=mode,
+            query_vector_literal=query_vector_literal,
+            top_k=top_k,
+            candidate_k=candidate_k,
+            rrf_k=rrf_k,
+            vec_weight=vec_weight,
+            fts_weight=fts_weight,
+            filters=filters,
+            dedupe_docs=dedupe_docs,
+            fts_fallback=fts_fallback,
+        )
+        explain_sql = f"EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) {query_sql}"
+
+        owns_conn = conn is None
+        active_conn = conn or get_connection(self.database_url)
+        try:
+            with active_conn.transaction(), active_conn.cursor() as cur:
+                if mode in ("vector", "hybrid"):
+                    cur.execute(
+                        sql.SQL("SET LOCAL hnsw.ef_search = {}").format(sql.Literal(self.ef_search))
+                    )
+                cur.execute(explain_sql, params)
+                row = cur.fetchone()
+                if row is None:
+                    raise RuntimeError("EXPLAIN returned no output")
+                plan_list = row[0]
+                return dict(plan_list[0])
+        finally:
+            if owns_conn:
+                active_conn.close()
