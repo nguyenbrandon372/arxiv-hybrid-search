@@ -13,3 +13,28 @@
 {"query_id": "q13", "query": "LLM agents delegating tool calls and navigating knowledge graphs", "relevant": {"2611.37204": 2, "2611.37957": 2}, "category": "multi_doc", "notes": "Multi-paper agent delegation & tool use"}
 {"query_id": "q14", "query": "sparse attention positional encoding and grokking dynamics in transformers", "relevant": {"2611.37952": 2, "2611.37934": 2, "2611.37938": 1}, "category": "multi_doc", "notes": "Transformer internals & training dynamics"}
 {"query_id": "q15", "query": "online learning under stochastic requests abstention and conformal calibration", "relevant": {"2611.37867": 2, "2611.37947": 2, "2611.37953": 2}, "category": "multi_doc", "notes": "Online learning theory & conformal forecasting"}
+{"query_id": "q16", "query": "REWEAVE", "relevant": {"2611.16060": 2}, "category": "acronym", "notes": "Exact novel HNSW system acronym"}
+{"query_id": "q17", "query": "VecDBLens", "relevant": {"2611.15105": 2}, "category": "acronym", "notes": "Exact vector database diagnostic framework name"}
+{"query_id": "q18", "query": "LuthorSQL", "relevant": {"2611.17780": 2}, "category": "acronym", "notes": "Exact one-pass Text-to-SQL model name"}
+{"query_id": "q19", "query": "NoeVera", "relevant": {"2611.29255": 2}, "category": "acronym", "notes": "Exact novel LLM serving optimization system name"}
+{"query_id": "q20", "query": "Trallie", "relevant": {"2611.30773": 2}, "category": "acronym", "notes": "Exact open-source LLM IE framework name"}
+{"query_id": "q21", "query": "HME-PFD", "relevant": {"2611.29094": 2}, "category": "acronym", "notes": "Exact distillation acronym"}
+{"query_id": "q22", "query": "CHiLLER", "relevant": {"2611.36012": 2}, "category": "acronym", "notes": "Exact short-answer grading system acronym"}
+{"query_id": "q23", "query": "STORMGUIDE-FL", "relevant": {"2611.20975": 2}, "category": "acronym", "notes": "Exact federated streaming acronym"}
+{"query_id": "q24", "query": "HeriKGQA", "relevant": {"2611.15904": 2}, "category": "acronym", "notes": "Exact cultural heritage KGQA system acronym"}
+{"query_id": "q25", "query": "Auriga Hyperledger", "relevant": {"2611.14945": 2}, "category": "acronym", "notes": "Exact blockchain optimization system + platform"}
+{"query_id": "q26", "query": "SIMQ ColBERT", "relevant": {"2611.22079": 2}, "category": "acronym", "notes": "Exact multi-vector graph index acronym"}
+{"query_id": "q27", "query": "ModernELECTRA", "relevant": {"2611.31495": 2}, "category": "acronym", "notes": "Exact compact encoder model name"}
+{"query_id": "q28", "query": "updating stale map business listings using crowdsourced street photos", "relevant": {"2611.19807": 2}, "category": "semantic", "notes": "Paraphrased POI production (MAPS)"}
+{"query_id": "q29", "query": "fast isolated code execution sandboxes for autonomous coding agents", "relevant": {"2611.22171": 2}, "category": "semantic", "notes": "Paraphrased low-latency sandboxes (Readie)"}
+{"query_id": "q30", "query": "preventing wrong SQL queries from getting lucky rewards on a single test database", "relevant": {"2611.34363": 2}, "category": "semantic", "notes": "Paraphrased counterfactual execution RL"}
+{"query_id": "q31", "query": "why longer history windows beat bigger architectures for predicting customer actions", "relevant": {"2611.26521": 2}, "category": "semantic", "notes": "Paraphrased The Window Lever"}
+{"query_id": "q32", "query": "migrating search queries to a new embedding model without reindexing the whole corpus", "relevant": {"2611.26919": 2}, "category": "semantic", "notes": "Paraphrased cold-start cross-model retrieval (ERA)"}
+{"query_id": "q33", "query": "detecting subtle meaning-reversing document traps that fool dense cosine retrievers", "relevant": {"2611.31442": 2}, "category": "semantic", "notes": "Paraphrased semantic-reversal-aware retrieval"}
+{"query_id": "q34", "query": "evidence-grounded conversational nutrition and diet advisor avoiding unsupported claims", "relevant": {"2611.29988": 2}, "category": "semantic", "notes": "Paraphrased SHAKTI health advisor"}
+{"query_id": "q35", "query": "mobile university assistant helping students navigate exam deferral policies", "relevant": {"2611.32266": 2}, "category": "semantic", "notes": "Paraphrased JAMN Bot / Schedulater"}
+{"query_id": "q36", "query": "vector database indexing HNSW dynamic hybrid dense sparse and multi-vector retrieval", "relevant": {"2611.16060": 2, "2611.15105": 2, "2611.20758": 2, "2611.22079": 2, "2611.28555": 1}, "category": "multi_doc", "notes": "Core vector indexing & sparse/dense retrieval cluster"}
+{"query_id": "q37", "query": "text-to-SQL LLM agents and trustworthy execution evaluation", "relevant": {"2611.17780": 2, "2611.34363": 2}, "category": "multi_doc", "notes": "Text-to-SQL models & RL evaluation"}
+{"query_id": "q38", "query": "entity resolution and interpretable record matching with LLMs and transformers", "relevant": {"2611.22485": 2, "2611.15185": 2, "2611.27910": 2}, "category": "multi_doc", "notes": "Entity resolution across cs.CL, cs.DB, cs.IR"}
+{"query_id": "q39", "query": "multimodal document retrieval and structured scientific information extraction", "relevant": {"2611.28295": 2, "2611.29419": 2, "2611.37351": 1}, "category": "multi_doc", "notes": "Multimodal doc QA and scientific IE"}
+{"query_id": "q40", "query": "routing and ensembling language models across workloads to cut inference cost", "relevant": {"2611.13209": 2, "2611.34627": 2, "2611.33098": 2}, "category": "multi_doc", "notes": "ARoute, DecisionReplay, Delegent cost routing"}

@@ -1,9 +1,9 @@
 {
-  "evaluated_at": "2026-11-30T14:22:15.537810+00:00",
+  "evaluated_at": "2026-12-01T11:41:44.440324+00:00",
   "queries_path": "eval\\queries.jsonl",
   "corpus": {
-    "documents": 30,
-    "chunks": 83
+    "documents": 671,
+    "chunks": 1908
   },
   "config": {
     "ks": [
@@ -20,21 +20,21 @@
   "reports": [
     {
       "mode": "fts",
-      "query_count": 15,
+      "query_count": 40,
       "metrics": {
-        "hit@5": 0.4,
-        "recall@5": 0.35,
-        "mrr@5": 0.4,
-        "ndcg@5": 0.3626,
-        "hit@10": 0.4,
-        "recall@10": 0.35,
-        "mrr@10": 0.4,
-        "ndcg@10": 0.3626
+        "hit@5": 0.475,
+        "recall@5": 0.4396,
+        "mrr@5": 0.475,
+        "ndcg@5": 0.4499,
+        "hit@10": 0.475,
+        "recall@10": 0.4396,
+        "mrr@10": 0.475,
+        "ndcg@10": 0.4499
       },
       "latency_ms": {
-        "mean": 27.62,
-        "p50": 29.98,
-        "p95": 42.01
+        "mean": 25.46,
+        "p50": 27.66,
+        "p95": 35.38
       },
       "details": [
         {
@@ -46,7 +46,7 @@
           "relevant": {
             "2611.37664": 2
           },
-          "latency_ms": 45.57,
+          "latency_ms": 81.29,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -67,7 +67,7 @@
           "relevant": {
             "2611.37942": 2
           },
-          "latency_ms": 31.06,
+          "latency_ms": 46.64,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -88,7 +88,7 @@
           "relevant": {
             "2611.37861": 2
           },
-          "latency_ms": 29.98,
+          "latency_ms": 28.98,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -109,7 +109,7 @@
           "relevant": {
             "2611.37929": 2
           },
-          "latency_ms": 29.98,
+          "latency_ms": 23.74,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -128,7 +128,7 @@
           "relevant": {
             "2611.37857": 2
           },
-          "latency_ms": 30.56,
+          "latency_ms": 22.56,
           "metrics": {
             "hit@5": 0.0,
             "recall@5": 0.0,
@@ -147,7 +147,7 @@
           "relevant": {
             "2611.37400": 2
           },
-          "latency_ms": 38.38,
+          "latency_ms": 30.46,
           "metrics": {
             "hit@5": 0.0,
             "recall@5": 0.0,
@@ -166,7 +166,7 @@
           "relevant": {
             "2611.37936": 2
           },
-          "latency_ms": 14.83,
+          "latency_ms": 34.78,
           "metrics": {
             "hit@5": 0.0,
             "recall@5": 0.0,
@@ -185,7 +185,7 @@
           "relevant": {
             "2611.37906": 2
           },
-          "latency_ms": 40.48,
+          "latency_ms": 26.34,
           "metrics": {
             "hit@5": 0.0,
             "recall@5": 0.0,
@@ -204,7 +204,7 @@
           "relevant": {
             "2611.37917": 2
           },
-          "latency_ms": 30.08,
+          "latency_ms": 31.81,
           "metrics": {
             "hit@5": 0.0,
             "recall@5": 0.0,
@@ -223,7 +223,7 @@
           "relevant": {
             "2611.36967": 2
           },
-          "latency_ms": 29.81,
+          "latency_ms": 29.61,
           "metrics": {
             "hit@5": 0.0,
             "recall@5": 0.0,
@@ -244,7 +244,7 @@
           "relevant": {
             "2611.37351": 2
           },
-          "latency_ms": 16.54,
+          "latency_ms": 31.91,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -268,7 +268,7 @@
             "2611.37870": 2,
             "2611.37941": 1
           },
-          "latency_ms": 15.08,
+          "latency_ms": 15.22,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 0.25,
@@ -288,7 +288,7 @@
             "2611.37204": 2,
             "2611.37957": 2
           },
-          "latency_ms": 14.05,
+          "latency_ms": 14.21,
           "metrics": {
             "hit@5": 0.0,
             "recall@5": 0.0,
@@ -309,7 +309,7 @@
             "2611.37934": 2,
             "2611.37938": 1
           },
-          "latency_ms": 15.16,
+          "latency_ms": 13.79,
           "metrics": {
             "hit@5": 0.0,
             "recall@5": 0.0,
@@ -330,7 +330,519 @@
             "2611.37947": 2,
             "2611.37953": 2
           },
-          "latency_ms": 32.81,
+          "latency_ms": 32.02,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q16",
+          "query": "REWEAVE",
+          "retrieved_ids": [
+            "2611.16060"
+          ],
+          "relevant": {
+            "2611.16060": 2
+          },
+          "latency_ms": 31.06,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q17",
+          "query": "VecDBLens",
+          "retrieved_ids": [
+            "2611.15105"
+          ],
+          "relevant": {
+            "2611.15105": 2
+          },
+          "latency_ms": 31.29,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q18",
+          "query": "LuthorSQL",
+          "retrieved_ids": [
+            "2611.17780"
+          ],
+          "relevant": {
+            "2611.17780": 2
+          },
+          "latency_ms": 14.51,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q19",
+          "query": "NoeVera",
+          "retrieved_ids": [
+            "2611.29255"
+          ],
+          "relevant": {
+            "2611.29255": 2
+          },
+          "latency_ms": 31.72,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q20",
+          "query": "Trallie",
+          "retrieved_ids": [
+            "2611.30773"
+          ],
+          "relevant": {
+            "2611.30773": 2
+          },
+          "latency_ms": 32.76,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q21",
+          "query": "HME-PFD",
+          "retrieved_ids": [
+            "2611.29094"
+          ],
+          "relevant": {
+            "2611.29094": 2
+          },
+          "latency_ms": 29.38,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q22",
+          "query": "CHiLLER",
+          "retrieved_ids": [
+            "2611.36012"
+          ],
+          "relevant": {
+            "2611.36012": 2
+          },
+          "latency_ms": 31.32,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q23",
+          "query": "STORMGUIDE-FL",
+          "retrieved_ids": [
+            "2611.20975"
+          ],
+          "relevant": {
+            "2611.20975": 2
+          },
+          "latency_ms": 14.84,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q24",
+          "query": "HeriKGQA",
+          "retrieved_ids": [
+            "2611.15904"
+          ],
+          "relevant": {
+            "2611.15904": 2
+          },
+          "latency_ms": 33.32,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q25",
+          "query": "Auriga Hyperledger",
+          "retrieved_ids": [
+            "2611.14945"
+          ],
+          "relevant": {
+            "2611.14945": 2
+          },
+          "latency_ms": 30.9,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q26",
+          "query": "SIMQ ColBERT",
+          "retrieved_ids": [
+            "2611.22079"
+          ],
+          "relevant": {
+            "2611.22079": 2
+          },
+          "latency_ms": 14.14,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q27",
+          "query": "ModernELECTRA",
+          "retrieved_ids": [
+            "2611.31495"
+          ],
+          "relevant": {
+            "2611.31495": 2
+          },
+          "latency_ms": 33.36,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q28",
+          "query": "updating stale map business listings using crowdsourced street photos",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.19807": 2
+          },
+          "latency_ms": 14.45,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q29",
+          "query": "fast isolated code execution sandboxes for autonomous coding agents",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.22171": 2
+          },
+          "latency_ms": 30.66,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q30",
+          "query": "preventing wrong SQL queries from getting lucky rewards on a single test database",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.34363": 2
+          },
+          "latency_ms": 15.49,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q31",
+          "query": "why longer history windows beat bigger architectures for predicting customer actions",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.26521": 2
+          },
+          "latency_ms": 14.13,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q32",
+          "query": "migrating search queries to a new embedding model without reindexing the whole corpus",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.26919": 2
+          },
+          "latency_ms": 14.57,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q33",
+          "query": "detecting subtle meaning-reversing document traps that fool dense cosine retrievers",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.31442": 2
+          },
+          "latency_ms": 32.24,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q34",
+          "query": "evidence-grounded conversational nutrition and diet advisor avoiding unsupported claims",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.29988": 2
+          },
+          "latency_ms": 13.85,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q35",
+          "query": "mobile university assistant helping students navigate exam deferral policies",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.32266": 2
+          },
+          "latency_ms": 15.93,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q36",
+          "query": "vector database indexing HNSW dynamic hybrid dense sparse and multi-vector retrieval",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.16060": 2,
+            "2611.15105": 2,
+            "2611.20758": 2,
+            "2611.22079": 2,
+            "2611.28555": 1
+          },
+          "latency_ms": 15.02,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q37",
+          "query": "text-to-SQL LLM agents and trustworthy execution evaluation",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.17780": 2,
+            "2611.34363": 2
+          },
+          "latency_ms": 15.18,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q38",
+          "query": "entity resolution and interpretable record matching with LLMs and transformers",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.22485": 2,
+            "2611.15185": 2,
+            "2611.27910": 2
+          },
+          "latency_ms": 14.64,
+          "metrics": {
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
+            "hit@10": 0.0,
+            "recall@10": 0.0,
+            "mrr@10": 0.0,
+            "ndcg@10": 0.0
+          }
+        },
+        {
+          "query_id": "q39",
+          "query": "multimodal document retrieval and structured scientific information extraction",
+          "retrieved_ids": [
+            "2611.28295"
+          ],
+          "relevant": {
+            "2611.28295": 2,
+            "2611.29419": 2,
+            "2611.37351": 1
+          },
+          "latency_ms": 15.18,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.3333,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.5563,
+            "hit@10": 1.0,
+            "recall@10": 0.3333,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.5563
+          }
+        },
+        {
+          "query_id": "q40",
+          "query": "routing and ensembling language models across workloads to cut inference cost",
+          "retrieved_ids": [],
+          "relevant": {
+            "2611.13209": 2,
+            "2611.34627": 2,
+            "2611.33098": 2
+          },
+          "latency_ms": 15.18,
           "metrics": {
             "hit@5": 0.0,
             "recall@5": 0.0,
@@ -346,21 +858,21 @@
     },
     {
       "mode": "vector",
-      "query_count": 15,
+      "query_count": 40,
       "metrics": {
-        "hit@5": 1.0,
-        "recall@5": 1.0,
-        "mrr@5": 1.0,
-        "ndcg@5": 0.9972,
+        "hit@5": 0.975,
+        "recall@5": 0.8971,
+        "mrr@5": 0.8842,
+        "ndcg@5": 0.8539,
         "hit@10": 1.0,
-        "recall@10": 1.0,
-        "mrr@10": 1.0,
-        "ndcg@10": 0.9972
+        "recall@10": 0.9729,
+        "mrr@10": 0.8877,
+        "ndcg@10": 0.8863
       },
       "latency_ms": {
-        "mean": 49.76,
-        "p50": 49.04,
-        "p95": 62.46
+        "mean": 57.05,
+        "p50": 56.76,
+        "p95": 72.73
       },
       "details": [
         {
@@ -368,20 +880,20 @@
           "query": "Jev zero-shot document reranking reproducibility",
           "retrieved_ids": [
             "2611.37664",
+            "2611.35302",
+            "2611.28233",
             "2611.36967",
-            "2611.37204",
-            "2611.37400",
-            "2611.37881",
-            "2611.37351",
-            "2611.37947",
-            "2611.37952",
-            "2611.37867",
-            "2611.37936"
+            "2611.41367",
+            "2611.40294",
+            "2611.39198",
+            "2611.32917",
+            "2611.36774",
+            "2611.29966"
           ],
           "relevant": {
             "2611.37664": 2
           },
-          "latency_ms": 40.79,
+          "latency_ms": 80.28,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -398,20 +910,20 @@
           "query": "PocketRL reinforcement learning on single RTX 5090",
           "retrieved_ids": [
             "2611.37942",
+            "2611.41643",
+            "2611.41017",
+            "2611.41908",
+            "2611.39784",
             "2611.37870",
+            "2611.41246",
+            "2611.39870",
             "2611.37882",
-            "2611.37854",
-            "2611.37876",
-            "2611.37941",
-            "2611.37906",
-            "2611.37948",
-            "2611.37884",
-            "2611.37955"
+            "2611.41862"
           ],
           "relevant": {
             "2611.37942": 2
           },
-          "latency_ms": 47.28,
+          "latency_ms": 69.0,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -428,20 +940,20 @@
           "query": "CiPAL probabilistic learning algebraic constraints",
           "retrieved_ids": [
             "2611.37861",
+            "2611.40738",
+            "2611.40916",
             "2611.37947",
-            "2611.37867",
-            "2611.37955",
-            "2611.37884",
-            "2611.37882",
-            "2611.37204",
-            "2611.37953",
-            "2611.37899",
-            "2611.37870"
+            "2611.29094",
+            "2611.41457",
+            "2611.41815",
+            "2611.41411",
+            "2611.40982",
+            "2611.35215"
           ],
           "relevant": {
             "2611.37861": 2
           },
-          "latency_ms": 45.69,
+          "latency_ms": 52.45,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -458,20 +970,20 @@
           "query": "Sat3D-Bench 3D urban scene from single satellite image",
           "retrieved_ids": [
             "2611.37929",
-            "2611.37876",
-            "2611.37905",
-            "2611.37861",
-            "2611.37948",
-            "2611.37955",
-            "2611.37870",
-            "2611.37953",
-            "2611.37854",
-            "2611.37941"
+            "2611.20665",
+            "2611.20546",
+            "2611.38902",
+            "2611.41201",
+            "2611.41251",
+            "2611.41729",
+            "2611.41029",
+            "2611.19807",
+            "2611.41314"
           ],
           "relevant": {
             "2611.37929": 2
           },
-          "latency_ms": 49.04,
+          "latency_ms": 39.97,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -489,19 +1001,19 @@
           "retrieved_ids": [
             "2611.37857",
             "2611.37917",
+            "2611.40063",
+            "2611.41515",
+            "2611.41174",
+            "2611.40906",
+            "2611.36773",
+            "2611.41856",
             "2611.37936",
-            "2611.37934",
-            "2611.37947",
-            "2611.37938",
-            "2611.37400",
-            "2611.37957",
-            "2611.37870",
-            "2611.37906"
+            "2611.39274"
           ],
           "relevant": {
             "2611.37857": 2
           },
-          "latency_ms": 59.7,
+          "latency_ms": 60.34,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -518,20 +1030,20 @@
           "query": "verifying precomputed RAG embeddings on edge NPU hardware",
           "retrieved_ids": [
             "2611.37400",
-            "2611.37952",
-            "2611.37899",
-            "2611.37936",
-            "2611.37929",
-            "2611.37942",
-            "2611.37857",
-            "2611.37664",
-            "2611.37947",
-            "2611.36967"
+            "2611.25416",
+            "2611.41278",
+            "2611.40798",
+            "2611.41556",
+            "2611.31579",
+            "2611.40989",
+            "2611.22159",
+            "2611.41162",
+            "2611.14916"
           ],
           "relevant": {
             "2611.37400": 2
           },
-          "latency_ms": 65.04,
+          "latency_ms": 47.43,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -547,30 +1059,30 @@
           "query_id": "q07",
           "query": "editing neural network parameters directly without gradient descent",
           "retrieved_ids": [
+            "2611.41224",
+            "2611.36398",
+            "2611.40111",
+            "2611.39838",
+            "2611.41793",
+            "2611.41906",
             "2611.37936",
-            "2611.37948",
-            "2611.37942",
-            "2611.37861",
-            "2611.37884",
-            "2611.37947",
-            "2611.37870",
-            "2611.37938",
-            "2611.37882",
-            "2611.37952"
+            "2611.41496",
+            "2611.40882",
+            "2611.41174"
           ],
           "relevant": {
             "2611.37936": 2
           },
-          "latency_ms": 57.87,
+          "latency_ms": 62.62,
           "metrics": {
-            "hit@5": 1.0,
-            "recall@5": 1.0,
-            "mrr@5": 1.0,
-            "ndcg@5": 1.0,
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
             "hit@10": 1.0,
             "recall@10": 1.0,
-            "mrr@10": 1.0,
-            "ndcg@10": 1.0
+            "mrr@10": 0.1429,
+            "ndcg@10": 0.3333
           }
         },
         {
@@ -578,20 +1090,20 @@
           "query": "clinical AI assistant tracking intensive care patient records over time",
           "retrieved_ids": [
             "2611.37906",
-            "2611.37857",
-            "2611.37876",
-            "2611.37952",
-            "2611.37204",
-            "2611.37948",
-            "2611.37936",
-            "2611.37955",
-            "2611.37938",
-            "2611.37884"
+            "2611.39634",
+            "2611.41591",
+            "2611.28968",
+            "2611.25218",
+            "2611.41288",
+            "2611.40716",
+            "2611.12817",
+            "2611.41419",
+            "2611.39723"
           ],
           "relevant": {
             "2611.37906": 2
           },
-          "latency_ms": 61.33,
+          "latency_ms": 53.02,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -608,20 +1120,20 @@
           "query": "reshaping language model failures against red-teaming jailbreaks using honeypots",
           "retrieved_ids": [
             "2611.37917",
+            "2611.41281",
+            "2611.41910",
+            "2611.39414",
+            "2611.36773",
+            "2611.28502",
+            "2611.41116",
             "2611.37857",
-            "2611.37664",
-            "2611.37957",
-            "2611.37936",
-            "2611.37400",
-            "2611.37942",
-            "2611.37881",
-            "2611.37947",
-            "2611.37934"
+            "2611.41434",
+            "2611.39274"
           ],
           "relevant": {
             "2611.37917": 2
           },
-          "latency_ms": 34.87,
+          "latency_ms": 59.52,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -638,20 +1150,20 @@
           "query": "prioritizing hyperlinks in GitHub pull request code reviews",
           "retrieved_ids": [
             "2611.36967",
-            "2611.37664",
-            "2611.37936",
-            "2611.37957",
-            "2611.37204",
-            "2611.37952",
-            "2611.37917",
-            "2611.37881",
-            "2611.37400",
-            "2611.37857"
+            "2611.40508",
+            "2611.27743",
+            "2611.39561",
+            "2611.41203",
+            "2611.40294",
+            "2611.41278",
+            "2611.39145",
+            "2611.40161",
+            "2611.41627"
           ],
           "relevant": {
             "2611.36967": 2
           },
-          "latency_ms": 51.8,
+          "latency_ms": 67.21,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -668,20 +1180,20 @@
           "query": "multimodal key information extraction from visually rich screenshots",
           "retrieved_ids": [
             "2611.37351",
-            "2611.37952",
-            "2611.36967",
-            "2611.37204",
-            "2611.37934",
-            "2611.37948",
-            "2611.37929",
-            "2611.37664",
-            "2611.37899",
-            "2611.37905"
+            "2611.41580",
+            "2611.28295",
+            "2611.41210",
+            "2611.29419",
+            "2611.33649",
+            "2611.32203",
+            "2611.40240",
+            "2611.35508",
+            "2611.28379"
           ],
           "relevant": {
             "2611.37351": 2
           },
-          "latency_ms": 39.82,
+          "latency_ms": 58.91,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -700,13 +1212,13 @@
             "2611.37948",
             "2611.37854",
             "2611.37941",
-            "2611.37870",
-            "2611.37955",
-            "2611.37882",
-            "2611.37876",
-            "2611.37881",
-            "2611.37942",
-            "2611.37351"
+            "2611.41679",
+            "2611.41643",
+            "2611.41640",
+            "2611.41145",
+            "2611.41017",
+            "2611.41642",
+            "2611.41455"
           ],
           "relevant": {
             "2611.37948": 2,
@@ -714,16 +1226,16 @@
             "2611.37870": 2,
             "2611.37941": 1
           },
-          "latency_ms": 61.36,
+          "latency_ms": 58.45,
           "metrics": {
             "hit@5": 1.0,
-            "recall@5": 1.0,
+            "recall@5": 0.75,
             "mrr@5": 1.0,
-            "ndcg@5": 0.9797,
+            "ndcg@5": 0.7903,
             "hit@10": 1.0,
-            "recall@10": 1.0,
+            "recall@10": 0.75,
             "mrr@10": 1.0,
-            "ndcg@10": 0.9797
+            "ndcg@10": 0.7903
           }
         },
         {
@@ -731,62 +1243,62 @@
           "query": "LLM agents delegating tool calls and navigating knowledge graphs",
           "retrieved_ids": [
             "2611.37204",
+            "2611.41223",
+            "2611.40842",
+            "2611.32207",
+            "2611.41685",
+            "2611.14945",
             "2611.37957",
-            "2611.37917",
-            "2611.37936",
-            "2611.37857",
-            "2611.37955",
-            "2611.37941",
-            "2611.37948",
-            "2611.36967",
-            "2611.37906"
+            "2611.23629",
+            "2611.26062",
+            "2611.41382"
           ],
           "relevant": {
             "2611.37204": 2,
             "2611.37957": 2
           },
-          "latency_ms": 56.45,
+          "latency_ms": 64.09,
           "metrics": {
             "hit@5": 1.0,
-            "recall@5": 1.0,
+            "recall@5": 0.5,
             "mrr@5": 1.0,
-            "ndcg@5": 1.0,
+            "ndcg@5": 0.6131,
             "hit@10": 1.0,
             "recall@10": 1.0,
             "mrr@10": 1.0,
-            "ndcg@10": 1.0
+            "ndcg@10": 0.8175
           }
         },
         {
           "query_id": "q14",
           "query": "sparse attention positional encoding and grokking dynamics in transformers",
           "retrieved_ids": [
+            "2611.40792",
             "2611.37934",
+            "2611.41582",
+            "2611.39477",
+            "2611.39694",
+            "2611.31089",
+            "2611.40678",
+            "2611.40349",
             "2611.37952",
-            "2611.37870",
-            "2611.37948",
-            "2611.37938",
-            "2611.37882",
-            "2611.37899",
-            "2611.37876",
-            "2611.37942",
-            "2611.37351"
+            "2611.40596"
           ],
           "relevant": {
             "2611.37952": 2,
             "2611.37934": 2,
             "2611.37938": 1
           },
-          "latency_ms": 40.19,
+          "latency_ms": 63.49,
           "metrics": {
             "hit@5": 1.0,
-            "recall@5": 1.0,
-            "mrr@5": 1.0,
-            "ndcg@5": 0.979,
+            "recall@5": 0.3333,
+            "mrr@5": 0.5,
+            "ndcg@5": 0.351,
             "hit@10": 1.0,
-            "recall@10": 1.0,
-            "mrr@10": 1.0,
-            "ndcg@10": 0.979
+            "recall@10": 0.6667,
+            "mrr@10": 0.5,
+            "ndcg@10": 0.5184
           }
         },
         {
@@ -796,20 +1308,20 @@
             "2611.37867",
             "2611.37947",
             "2611.37953",
-            "2611.37882",
-            "2611.37861",
-            "2611.37870",
-            "2611.37884",
-            "2611.37204",
-            "2611.37955",
-            "2611.37938"
+            "2611.40916",
+            "2611.41091",
+            "2611.32125",
+            "2611.13209",
+            "2611.41815",
+            "2611.41235",
+            "2611.41224"
           ],
           "relevant": {
             "2611.37867": 2,
             "2611.37947": 2,
             "2611.37953": 2
           },
-          "latency_ms": 35.11,
+          "latency_ms": 52.61,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -819,27 +1331,788 @@
             "recall@10": 1.0,
             "mrr@10": 1.0,
             "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q16",
+          "query": "REWEAVE",
+          "retrieved_ids": [
+            "2611.41856",
+            "2611.41496",
+            "2611.16060",
+            "2611.33546",
+            "2611.41720",
+            "2611.29613",
+            "2611.16692",
+            "2611.40694",
+            "2611.41862",
+            "2611.25416"
+          ],
+          "relevant": {
+            "2611.16060": 2
+          },
+          "latency_ms": 55.94,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.3333,
+            "ndcg@5": 0.5,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 0.3333,
+            "ndcg@10": 0.5
+          }
+        },
+        {
+          "query_id": "q17",
+          "query": "VecDBLens",
+          "retrieved_ids": [
+            "2611.15105",
+            "2611.41685",
+            "2611.27117",
+            "2611.38271",
+            "2611.27931",
+            "2611.40702",
+            "2611.39979",
+            "2611.41395",
+            "2611.41692",
+            "2611.41343"
+          ],
+          "relevant": {
+            "2611.15105": 2
+          },
+          "latency_ms": 57.5,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q18",
+          "query": "LuthorSQL",
+          "retrieved_ids": [
+            "2611.17780",
+            "2611.31185",
+            "2611.22474",
+            "2611.31495",
+            "2611.26062",
+            "2611.12817",
+            "2611.41425",
+            "2611.37906",
+            "2611.40388",
+            "2611.14601"
+          ],
+          "relevant": {
+            "2611.17780": 2
+          },
+          "latency_ms": 64.33,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q19",
+          "query": "NoeVera",
+          "retrieved_ids": [
+            "2611.17184",
+            "2611.15904",
+            "2611.29255",
+            "2611.38902",
+            "2611.27931",
+            "2611.28502",
+            "2611.40906",
+            "2611.40926",
+            "2611.41580",
+            "2611.33546"
+          ],
+          "relevant": {
+            "2611.29255": 2
+          },
+          "latency_ms": 65.28,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.3333,
+            "ndcg@5": 0.5,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 0.3333,
+            "ndcg@10": 0.5
+          }
+        },
+        {
+          "query_id": "q20",
+          "query": "Trallie",
+          "retrieved_ids": [
+            "2611.30773",
+            "2611.39207",
+            "2611.33240",
+            "2611.39927",
+            "2611.39900",
+            "2611.29613",
+            "2611.41767",
+            "2611.40844",
+            "2611.39979",
+            "2611.13209"
+          ],
+          "relevant": {
+            "2611.30773": 2
+          },
+          "latency_ms": 59.73,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q21",
+          "query": "HME-PFD",
+          "retrieved_ids": [
+            "2611.29094",
+            "2611.40864",
+            "2611.26261",
+            "2611.41409",
+            "2611.39979",
+            "2611.41781",
+            "2611.34870",
+            "2611.41785",
+            "2611.39207",
+            "2611.30218"
+          ],
+          "relevant": {
+            "2611.29094": 2
+          },
+          "latency_ms": 47.79,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q22",
+          "query": "CHiLLER",
+          "retrieved_ids": [
+            "2611.36012",
+            "2611.40734",
+            "2611.41302",
+            "2611.28604",
+            "2611.41505",
+            "2611.32590",
+            "2611.33628",
+            "2611.26919",
+            "2611.40349",
+            "2611.35455"
+          ],
+          "relevant": {
+            "2611.36012": 2
+          },
+          "latency_ms": 59.04,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q23",
+          "query": "STORMGUIDE-FL",
+          "retrieved_ids": [
+            "2611.20975",
+            "2611.41660",
+            "2611.37905",
+            "2611.40960",
+            "2611.39339",
+            "2611.18442",
+            "2611.34925",
+            "2611.36385",
+            "2611.41732",
+            "2611.40631"
+          ],
+          "relevant": {
+            "2611.20975": 2
+          },
+          "latency_ms": 48.85,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q24",
+          "query": "HeriKGQA",
+          "retrieved_ids": [
+            "2611.15904",
+            "2611.40860",
+            "2611.39207",
+            "2611.25128",
+            "2611.41223",
+            "2611.26921",
+            "2611.41260",
+            "2611.39339",
+            "2611.27490",
+            "2611.40737"
+          ],
+          "relevant": {
+            "2611.15904": 2
+          },
+          "latency_ms": 56.02,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q25",
+          "query": "Auriga Hyperledger",
+          "retrieved_ids": [
+            "2611.14945",
+            "2611.14601",
+            "2611.39540",
+            "2611.16149",
+            "2611.39925",
+            "2611.35217",
+            "2611.30385",
+            "2611.36532",
+            "2611.39842",
+            "2611.28231"
+          ],
+          "relevant": {
+            "2611.14945": 2
+          },
+          "latency_ms": 53.98,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q26",
+          "query": "SIMQ ColBERT",
+          "retrieved_ids": [
+            "2611.30385",
+            "2611.22079",
+            "2611.36486",
+            "2611.41712",
+            "2611.14916",
+            "2611.37947",
+            "2611.31344",
+            "2611.40111",
+            "2611.29252",
+            "2611.35573"
+          ],
+          "relevant": {
+            "2611.22079": 2
+          },
+          "latency_ms": 41.98,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.5,
+            "ndcg@5": 0.6309,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 0.5,
+            "ndcg@10": 0.6309
+          }
+        },
+        {
+          "query_id": "q27",
+          "query": "ModernELECTRA",
+          "retrieved_ids": [
+            "2611.31495",
+            "2611.27931",
+            "2611.40844",
+            "2611.39889",
+            "2611.41224",
+            "2611.33240",
+            "2611.14765",
+            "2611.41000",
+            "2611.41129",
+            "2611.40817"
+          ],
+          "relevant": {
+            "2611.31495": 2
+          },
+          "latency_ms": 53.94,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q28",
+          "query": "updating stale map business listings using crowdsourced street photos",
+          "retrieved_ids": [
+            "2611.19807",
+            "2611.41388",
+            "2611.31682",
+            "2611.41029",
+            "2611.32091",
+            "2611.33763",
+            "2611.41201",
+            "2611.27743",
+            "2611.37929",
+            "2611.40673"
+          ],
+          "relevant": {
+            "2611.19807": 2
+          },
+          "latency_ms": 59.4,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q29",
+          "query": "fast isolated code execution sandboxes for autonomous coding agents",
+          "retrieved_ids": [
+            "2611.22171",
+            "2611.39516",
+            "2611.33098",
+            "2611.40353",
+            "2611.31554",
+            "2611.14945",
+            "2611.37957",
+            "2611.41434",
+            "2611.40798",
+            "2611.37936"
+          ],
+          "relevant": {
+            "2611.22171": 2
+          },
+          "latency_ms": 44.63,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q30",
+          "query": "preventing wrong SQL queries from getting lucky rewards on a single test database",
+          "retrieved_ids": [
+            "2611.34363",
+            "2611.26861",
+            "2611.27474",
+            "2611.41413",
+            "2611.28516",
+            "2611.18338",
+            "2611.35121",
+            "2611.40528",
+            "2611.29009",
+            "2611.17780"
+          ],
+          "relevant": {
+            "2611.34363": 2
+          },
+          "latency_ms": 72.7,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q31",
+          "query": "why longer history windows beat bigger architectures for predicting customer actions",
+          "retrieved_ids": [
+            "2611.26521",
+            "2611.40555",
+            "2611.27514",
+            "2611.40596",
+            "2611.29462",
+            "2611.41270",
+            "2611.41874",
+            "2611.40623",
+            "2611.36905",
+            "2611.34576"
+          ],
+          "relevant": {
+            "2611.26521": 2
+          },
+          "latency_ms": 54.04,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q32",
+          "query": "migrating search queries to a new embedding model without reindexing the whole corpus",
+          "retrieved_ids": [
+            "2611.26919",
+            "2611.39198",
+            "2611.35672",
+            "2611.31344",
+            "2611.31679",
+            "2611.33653",
+            "2611.20758",
+            "2611.28645",
+            "2611.27910",
+            "2611.34366"
+          ],
+          "relevant": {
+            "2611.26919": 2
+          },
+          "latency_ms": 54.41,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q33",
+          "query": "detecting subtle meaning-reversing document traps that fool dense cosine retrievers",
+          "retrieved_ids": [
+            "2611.38271",
+            "2611.36773",
+            "2611.39311",
+            "2611.41367",
+            "2611.31442",
+            "2611.39357",
+            "2611.34366",
+            "2611.36486",
+            "2611.29966",
+            "2611.28295"
+          ],
+          "relevant": {
+            "2611.31442": 2
+          },
+          "latency_ms": 51.29,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.2,
+            "ndcg@5": 0.3869,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 0.2,
+            "ndcg@10": 0.3869
+          }
+        },
+        {
+          "query_id": "q34",
+          "query": "evidence-grounded conversational nutrition and diet advisor avoiding unsupported claims",
+          "retrieved_ids": [
+            "2611.29988",
+            "2611.28946",
+            "2611.40576",
+            "2611.29697",
+            "2611.40519",
+            "2611.41125",
+            "2611.30243",
+            "2611.39498",
+            "2611.40039",
+            "2611.41860"
+          ],
+          "relevant": {
+            "2611.29988": 2
+          },
+          "latency_ms": 58.89,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q35",
+          "query": "mobile university assistant helping students navigate exam deferral policies",
+          "retrieved_ids": [
+            "2611.32266",
+            "2611.36012",
+            "2611.40952",
+            "2611.41874",
+            "2611.33240",
+            "2611.39784",
+            "2611.39870",
+            "2611.41383",
+            "2611.41263",
+            "2611.39889"
+          ],
+          "relevant": {
+            "2611.32266": 2
+          },
+          "latency_ms": 68.78,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q36",
+          "query": "vector database indexing HNSW dynamic hybrid dense sparse and multi-vector retrieval",
+          "retrieved_ids": [
+            "2611.20758",
+            "2611.15105",
+            "2611.22079",
+            "2611.28555",
+            "2611.19077",
+            "2611.16060",
+            "2611.32908",
+            "2611.20132",
+            "2611.29948",
+            "2611.12539"
+          ],
+          "relevant": {
+            "2611.16060": 2,
+            "2611.15105": 2,
+            "2611.20758": 2,
+            "2611.22079": 2,
+            "2611.28555": 1
+          },
+          "latency_ms": 48.83,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.8,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.8454,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9778
+          }
+        },
+        {
+          "query_id": "q37",
+          "query": "text-to-SQL LLM agents and trustworthy execution evaluation",
+          "retrieved_ids": [
+            "2611.17780",
+            "2611.36738",
+            "2611.41327",
+            "2611.38183",
+            "2611.41382",
+            "2611.31554",
+            "2611.41223",
+            "2611.41281",
+            "2611.29009",
+            "2611.41434"
+          ],
+          "relevant": {
+            "2611.17780": 2,
+            "2611.34363": 2
+          },
+          "latency_ms": 46.66,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.5,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.6131,
+            "hit@10": 1.0,
+            "recall@10": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.6131
+          }
+        },
+        {
+          "query_id": "q38",
+          "query": "entity resolution and interpretable record matching with LLMs and transformers",
+          "retrieved_ids": [
+            "2611.22485",
+            "2611.15185",
+            "2611.26062",
+            "2611.20511",
+            "2611.20845",
+            "2611.18338",
+            "2611.20979",
+            "2611.19418",
+            "2611.27910",
+            "2611.17044"
+          ],
+          "relevant": {
+            "2611.22485": 2,
+            "2611.15185": 2,
+            "2611.27910": 2
+          },
+          "latency_ms": 47.22,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.6667,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.7654,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9066
+          }
+        },
+        {
+          "query_id": "q39",
+          "query": "multimodal document retrieval and structured scientific information extraction",
+          "retrieved_ids": [
+            "2611.28295",
+            "2611.40039",
+            "2611.37351",
+            "2611.39552",
+            "2611.29419",
+            "2611.41210",
+            "2611.34366",
+            "2611.32203",
+            "2611.33649",
+            "2611.41580"
+          ],
+          "relevant": {
+            "2611.28295": 2,
+            "2611.29419": 2,
+            "2611.37351": 1
+          },
+          "latency_ms": 73.33,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.8642,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.8642
+          }
+        },
+        {
+          "query_id": "q40",
+          "query": "routing and ensembling language models across workloads to cut inference cost",
+          "retrieved_ids": [
+            "2611.40821",
+            "2611.13209",
+            "2611.40388",
+            "2611.39813",
+            "2611.41565",
+            "2611.33098",
+            "2611.38183",
+            "2611.34627",
+            "2611.39149",
+            "2611.41253"
+          ],
+          "relevant": {
+            "2611.13209": 2,
+            "2611.34627": 2,
+            "2611.33098": 2
+          },
+          "latency_ms": 48.02,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.3333,
+            "mrr@5": 0.5,
+            "ndcg@5": 0.2961,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 0.5,
+            "ndcg@10": 0.6113
           }
         }
       ]
     },
     {
       "mode": "hybrid",
-      "query_count": 15,
+      "query_count": 40,
       "metrics": {
-        "hit@5": 1.0,
-        "recall@5": 1.0,
-        "mrr@5": 1.0,
-        "ndcg@5": 0.9972,
+        "hit@5": 0.975,
+        "recall@5": 0.8971,
+        "mrr@5": 0.93,
+        "ndcg@5": 0.8881,
         "hit@10": 1.0,
-        "recall@10": 1.0,
-        "mrr@10": 1.0,
-        "ndcg@10": 0.9972
+        "recall@10": 0.9729,
+        "mrr@10": 0.9336,
+        "ndcg@10": 0.9205
       },
       "latency_ms": {
-        "mean": 49.75,
-        "p50": 54.24,
-        "p95": 62.02
+        "mean": 54.22,
+        "p50": 53.04,
+        "p95": 72.7
       },
       "details": [
         {
@@ -847,20 +2120,20 @@
           "query": "Jev zero-shot document reranking reproducibility",
           "retrieved_ids": [
             "2611.37664",
+            "2611.35302",
+            "2611.28233",
             "2611.36967",
-            "2611.37204",
-            "2611.37400",
-            "2611.37881",
-            "2611.37351",
-            "2611.37947",
-            "2611.37952",
-            "2611.37867",
-            "2611.37936"
+            "2611.41367",
+            "2611.40294",
+            "2611.39198",
+            "2611.32917",
+            "2611.36774",
+            "2611.29966"
           ],
           "relevant": {
             "2611.37664": 2
           },
-          "latency_ms": 56.26,
+          "latency_ms": 74.61,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -877,20 +2150,20 @@
           "query": "PocketRL reinforcement learning on single RTX 5090",
           "retrieved_ids": [
             "2611.37942",
+            "2611.41643",
+            "2611.41017",
+            "2611.41908",
+            "2611.39784",
             "2611.37870",
+            "2611.41246",
+            "2611.39870",
             "2611.37882",
-            "2611.37854",
-            "2611.37876",
-            "2611.37941",
-            "2611.37906",
-            "2611.37948",
-            "2611.37884",
-            "2611.37955"
+            "2611.41862"
           ],
           "relevant": {
             "2611.37942": 2
           },
-          "latency_ms": 55.67,
+          "latency_ms": 43.23,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -907,20 +2180,20 @@
           "query": "CiPAL probabilistic learning algebraic constraints",
           "retrieved_ids": [
             "2611.37861",
+            "2611.40738",
+            "2611.40916",
             "2611.37947",
-            "2611.37867",
-            "2611.37955",
-            "2611.37884",
-            "2611.37882",
-            "2611.37204",
-            "2611.37953",
-            "2611.37899",
-            "2611.37870"
+            "2611.29094",
+            "2611.41457",
+            "2611.41815",
+            "2611.41411",
+            "2611.40982",
+            "2611.35215"
           ],
           "relevant": {
             "2611.37861": 2
           },
-          "latency_ms": 39.83,
+          "latency_ms": 49.15,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -937,20 +2210,20 @@
           "query": "Sat3D-Bench 3D urban scene from single satellite image",
           "retrieved_ids": [
             "2611.37929",
-            "2611.37876",
-            "2611.37905",
-            "2611.37861",
-            "2611.37948",
-            "2611.37955",
-            "2611.37870",
-            "2611.37953",
-            "2611.37854",
-            "2611.37941"
+            "2611.20665",
+            "2611.20546",
+            "2611.38902",
+            "2611.41201",
+            "2611.41251",
+            "2611.41729",
+            "2611.41029",
+            "2611.19807",
+            "2611.41314"
           ],
           "relevant": {
             "2611.37929": 2
           },
-          "latency_ms": 40.18,
+          "latency_ms": 57.39,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -968,19 +2241,19 @@
           "retrieved_ids": [
             "2611.37857",
             "2611.37917",
+            "2611.40063",
+            "2611.41515",
+            "2611.41174",
+            "2611.40906",
+            "2611.36773",
+            "2611.41856",
             "2611.37936",
-            "2611.37934",
-            "2611.37947",
-            "2611.37938",
-            "2611.37400",
-            "2611.37957",
-            "2611.37870",
-            "2611.37906"
+            "2611.39274"
           ],
           "relevant": {
             "2611.37857": 2
           },
-          "latency_ms": 56.89,
+          "latency_ms": 45.1,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -997,20 +2270,20 @@
           "query": "verifying precomputed RAG embeddings on edge NPU hardware",
           "retrieved_ids": [
             "2611.37400",
-            "2611.37952",
-            "2611.37899",
-            "2611.37936",
-            "2611.37929",
-            "2611.37942",
-            "2611.37857",
-            "2611.37664",
-            "2611.37947",
-            "2611.36967"
+            "2611.25416",
+            "2611.41278",
+            "2611.40798",
+            "2611.41556",
+            "2611.31579",
+            "2611.40989",
+            "2611.22159",
+            "2611.41162",
+            "2611.14916"
           ],
           "relevant": {
             "2611.37400": 2
           },
-          "latency_ms": 62.3,
+          "latency_ms": 58.7,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -1026,30 +2299,30 @@
           "query_id": "q07",
           "query": "editing neural network parameters directly without gradient descent",
           "retrieved_ids": [
+            "2611.41224",
+            "2611.36398",
+            "2611.40111",
+            "2611.39838",
+            "2611.41793",
+            "2611.41906",
             "2611.37936",
-            "2611.37948",
-            "2611.37942",
-            "2611.37861",
-            "2611.37884",
-            "2611.37947",
-            "2611.37870",
-            "2611.37938",
-            "2611.37882",
-            "2611.37952"
+            "2611.41496",
+            "2611.40882",
+            "2611.41174"
           ],
           "relevant": {
             "2611.37936": 2
           },
-          "latency_ms": 61.89,
+          "latency_ms": 42.86,
           "metrics": {
-            "hit@5": 1.0,
-            "recall@5": 1.0,
-            "mrr@5": 1.0,
-            "ndcg@5": 1.0,
+            "hit@5": 0.0,
+            "recall@5": 0.0,
+            "mrr@5": 0.0,
+            "ndcg@5": 0.0,
             "hit@10": 1.0,
             "recall@10": 1.0,
-            "mrr@10": 1.0,
-            "ndcg@10": 1.0
+            "mrr@10": 0.1429,
+            "ndcg@10": 0.3333
           }
         },
         {
@@ -1057,20 +2330,20 @@
           "query": "clinical AI assistant tracking intensive care patient records over time",
           "retrieved_ids": [
             "2611.37906",
-            "2611.37857",
-            "2611.37876",
-            "2611.37952",
-            "2611.37204",
-            "2611.37948",
-            "2611.37936",
-            "2611.37955",
-            "2611.37938",
-            "2611.37884"
+            "2611.39634",
+            "2611.41591",
+            "2611.28968",
+            "2611.25218",
+            "2611.41288",
+            "2611.40716",
+            "2611.12817",
+            "2611.41419",
+            "2611.39723"
           ],
           "relevant": {
             "2611.37906": 2
           },
-          "latency_ms": 37.1,
+          "latency_ms": 39.77,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -1087,20 +2360,20 @@
           "query": "reshaping language model failures against red-teaming jailbreaks using honeypots",
           "retrieved_ids": [
             "2611.37917",
+            "2611.41281",
+            "2611.41910",
+            "2611.39414",
+            "2611.36773",
+            "2611.28502",
+            "2611.41116",
             "2611.37857",
-            "2611.37664",
-            "2611.37957",
-            "2611.37936",
-            "2611.37400",
-            "2611.37942",
-            "2611.37881",
-            "2611.37947",
-            "2611.37934"
+            "2611.41434",
+            "2611.39274"
           ],
           "relevant": {
             "2611.37917": 2
           },
-          "latency_ms": 40.51,
+          "latency_ms": 59.71,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -1117,20 +2390,20 @@
           "query": "prioritizing hyperlinks in GitHub pull request code reviews",
           "retrieved_ids": [
             "2611.36967",
-            "2611.37664",
-            "2611.37936",
-            "2611.37957",
-            "2611.37204",
-            "2611.37952",
-            "2611.37917",
-            "2611.37881",
-            "2611.37400",
-            "2611.37857"
+            "2611.40508",
+            "2611.27743",
+            "2611.39561",
+            "2611.41203",
+            "2611.40294",
+            "2611.41278",
+            "2611.39145",
+            "2611.40161",
+            "2611.41627"
           ],
           "relevant": {
             "2611.36967": 2
           },
-          "latency_ms": 58.69,
+          "latency_ms": 60.34,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -1147,20 +2420,20 @@
           "query": "multimodal key information extraction from visually rich screenshots",
           "retrieved_ids": [
             "2611.37351",
-            "2611.37952",
-            "2611.36967",
-            "2611.37204",
-            "2611.37934",
-            "2611.37948",
-            "2611.37929",
-            "2611.37664",
-            "2611.37899",
-            "2611.37905"
+            "2611.41580",
+            "2611.28295",
+            "2611.41210",
+            "2611.29419",
+            "2611.33649",
+            "2611.32203",
+            "2611.40240",
+            "2611.35508",
+            "2611.28379"
           ],
           "relevant": {
             "2611.37351": 2
           },
-          "latency_ms": 35.32,
+          "latency_ms": 48.65,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -1179,13 +2452,13 @@
             "2611.37854",
             "2611.37948",
             "2611.37941",
-            "2611.37870",
-            "2611.37955",
-            "2611.37882",
-            "2611.37876",
-            "2611.37881",
-            "2611.37942",
-            "2611.37351"
+            "2611.41679",
+            "2611.41643",
+            "2611.41640",
+            "2611.41145",
+            "2611.41017",
+            "2611.41642",
+            "2611.41455"
           ],
           "relevant": {
             "2611.37948": 2,
@@ -1193,16 +2466,16 @@
             "2611.37870": 2,
             "2611.37941": 1
           },
-          "latency_ms": 54.24,
+          "latency_ms": 42.46,
           "metrics": {
             "hit@5": 1.0,
-            "recall@5": 1.0,
+            "recall@5": 0.75,
             "mrr@5": 1.0,
-            "ndcg@5": 0.9797,
+            "ndcg@5": 0.7903,
             "hit@10": 1.0,
-            "recall@10": 1.0,
+            "recall@10": 0.75,
             "mrr@10": 1.0,
-            "ndcg@10": 0.9797
+            "ndcg@10": 0.7903
           }
         },
         {
@@ -1210,62 +2483,62 @@
           "query": "LLM agents delegating tool calls and navigating knowledge graphs",
           "retrieved_ids": [
             "2611.37204",
+            "2611.41223",
+            "2611.40842",
+            "2611.32207",
+            "2611.41685",
+            "2611.14945",
             "2611.37957",
-            "2611.37917",
-            "2611.37936",
-            "2611.37857",
-            "2611.37955",
-            "2611.37941",
-            "2611.37948",
-            "2611.36967",
-            "2611.37906"
+            "2611.23629",
+            "2611.26062",
+            "2611.41382"
           ],
           "relevant": {
             "2611.37204": 2,
             "2611.37957": 2
           },
-          "latency_ms": 48.56,
+          "latency_ms": 57.92,
           "metrics": {
             "hit@5": 1.0,
-            "recall@5": 1.0,
+            "recall@5": 0.5,
             "mrr@5": 1.0,
-            "ndcg@5": 1.0,
+            "ndcg@5": 0.6131,
             "hit@10": 1.0,
             "recall@10": 1.0,
             "mrr@10": 1.0,
-            "ndcg@10": 1.0
+            "ndcg@10": 0.8175
           }
         },
         {
           "query_id": "q14",
           "query": "sparse attention positional encoding and grokking dynamics in transformers",
           "retrieved_ids": [
+            "2611.40792",
             "2611.37934",
+            "2611.41582",
+            "2611.39477",
+            "2611.39694",
+            "2611.31089",
+            "2611.40678",
+            "2611.40349",
             "2611.37952",
-            "2611.37870",
-            "2611.37948",
-            "2611.37938",
-            "2611.37882",
-            "2611.37899",
-            "2611.37876",
-            "2611.37942",
-            "2611.37351"
+            "2611.40596"
           ],
           "relevant": {
             "2611.37952": 2,
             "2611.37934": 2,
             "2611.37938": 1
           },
-          "latency_ms": 60.21,
+          "latency_ms": 53.2,
           "metrics": {
             "hit@5": 1.0,
-            "recall@5": 1.0,
-            "mrr@5": 1.0,
-            "ndcg@5": 0.979,
+            "recall@5": 0.3333,
+            "mrr@5": 0.5,
+            "ndcg@5": 0.351,
             "hit@10": 1.0,
-            "recall@10": 1.0,
-            "mrr@10": 1.0,
-            "ndcg@10": 0.979
+            "recall@10": 0.6667,
+            "mrr@10": 0.5,
+            "ndcg@10": 0.5184
           }
         },
         {
@@ -1275,20 +2548,20 @@
             "2611.37867",
             "2611.37947",
             "2611.37953",
-            "2611.37882",
-            "2611.37861",
-            "2611.37870",
-            "2611.37884",
-            "2611.37204",
-            "2611.37955",
-            "2611.37938"
+            "2611.40916",
+            "2611.41091",
+            "2611.32125",
+            "2611.13209",
+            "2611.41815",
+            "2611.41235",
+            "2611.41224"
           ],
           "relevant": {
             "2611.37867": 2,
             "2611.37947": 2,
             "2611.37953": 2
           },
-          "latency_ms": 38.57,
+          "latency_ms": 54.25,
           "metrics": {
             "hit@5": 1.0,
             "recall@5": 1.0,
@@ -1298,6 +2571,767 @@
             "recall@10": 1.0,
             "mrr@10": 1.0,
             "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q16",
+          "query": "REWEAVE",
+          "retrieved_ids": [
+            "2611.16060",
+            "2611.41856",
+            "2611.41496",
+            "2611.33546",
+            "2611.41720",
+            "2611.29613",
+            "2611.16692",
+            "2611.40694",
+            "2611.41862",
+            "2611.25416"
+          ],
+          "relevant": {
+            "2611.16060": 2
+          },
+          "latency_ms": 67.24,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q17",
+          "query": "VecDBLens",
+          "retrieved_ids": [
+            "2611.15105",
+            "2611.41685",
+            "2611.27117",
+            "2611.38271",
+            "2611.27931",
+            "2611.40702",
+            "2611.39979",
+            "2611.41395",
+            "2611.41692",
+            "2611.41343"
+          ],
+          "relevant": {
+            "2611.15105": 2
+          },
+          "latency_ms": 63.77,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q18",
+          "query": "LuthorSQL",
+          "retrieved_ids": [
+            "2611.17780",
+            "2611.31185",
+            "2611.22474",
+            "2611.31495",
+            "2611.26062",
+            "2611.12817",
+            "2611.41425",
+            "2611.37906",
+            "2611.40388",
+            "2611.14601"
+          ],
+          "relevant": {
+            "2611.17780": 2
+          },
+          "latency_ms": 52.87,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q19",
+          "query": "NoeVera",
+          "retrieved_ids": [
+            "2611.29255",
+            "2611.17184",
+            "2611.15904",
+            "2611.38902",
+            "2611.27931",
+            "2611.28502",
+            "2611.40906",
+            "2611.40926",
+            "2611.41580",
+            "2611.33546"
+          ],
+          "relevant": {
+            "2611.29255": 2
+          },
+          "latency_ms": 60.1,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q20",
+          "query": "Trallie",
+          "retrieved_ids": [
+            "2611.30773",
+            "2611.39207",
+            "2611.33240",
+            "2611.39927",
+            "2611.39900",
+            "2611.29613",
+            "2611.41767",
+            "2611.40844",
+            "2611.39979",
+            "2611.13209"
+          ],
+          "relevant": {
+            "2611.30773": 2
+          },
+          "latency_ms": 72.6,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q21",
+          "query": "HME-PFD",
+          "retrieved_ids": [
+            "2611.29094",
+            "2611.40864",
+            "2611.26261",
+            "2611.41409",
+            "2611.39979",
+            "2611.41781",
+            "2611.34870",
+            "2611.41785",
+            "2611.39207",
+            "2611.30218"
+          ],
+          "relevant": {
+            "2611.29094": 2
+          },
+          "latency_ms": 56.1,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q22",
+          "query": "CHiLLER",
+          "retrieved_ids": [
+            "2611.36012",
+            "2611.40734",
+            "2611.41302",
+            "2611.28604",
+            "2611.41505",
+            "2611.32590",
+            "2611.33628",
+            "2611.26919",
+            "2611.40349",
+            "2611.35455"
+          ],
+          "relevant": {
+            "2611.36012": 2
+          },
+          "latency_ms": 39.28,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q23",
+          "query": "STORMGUIDE-FL",
+          "retrieved_ids": [
+            "2611.20975",
+            "2611.41660",
+            "2611.37905",
+            "2611.40960",
+            "2611.39339",
+            "2611.18442",
+            "2611.34925",
+            "2611.36385",
+            "2611.41732",
+            "2611.40631"
+          ],
+          "relevant": {
+            "2611.20975": 2
+          },
+          "latency_ms": 70.73,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q24",
+          "query": "HeriKGQA",
+          "retrieved_ids": [
+            "2611.15904",
+            "2611.40860",
+            "2611.39207",
+            "2611.25128",
+            "2611.41223",
+            "2611.26921",
+            "2611.41260",
+            "2611.39339",
+            "2611.27490",
+            "2611.40737"
+          ],
+          "relevant": {
+            "2611.15904": 2
+          },
+          "latency_ms": 59.75,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q25",
+          "query": "Auriga Hyperledger",
+          "retrieved_ids": [
+            "2611.14945",
+            "2611.14601",
+            "2611.39540",
+            "2611.16149",
+            "2611.39925",
+            "2611.35217",
+            "2611.30385",
+            "2611.36532",
+            "2611.39842",
+            "2611.28231"
+          ],
+          "relevant": {
+            "2611.14945": 2
+          },
+          "latency_ms": 64.77,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q26",
+          "query": "SIMQ ColBERT",
+          "retrieved_ids": [
+            "2611.22079",
+            "2611.30385",
+            "2611.36486",
+            "2611.41712",
+            "2611.14916",
+            "2611.37947",
+            "2611.31344",
+            "2611.40111",
+            "2611.29252",
+            "2611.35573"
+          ],
+          "relevant": {
+            "2611.22079": 2
+          },
+          "latency_ms": 43.04,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q27",
+          "query": "ModernELECTRA",
+          "retrieved_ids": [
+            "2611.31495",
+            "2611.27931",
+            "2611.40844",
+            "2611.39889",
+            "2611.41224",
+            "2611.33240",
+            "2611.14765",
+            "2611.41000",
+            "2611.41129",
+            "2611.40817"
+          ],
+          "relevant": {
+            "2611.31495": 2
+          },
+          "latency_ms": 60.5,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q28",
+          "query": "updating stale map business listings using crowdsourced street photos",
+          "retrieved_ids": [
+            "2611.19807",
+            "2611.41388",
+            "2611.31682",
+            "2611.41029",
+            "2611.32091",
+            "2611.33763",
+            "2611.41201",
+            "2611.27743",
+            "2611.37929",
+            "2611.40673"
+          ],
+          "relevant": {
+            "2611.19807": 2
+          },
+          "latency_ms": 52.88,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q29",
+          "query": "fast isolated code execution sandboxes for autonomous coding agents",
+          "retrieved_ids": [
+            "2611.22171",
+            "2611.39516",
+            "2611.33098",
+            "2611.40353",
+            "2611.31554",
+            "2611.14945",
+            "2611.37957",
+            "2611.41434",
+            "2611.40798",
+            "2611.37936"
+          ],
+          "relevant": {
+            "2611.22171": 2
+          },
+          "latency_ms": 78.01,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q30",
+          "query": "preventing wrong SQL queries from getting lucky rewards on a single test database",
+          "retrieved_ids": [
+            "2611.34363",
+            "2611.26861",
+            "2611.27474",
+            "2611.41413",
+            "2611.28516",
+            "2611.18338",
+            "2611.35121",
+            "2611.40528",
+            "2611.29009",
+            "2611.17780"
+          ],
+          "relevant": {
+            "2611.34363": 2
+          },
+          "latency_ms": 65.38,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q31",
+          "query": "why longer history windows beat bigger architectures for predicting customer actions",
+          "retrieved_ids": [
+            "2611.26521",
+            "2611.40555",
+            "2611.27514",
+            "2611.40596",
+            "2611.29462",
+            "2611.41270",
+            "2611.41874",
+            "2611.40623",
+            "2611.36905",
+            "2611.34576"
+          ],
+          "relevant": {
+            "2611.26521": 2
+          },
+          "latency_ms": 47.27,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q32",
+          "query": "migrating search queries to a new embedding model without reindexing the whole corpus",
+          "retrieved_ids": [
+            "2611.26919",
+            "2611.39198",
+            "2611.35672",
+            "2611.31344",
+            "2611.31679",
+            "2611.33653",
+            "2611.20758",
+            "2611.28645",
+            "2611.27910",
+            "2611.34366"
+          ],
+          "relevant": {
+            "2611.26919": 2
+          },
+          "latency_ms": 43.27,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q33",
+          "query": "detecting subtle meaning-reversing document traps that fool dense cosine retrievers",
+          "retrieved_ids": [
+            "2611.38271",
+            "2611.36773",
+            "2611.39311",
+            "2611.41367",
+            "2611.31442",
+            "2611.39357",
+            "2611.34366",
+            "2611.36486",
+            "2611.29966",
+            "2611.28295"
+          ],
+          "relevant": {
+            "2611.31442": 2
+          },
+          "latency_ms": 49.0,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 0.2,
+            "ndcg@5": 0.3869,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 0.2,
+            "ndcg@10": 0.3869
+          }
+        },
+        {
+          "query_id": "q34",
+          "query": "evidence-grounded conversational nutrition and diet advisor avoiding unsupported claims",
+          "retrieved_ids": [
+            "2611.29988",
+            "2611.28946",
+            "2611.40576",
+            "2611.29697",
+            "2611.40519",
+            "2611.41125",
+            "2611.30243",
+            "2611.39498",
+            "2611.40039",
+            "2611.41860"
+          ],
+          "relevant": {
+            "2611.29988": 2
+          },
+          "latency_ms": 49.12,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q35",
+          "query": "mobile university assistant helping students navigate exam deferral policies",
+          "retrieved_ids": [
+            "2611.32266",
+            "2611.36012",
+            "2611.40952",
+            "2611.41874",
+            "2611.33240",
+            "2611.39784",
+            "2611.39870",
+            "2611.41383",
+            "2611.41263",
+            "2611.39889"
+          ],
+          "relevant": {
+            "2611.32266": 2
+          },
+          "latency_ms": 58.59,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 1.0
+          }
+        },
+        {
+          "query_id": "q36",
+          "query": "vector database indexing HNSW dynamic hybrid dense sparse and multi-vector retrieval",
+          "retrieved_ids": [
+            "2611.20758",
+            "2611.15105",
+            "2611.22079",
+            "2611.28555",
+            "2611.19077",
+            "2611.16060",
+            "2611.32908",
+            "2611.20132",
+            "2611.29948",
+            "2611.12539"
+          ],
+          "relevant": {
+            "2611.16060": 2,
+            "2611.15105": 2,
+            "2611.20758": 2,
+            "2611.22079": 2,
+            "2611.28555": 1
+          },
+          "latency_ms": 43.14,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.8,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.8454,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9778
+          }
+        },
+        {
+          "query_id": "q37",
+          "query": "text-to-SQL LLM agents and trustworthy execution evaluation",
+          "retrieved_ids": [
+            "2611.17780",
+            "2611.36738",
+            "2611.41327",
+            "2611.38183",
+            "2611.41382",
+            "2611.31554",
+            "2611.41223",
+            "2611.41281",
+            "2611.29009",
+            "2611.41434"
+          ],
+          "relevant": {
+            "2611.17780": 2,
+            "2611.34363": 2
+          },
+          "latency_ms": 41.17,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.5,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.6131,
+            "hit@10": 1.0,
+            "recall@10": 0.5,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.6131
+          }
+        },
+        {
+          "query_id": "q38",
+          "query": "entity resolution and interpretable record matching with LLMs and transformers",
+          "retrieved_ids": [
+            "2611.22485",
+            "2611.15185",
+            "2611.26062",
+            "2611.20511",
+            "2611.20845",
+            "2611.18338",
+            "2611.20979",
+            "2611.19418",
+            "2611.27910",
+            "2611.17044"
+          ],
+          "relevant": {
+            "2611.22485": 2,
+            "2611.15185": 2,
+            "2611.27910": 2
+          },
+          "latency_ms": 44.52,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.6667,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.7654,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.9066
+          }
+        },
+        {
+          "query_id": "q39",
+          "query": "multimodal document retrieval and structured scientific information extraction",
+          "retrieved_ids": [
+            "2611.28295",
+            "2611.40039",
+            "2611.37351",
+            "2611.39552",
+            "2611.29419",
+            "2611.41210",
+            "2611.34366",
+            "2611.32203",
+            "2611.33649",
+            "2611.41580"
+          ],
+          "relevant": {
+            "2611.28295": 2,
+            "2611.29419": 2,
+            "2611.37351": 1
+          },
+          "latency_ms": 49.82,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 1.0,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.8642,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 1.0,
+            "ndcg@10": 0.8642
+          }
+        },
+        {
+          "query_id": "q40",
+          "query": "routing and ensembling language models across workloads to cut inference cost",
+          "retrieved_ids": [
+            "2611.40821",
+            "2611.13209",
+            "2611.40388",
+            "2611.39813",
+            "2611.41565",
+            "2611.33098",
+            "2611.38183",
+            "2611.34627",
+            "2611.39149",
+            "2611.41253"
+          ],
+          "relevant": {
+            "2611.13209": 2,
+            "2611.34627": 2,
+            "2611.33098": 2
+          },
+          "latency_ms": 48.45,
+          "metrics": {
+            "hit@5": 1.0,
+            "recall@5": 0.3333,
+            "mrr@5": 0.5,
+            "ndcg@5": 0.2961,
+            "hit@10": 1.0,
+            "recall@10": 1.0,
+            "mrr@10": 0.5,
+            "ndcg@10": 0.6113
           }
         }
       ]
