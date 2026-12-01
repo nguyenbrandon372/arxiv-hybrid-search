@@ -11,6 +11,7 @@ import pytest
 from app.eval_metrics import (
     EvalQuery,
     evaluate_mode,
+    extract_plan_summary,
     format_markdown_report,
     hit_rate_at_k,
     load_eval_queries,
@@ -139,3 +140,35 @@ def test_evaluate_mode_and_markdown_report() -> None:
     )
     assert "| `hybrid` |" in md
     assert "Recall@5" in md
+
+
+def test_extract_plan_summary_parses_indexes_and_buffers() -> None:
+    sample_explain = {
+        "Planning Time": 1.25,
+        "Execution Time": 4.75,
+        "Plan": {
+            "Node Type": "Limit",
+            "Shared Hit Blocks": 42,
+            "Shared Read Blocks": 2,
+            "Plans": [
+                {
+                    "Node Type": "Index Scan",
+                    "Index Name": "idx_chunks_embedding_hnsw",
+                    "Relation Name": "chunks",
+                },
+                {
+                    "Node Type": "Bitmap Index Scan",
+                    "Index Name": "idx_chunks_search_tsv",
+                    "Relation Name": "chunks",
+                },
+            ],
+        },
+    }
+    summary = extract_plan_summary(sample_explain)
+    assert summary["planning_time_ms"] == 1.25
+    assert summary["execution_time_ms"] == 4.75
+    assert summary["shared_hit_blocks"] == 42
+    assert summary["shared_read_blocks"] == 2
+    assert "Index Scan(idx_chunks_embedding_hnsw)" in summary["indexes_used"]
+    assert "Bitmap Index Scan(idx_chunks_search_tsv)" in summary["indexes_used"]
+    assert summary["seq_scans"] == []

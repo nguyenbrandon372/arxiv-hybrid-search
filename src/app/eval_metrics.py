@@ -323,3 +323,38 @@ def format_markdown_report(
 
     lines.append("")
     return "\n".join(lines)
+
+
+def extract_plan_summary(explain_json: Mapping[str, Any]) -> dict[str, Any]:
+    """Extract execution time, buffer counts, and scan/index nodes from EXPLAIN JSON."""
+    indexes_used: list[str] = []
+    seq_scans: list[str] = []
+
+    def _walk(node: Mapping[str, Any]) -> None:
+        node_type = str(node.get("Node Type", ""))
+        index_name = node.get("Index Name")
+        relation = node.get("Relation Name")
+        if index_name:
+            indexes_used.append(f"{node_type}({index_name})")
+        elif node_type == "Seq Scan" and relation:
+            seq_scans.append(str(relation))
+        for child in node.get("Plans", []):
+            if isinstance(child, Mapping):
+                _walk(child)
+
+    root = explain_json.get("Plan", {})
+    if isinstance(root, Mapping):
+        _walk(root)
+
+    return {
+        "planning_time_ms": round(float(explain_json.get("Planning Time", 0.0)), 3),
+        "execution_time_ms": round(float(explain_json.get("Execution Time", 0.0)), 3),
+        "shared_hit_blocks": int(root.get("Shared Hit Blocks", 0))
+        if isinstance(root, Mapping)
+        else 0,
+        "shared_read_blocks": int(root.get("Shared Read Blocks", 0))
+        if isinstance(root, Mapping)
+        else 0,
+        "indexes_used": sorted(set(indexes_used)),
+        "seq_scans": sorted(set(seq_scans)),
+    }
