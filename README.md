@@ -36,26 +36,27 @@ flowchart LR
 
 ## Quickstart
 
-### 1. Prerequisites & Environment
-Requires **Python 3.11+**, **Docker Desktop**, and **Git**.
+### Option A — Full Stack in Two Commands (Docker Compose)
+Requires **Docker Desktop** and **Git**:
 
 ```powershell
 Copy-Item .env.example .env
-# Edit .env and set POSTGRES_PASSWORD + matching DATABASE_URL
+docker compose up -d --build
+```
 
+This starts PostgreSQL (`pgvector/pgvector:pg16`), automatically applies SQL migrations (`001_init.sql`, `002_fts_weighted_tsv.sql`), and launches the FastAPI service on **http://127.0.0.1:8000** (interactive Swagger docs at **http://127.0.0.1:8000/docs**).
+
+### Option B — Local Python Environment (ETL, CLI, Eval & Dev)
+Requires **Python 3.11+**:
+
+```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-```
-
-### 2. Start PostgreSQL (`pgvector`) & Apply Migrations
-
-```powershell
-docker compose up -d --wait
 python scripts/init_db.py
 ```
 
-### 3. Ingest arXiv CS Papers
+### Ingest arXiv CS Papers
 
 ```powershell
 # Live fetch (rate-limited, cached to data/raw/)
@@ -65,13 +66,13 @@ python scripts/run_ingest.py --query "cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat
 python scripts/run_ingest.py --cache-dir data/raw/<snapshot_dir>
 ```
 
-### 4. Search via CLI or FastAPI
+### Search via CLI or FastAPI
 
 ```powershell
 # CLI hybrid search
 python scripts/search_cli.py "workload-adaptive HNSW vector indexes" --mode hybrid --top-k 5 --dedupe-docs
 
-# Start FastAPI server (Swagger UI at http://127.0.0.1:8000/docs)
+# Or run the API locally outside Docker
 python scripts/run_api.py --host 127.0.0.1 --port 8000
 ```
 
@@ -90,9 +91,9 @@ curl "http://127.0.0.1:8000/ingestion-runs?limit=10"
 
 ---
 
-## Evaluation & Benchmarks
+## Small-Corpus Baseline Evaluation (671 Docs / 1,908 Chunks)
 
-Measured on **671 ingested arXiv CS papers (1,908 chunks)** across `cs.AI`, `cs.CL`, `cs.LG`, `cs.IR`, and `cs.DB` using the 40-query benchmark in [eval/queries.jsonl](eval/queries.jsonl) (`sentence-transformers/all-MiniLM-L6-v2`, warm embedder, uncached per-query end-to-end latency):
+> **Scale caveat:** The numbers below are a **small-corpus baseline** measured on **671 ingested arXiv CS papers (1,908 chunks)** across `cs.AI`, `cs.CL`, `cs.LG`, `cs.IR`, and `cs.DB` with 40 benchmark queries ([eval/queries.jsonl](eval/queries.jsonl), `sentence-transformers/all-MiniLM-L6-v2`, warm embedder, uncached per-query end-to-end latency). At ~1.9k chunks, HNSW behaves close to a linear scan (for example, PostgreSQL's cost estimator flips to `Seq Scan` at `ef_search=128`), so true ANN `ef_search` recall-vs-latency tradeoffs will only be fully exercised once the corpus scales to 50k–100k+ chunks.
 
 ### Progression Across Improvements
 
@@ -116,7 +117,7 @@ Measured on **671 ingested arXiv CS papers (1,908 chunks)** across `cs.AI`, `cs.
 | `multi_doc` | 9 | 0.7093 / 0.7544 | 0.6537 / 0.6821 | **0.8982 / 0.8538** |
 
 ### Query-Plan Profiling (`EXPLAIN (ANALYZE, BUFFERS)`)
-- Isolating `vec_raw` to single-key `ORDER BY c.embedding <=> %s::vector LIMIT %s` eliminated `Seq Scan` on `chunks` at `ef_search=64`, engaging `Index Scan(idx_chunks_embedding_hnsw)` alongside `Bitmap Index Scan(idx_chunks_search_tsv)` and cutting `vector` DB execution time from **9–14 ms** (6,686 buffer hits) down to **1.1–2.5 ms** (1,235–1,693 buffer hits).
+- On this 1,908-chunk corpus, isolating `vec_raw` to single-key `ORDER BY c.embedding <=> %s::vector LIMIT %s` eliminated `Seq Scan` on `chunks` at `ef_search=64`, engaging `Index Scan(idx_chunks_embedding_hnsw)` alongside `Bitmap Index Scan(idx_chunks_search_tsv)` and reducing `vector` DB execution time from **9–14 ms** (6,686 buffer hits) down to **1.1–2.5 ms** (1,235–1,693 buffer hits). At `ef_search=128`, PostgreSQL's planner still prefers `Seq Scan` at ~1.9k rows; scaling to 50k–100k+ chunks is needed to benchmark high-`ef_search` HNSW scaling.
 - Re-run evaluation and sweep anytime:
 
 ```powershell
@@ -140,7 +141,8 @@ GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs Ruff 
 
 ```text
 ├── .github/workflows/ci.yml   # GitHub Actions CI with pgvector:pg16 service
-├── docker-compose.yml         # Local pgvector/pgvector:pg16 + persistent volume
+├── Dockerfile                 # Lean CPU-PyTorch FastAPI container image
+├── docker-compose.yml         # Full local stack: pgvector:pg16 + FastAPI api
 ├── sql/                       # Ordered idempotent SQL migrations (001, 002)
 ├── src/app/                   # Core ETL, search, eval metrics, and FastAPI app
 ├── scripts/                   # CLI entrypoints (init_db, run_ingest, search_cli, run_api)
