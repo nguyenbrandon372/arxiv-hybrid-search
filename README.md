@@ -13,7 +13,8 @@ flowchart LR
     E -->|"GIN search_tsv + HNSW embedding"| F["HybridSearcher (FTS / Vector / RRF)"]
     F --> G["CLI (scripts/search_cli.py)"]
     F --> H["FastAPI (/search, /ingest, /documents, /stats)"]
-    F --> I["Eval & Sweep (Recall@K, MRR, nDCG, EXPLAIN)"]
+    F --> I["Streamlit UI (app/streamlit_app.py)"]
+    F --> J["Eval & Sweep (Recall@K, MRR, nDCG, EXPLAIN)"]
 ```
 
 ## Key Features
@@ -29,7 +30,7 @@ flowchart LR
   - `fts` (title-weighted `search_tsv` with strict-`AND` + relaxed-`OR` fallback and `ts_headline` snippets), `vector` (HNSW cosine similarity with transaction-scoped `hnsw.ef_search`), and single-CTE `hybrid` Reciprocal Rank Fusion (`RRF`).
   - Metadata filtering (`categories`, `published_after`, `published_before`) and optional document-level deduplication.
 - **Interfaces & Observability:**
-  - Terminal CLI ([scripts/search_cli.py](scripts/search_cli.py)) and FastAPI HTTP service ([src/app/api.py](src/app/api.py)) with OpenAPI docs at `/docs`.
+  - Terminal CLI ([scripts/search_cli.py](scripts/search_cli.py)), FastAPI HTTP service ([src/app/api.py](src/app/api.py)) with OpenAPI docs at `/docs`, and side-by-side Streamlit comparison UI ([app/streamlit_app.py](app/streamlit_app.py)).
   - Reproducible IR evaluation ([eval/run_eval.py](eval/run_eval.py)) and hyperparameter + `EXPLAIN (ANALYZE, BUFFERS)` profiler ([eval/sweep.py](eval/sweep.py)).
 
 ---
@@ -93,6 +94,32 @@ curl -X POST http://127.0.0.1:8000/ingest \
 curl http://127.0.0.1:8000/documents/2611.16060
 curl "http://127.0.0.1:8000/ingestion-runs?limit=10"
 ```
+
+---
+
+## Demo (Streamlit Side-by-Side Comparison UI)
+
+Compare **FTS**, **pgvector**, and **RRF Hybrid** live on the same query with tunable `k`, `ef_search`, `RRF k`, and weights. Each query is embedded once and reused for both Vector and Hybrid; queries matching [eval/queries.jsonl](eval/queries.jsonl) automatically activate **Eval Mode** (`✅` ground-truth badges and per-column `nDCG@5`), alongside per-column DB latency, `fts # · vec #` rank provenance, cross-column overlap pills, and `ts_headline` keyword highlights.
+
+```powershell
+pip install -e ".[ui]"
+streamlit run app/streamlit_app.py
+```
+
+### 1. Acronym Query — FTS Wins (`q19`: `NoeVera`)
+Exact novel acronym match: FTS and Hybrid rank the target paper `#1` (`nDCG@5 = 1.0000`), while dense Vector retrieval drops it to `#3` (`nDCG@5 = 0.5000`).
+
+![Streamlit demo — Acronym query where FTS wins](docs/img/demo_acronym.png)
+
+### 2. Semantic Query — Vector Wins (`q32`)
+Conceptual paraphrase (*"migrating search queries to a new embedding model without reindexing the whole corpus"*): Vector and Hybrid rank the target paper `#1` (`nDCG@5 = 1.0000`, `fts #4 · vec #1`), while FTS drifts on keyword overlap (`nDCG@5 = 0.5000`).
+
+![Streamlit demo — Semantic query where Vector wins](docs/img/demo_semantic.png)
+
+### 3. Multi-Doc Query — Hybrid Beats Both (`q146`)
+Multi-paper synthesis query (*"direct weight-space editing and debugging of neural networks by autonomous LLM agents without retraining or backpropagation"*): FTS (`0.7123`) and Vector (`0.6714`) each surface different relevant papers, while RRF Hybrid lifts all 3 ground-truth papers into `#1–#3` (`nDCG@5 = 1.0000`).
+
+![Streamlit demo — Multi-doc query where Hybrid beats both FTS and Vector](docs/img/demo_multidoc.png)
 
 ---
 
@@ -225,9 +252,11 @@ GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs Ruff 
 ├── .github/workflows/ci.yml   # GitHub Actions CI with pgvector:pg16 service
 ├── Dockerfile                 # Lean CPU-PyTorch FastAPI container image
 ├── docker-compose.yml         # Full local stack: pgvector:pg16 + FastAPI api
+├── app/streamlit_app.py       # Side-by-side FTS vs. Vector vs. Hybrid comparison UI
+├── docs/img/                  # Fixed-width Streamlit demo screenshots
 ├── sql/                       # Ordered idempotent SQL migrations (001, 002)
 ├── src/app/                   # Core ETL, search, eval metrics, and FastAPI app
 ├── scripts/                   # CLI entrypoints (init_db, run_ingest, search_cli, run_api)
 ├── eval/                      # Benchmark queries (queries.jsonl), runner, sweep & results
-└── tests/                     # Unit + PostgreSQL/pgvector + FastAPI integration tests
+└── tests/                     # Unit, PostgreSQL/pgvector, FastAPI & Streamlit AppTest tests
 ```
