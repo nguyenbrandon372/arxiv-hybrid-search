@@ -138,25 +138,27 @@ curl "http://127.0.0.1:8000/ingestion-runs?limit=10"
 
 ---
 
-## Synthetic 50k-Chunk HNSW Scale Benchmark (`ef_search` 16 → 256)
+## Synthetic 50k-Chunk HNSW Upper-Bound Scale Benchmark (`ef_search` 16 → 256)
 
-To stress-test pgvector HNSW beyond the small 1,908-chunk arXiv corpus without polluting application tables, [eval/bench_scale.py](eval/bench_scale.py) creates an isolated `bench_chunks_50k` table, loads **50,000 × 384-d** clustered L2-normalized vectors (`200` random topic centroids, per-coordinate noise $0.75/\sqrt{384}$ yielding MiniLM-like intra-topic cosine similarities ~0.64, `seed=42`) via binary `COPY` (**0.33s**), builds `hnsw (embedding vector_cosine_ops)` (`m=16, ef_construction=64`, **8.23s**, table `79 MB`, index `98 MB`), and sweeps `hnsw.ef_search` across 100 queries against exact NumPy + PostgreSQL `Seq Scan` ground truth:
+> **Upper-bound caveat:** 200 well-separated centroids with isotropic Gaussian noise is cleaner than real `all-MiniLM-L6-v2` embeddings (which exhibit anisotropy and hubness), so `1.0000` recall at `ef_search=128` represents a **synthetic upper bound** rather than a guaranteed real-corpus recall floor.
 
-![50k HNSW Recall and Latency](eval/results/scale_50k_recall_latency.svg)
+To stress-test pgvector HNSW beyond the small 1,908-chunk arXiv corpus without polluting application tables, [eval/bench_scale.py](eval/bench_scale.py) creates an isolated `bench_chunks_50k` table, loads **50,000 × 384-d** clustered L2-normalized vectors (`200` centroids, per-coordinate noise $0.75/\sqrt{384}$, `seed=42`) via binary `COPY` (**0.33s**), builds `hnsw (embedding vector_cosine_ops)` (`m=16, ef_construction=64`, **8.46s**, table `79 MB`, index `98 MB`), and sweeps `hnsw.ef_search` across 100 queries against exact NumPy + PostgreSQL `Seq Scan` ground truth (`Recall@5` and `Recall@10` share the fixed `Exact@5` ground-truth set so `Recall@10 >= Recall@5` monotonically; `10-NN@10` reports exact top-10 overlap):
 
-| `ef_search` | Recall@5 | Recall@10 | Client p50 (ms) | Client p95 (ms) | Speedup vs. Seq Scan (`18.65 ms`) | `EXPLAIN` DB Exec (ms) | Shared Hits | Index Used |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| 16 | 0.9180 | 0.9070 | 1.47 | 1.72 | **12.7x** | 0.29 | 328 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
-| 32 | 0.9780 | 0.9770 | 1.45 | 1.87 | **12.9x** | 0.23 | 378 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
-| 64 | 0.9880 | 0.9890 | 1.52 | 2.08 | **12.3x** | 0.28 | 445 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
-| 128 | **1.0000** | **1.0000** | 1.47 | 1.83 | **12.7x** | 0.37 | 569 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
-| 200 | 1.0000 | 1.0000 | 1.52 | 1.91 | **12.3x** | 0.47 | 726 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
-| 256 | 1.0000 | 1.0000 | 1.72 | 2.20 | **10.8x** | 0.86 | 1432 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+![50k HNSW Recall and DB Exec Latency](eval/results/scale_50k_recall_latency.svg)
+
+| `ef_search` | Recall@5 | Recall@10 | 10-NN@10 | DB Exec p50 (ms) | DB Exec p95 (ms) | DB Speedup vs. Seq Scan (`18.67 ms`) | Client p50 (ms, UX) | Shared Hits (p50) | Index Used |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| 16 | 0.9200 | 0.9200 | 0.9090 | 0.25 | 0.34 | **75.6x** | 1.52 | 342 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+| 32 | 0.9680 | 0.9680 | 0.9670 | 0.28 | 0.43 | **65.4x** | 1.47 | 402 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+| 64 | 0.9880 | 0.9880 | 0.9890 | 0.35 | 0.52 | **53.0x** | 1.51 | 478 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+| 128 | **1.0000** | **1.0000** | **1.0000** | 0.41 | 0.61 | **45.4x** | 1.60 | 602 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+| 200 | 1.0000 | 1.0000 | 1.0000 | 0.54 | 0.73 | **34.5x** | 1.68 | 744 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+| 256 | 1.0000 | 1.0000 | 1.0000 | 0.62 | 0.89 | **29.8x** | 2.09 | 971 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
 
 Key takeaways at 50k chunks:
-- PostgreSQL stays on `Index Scan(idx_bench_chunks_50k_hnsw)` across every `ef_search` from `16` through `256` (zero `Seq Scans`), delivering **11–13x** wall-clock speedup over exact `Seq Scan` (`18.65 ms` p50, `2,726` buffer hits) and **20–65x** faster pure DB execution (`0.23–0.86 ms`).
-- `ef_search=64` achieves **0.9890 Recall@10** at `0.28 ms` DB exec (`445` buffer hits); `ef_search=128` reaches **1.0000 Recall@10** at `0.37 ms` DB exec (`569` buffer hits).
-- `docker-compose.yml` sets `shm_size: 512m` on `db` so parallel PostgreSQL index builds do not hit Docker's default 64 MB `/dev/shm` ceiling.
+- PostgreSQL stays on `Index Scan(idx_bench_chunks_50k_hnsw)` across every `ef_search` from `16` through `256` (zero `Seq Scans`).
+- Pure PostgreSQL **DB Exec p50** scales cleanly from **0.25 ms** (`342` buffer hits, **75.6x** vs. `18.67 ms` exact `Seq Scan`) at `ef_search=16` to **0.62 ms** (`971` buffer hits, **29.8x**) at `ef_search=256`, whereas client p50 (~1.5–2.1 ms) reflects ~1.2 ms of fixed Python/TCP round-trip overhead.
+- Both `docker-compose.yml` (`shm_size: 512m`) and `.github/workflows/ci.yml` (`--shm-size=512m`) increase `/dev/shm` above Docker's 64 MB default for large PostgreSQL index builds.
 
 Re-run all benchmarks anytime:
 
