@@ -1,0 +1,20 @@
+{"id": "u01", "category": "near_miss", "answerable": false, "query": "How does Google Spanner TrueTime bound clock uncertainty across geographically distributed datacenters?"}
+{"id": "u02", "category": "near_miss", "answerable": false, "query": "What are the memory and throughput gains of DiskANN Vamana graph indexing on NVMe SSDs compared to in-memory HNSW?"}
+{"id": "u03", "category": "near_miss", "answerable": false, "query": "How does FlashAttention-3 exploit Hopper WGMMA asynchronous warp-group instructions to overlap matmul and softmax?"}
+{"id": "u04", "category": "near_miss", "answerable": false, "query": "What query latency speedup does DuckDB vectorized execution achieve over row-oriented Volcano iterators on TPC-H SF100?"}
+{"id": "u05", "category": "near_miss", "answerable": false, "query": "How does ColBERTv2 residual compression reduce late-interaction token embedding storage overhead on MS MARCO?"}
+{"id": "u06", "category": "near_miss", "answerable": false, "query": "What is the exact byte-level format of PostgreSQL MVCC tuple visibility headers xmin and xmax during vacuum freezing?"}
+{"id": "u07", "category": "near_miss", "answerable": false, "query": "How does Medusa multi-head speculative decoding construct tree attention masks to verify candidate continuations in parallel?"}
+{"id": "u08", "category": "near_miss", "answerable": false, "query": "What exact compression ratio does Zstandard dictionary training achieve on small JSON telemetry payloads?"}
+{"id": "u09", "category": "near_miss", "answerable": false, "query": "How does LoRA+ choose asymmetric learning rates between the A and B low-rank adapter matrices?"}
+{"id": "u10", "category": "near_miss", "answerable": false, "query": "How does RocksDB Leveled Compaction mitigate write amplification compared to Universal Compaction on SSD workloads?"}
+{"id": "u11", "category": "off_topic", "answerable": false, "query": "What temperature and hydration percentage produce the best open crumb in country sourdough bread?"}
+{"id": "u12", "category": "off_topic", "answerable": false, "query": "Which Roman emperor commissioned the construction of Hadrian's Wall across northern Britain and in what year?"}
+{"id": "u13", "category": "off_topic", "answerable": false, "query": "How do emperor penguins regulate their core body temperature while incubating eggs during Antarctic winter?"}
+{"id": "u14", "category": "off_topic", "answerable": false, "query": "What are the legal requirements for establishing an easement by prescription under English property law?"}
+{"id": "u15", "category": "off_topic", "answerable": false, "query": "How does the offside trap work in association football and when did FIFA change the passive offside rule?"}
+{"id": "u16", "category": "off_topic", "answerable": false, "query": "What wood joinery technique is traditionally used to assemble Japanese kumiko lattice panels without nails?"}
+{"id": "u17", "category": "off_topic", "answerable": false, "query": "How do hydrothermal vent tube worms survive without sunlight through chemosynthetic bacterial symbiosis?"}
+{"id": "u18", "category": "off_topic", "answerable": false, "query": "What chord progression defines a standard twelve-bar blues in the key of B-flat major?"}
+{"id": "u19", "category": "off_topic", "answerable": false, "query": "How does altitude above 2,500 meters affect boiling point and baking times for yeast-leavened cakes?"}
+{"id": "u20", "category": "off_topic", "answerable": false, "query": "Which tectonic plates collided to form the Himalayan mountain range and how fast is Mount Everest still rising?"}
