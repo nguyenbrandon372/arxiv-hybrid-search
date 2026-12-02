@@ -678,6 +678,7 @@ class HybridSearcher:
         dedupe_docs: bool = False,
         fts_fallback: bool = True,
         fts_min_candidates: int | None = None,
+        query_vector_literal: str | None = None,
         conn: psycopg.Connection[Any] | None = None,
     ) -> SearchResponse:
         """Run a search query in fts, vector, or hybrid (RRF) mode."""
@@ -694,13 +695,15 @@ class HybridSearcher:
             raise ValueError(f"Unsupported search mode: {mode}")
 
         started = time.perf_counter()
-        query_vector_literal = (
-            self._embed_query(cleaned_query) if mode in ("vector", "hybrid") else ""
+        resolved_vec = (
+            query_vector_literal
+            if query_vector_literal is not None
+            else (self._embed_query(cleaned_query) if mode in ("vector", "hybrid") else "")
         )
         query_sql, params = self.build_sql_and_params(
             cleaned_query,
             mode=mode,
-            query_vector_literal=query_vector_literal,
+            query_vector_literal=resolved_vec,
             top_k=top_k,
             candidate_k=candidate_k,
             rrf_k=rrf_k,
