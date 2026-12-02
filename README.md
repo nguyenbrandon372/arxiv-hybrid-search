@@ -121,18 +121,25 @@ curl "http://127.0.0.1:8000/ingestion-runs?limit=10"
 | `semantic` | 12 | 1.0000 / 0.9276 | 0.9167 / 0.8656 | **1.0000 / 1.0000** |
 | `multi_doc` | 9 | 0.7093 / 0.7544 | 0.6537 / 0.6821 | **0.8982 / 0.8538** |
 
-### Expanded 150-Query Pre-Reranker Baseline (671 Docs / 1,908 Chunks)
+### Expanded 150-Query Pre-Reranker Baseline & Oracle Ceiling (671 Docs / 1,908 Chunks)
 
-Expanded [eval/queries.jsonl](eval/queries.jsonl) to **150 queries** (`177` unique papers, **28.0%** Top-1 `fts`/`vector` disagreement = `42/150`, evaluated at `ef_search=64`, `rrf_k=20`, `vec_weight=1.0`, `fts_weight=1.5`; full report in [baseline_150_hard.md](eval/results/baseline_150_hard.md)):
+Expanded [eval/queries.jsonl](eval/queries.jsonl) to **150 queries** (`177` unique papers, **28.0%** Top-1 `fts`/`vector` disagreement = `42/150`, evaluated at `ef_search=64`, `rrf_k=20`, `vec_weight=1.0`, `fts_weight=1.5`; full report in [baseline_150_hard.md](eval/results/baseline_150_hard.md)). To measure the true reranker ceiling before wiring a cross-encoder, `Oracle@10` and `Oracle@20` sort each query's retrieved `hybrid` candidates by ground-truth relevance and recompute `nDCG@5`:
 
-| Subset | Mode | Recall@5 | MRR@5 | nDCG@5 | Recall@10 | Recall@20 | p50 (ms) | p95 (ms) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **All queries (`n=150`)** | `fts` | 0.9070 | 0.8952 | 0.8852 | 0.9439 | 0.9589 | 32.6 | 48.1 |
-| | `vector` | 0.8987 | 0.9213 | 0.8896 | 0.9489 | 0.9717 | 46.6 | 60.1 |
-| | `hybrid` | **0.9472** | **0.9550** | **0.9419** | **0.9633** | **0.9828** | 63.8 | 80.6 |
-| **Multi-doc subset (`n=30`)** | `fts` | 0.7350 | 0.8750 | 0.7740 | — | 0.8611 | — | — |
-| | `vector` | 0.6600 | 0.9333 | 0.7343 | — | 0.8917 | — | — |
-| | `hybrid` | **0.8028** | 0.9250 | **0.8378** | — | **0.9139** | — | — |
+| Query Type | n | `fts` nDCG@5 | `vector` nDCG@5 | `hybrid` nDCG@5 | `Oracle@10` (Δ) | `Oracle@20` (Δ) | Improvable |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `acronym` | 12 | 1.0000 | 0.8026 | 1.0000 | 1.0000 (+0.0000) | 1.0000 (+0.0000) | 0 / 12 |
+| `lexical` | 4 | 1.0000 | 1.0000 | 1.0000 | 1.0000 (+0.0000) | 1.0000 (+0.0000) | 0 / 4 |
+| `hybrid` | 3 | 1.0000 | 1.0000 | 1.0000 | 1.0000 (+0.0000) | 1.0000 (+0.0000) | 0 / 3 |
+| `semantic` | 12 | 0.9276 | 0.8656 | 0.9692 | 1.0000 (+0.0308) | 1.0000 (+0.0308) | 1 / 12 |
+| `hard_nl` | 55 | 0.9075 | 0.9253 | 0.9435 | 0.9818 (+0.0383) | 1.0000 (+0.0565) | 5 / 55 |
+| `hard_cross_domain` | 20 | 0.8446 | 1.0000 | 0.9815 | 1.0000 (+0.0185) | 1.0000 (+0.0185) | 1 / 20 |
+| `hard_disambig` | 14 | 0.9022 | 0.9643 | 1.0000 | 1.0000 (+0.0000) | 1.0000 (+0.0000) | 0 / 14 |
+| `multi_doc` | 9 | 0.7544 | 0.6821 | 0.8715 | 0.9566 (+0.0851) | 0.9897 (+0.1182) | 7 / 9 |
+| `hard_multi_doc` | 21 | 0.7824 | 0.7567 | 0.8233 | 0.9145 (+0.0912) | 0.9568 (+0.1335) | 13 / 21 |
+| **Multi-doc combined** | **30** | **0.7740** | **0.7343** | **0.8378** | **0.9271 (+0.0894)** | **0.9667 (+0.1289)** | **20 / 30** |
+| **All queries** | **150** | **0.8852** | **0.8896** | **0.9419** | **0.9788 (+0.0368)** | **0.9933 (+0.0514)** | **27 / 150** |
+
+*End-to-end latency (`n=150`): `fts` p50 `32.6 ms` (p95 `48.1 ms`), `vector` p50 `46.6 ms` (p95 `60.1 ms`), `hybrid` p50 `63.8 ms` (p95 `80.6 ms`).*
 
 ### Illustrative RRF Reconciliation Cases (Live `POST /search` API)
 
@@ -155,22 +162,22 @@ Expanded [eval/queries.jsonl](eval/queries.jsonl) to **150 queries** (`177` uniq
 
 > **Upper-bound caveat:** 200 well-separated centroids with isotropic Gaussian noise is cleaner than real `all-MiniLM-L6-v2` embeddings (which exhibit anisotropy and hubness), so `1.0000` recall at `ef_search=128` represents a **synthetic upper bound** rather than a guaranteed real-corpus recall floor.
 
-To stress-test pgvector HNSW beyond the small 1,908-chunk arXiv corpus without polluting application tables, [eval/bench_scale.py](eval/bench_scale.py) creates an isolated `bench_chunks_50k` table, loads **50,000 × 384-d** clustered L2-normalized vectors (`200` centroids, per-coordinate noise $0.75/\sqrt{384}$, `seed=42`) via binary `COPY` (**0.33s**), builds `hnsw (embedding vector_cosine_ops)` (`m=16, ef_construction=64`, **8.46s**, table `79 MB`, index `98 MB`), and sweeps `hnsw.ef_search` across 100 queries against exact NumPy + PostgreSQL `Seq Scan` ground truth (`Recall@5` and `Recall@10` share the fixed `Exact@5` ground-truth set so `Recall@10 >= Recall@5` monotonically; `10-NN@10` reports exact top-10 overlap):
+To stress-test pgvector HNSW beyond the small 1,908-chunk arXiv corpus without polluting application tables, [eval/bench_scale.py](eval/bench_scale.py) creates an isolated `bench_chunks_50k` table, loads **50,000 × 384-d** clustered L2-normalized vectors (`200` centroids, per-coordinate noise $0.75/\sqrt{384}$, `seed=42`) via binary `COPY` (**0.25s**), builds `hnsw (embedding vector_cosine_ops)` (`m=16, ef_construction=64`, **8.03s**, table `79 MB`, index `98 MB`), and sweeps `hnsw.ef_search` across **100 queries** against exact NumPy + PostgreSQL `Seq Scan` ground truth measured on the **exact same 100 queries** (`5-NN@5` and `10-NN@10` report exact top-5 and top-10 neighbor overlap; because pgvector HNSW re-sorts all visited candidates by exact cosine distance, any visited `Exact@5` neighbor is guaranteed to rank in positions 1–5, so `Recall@10` of `Exact@5` is mathematically identical to `5-NN@5`):
 
 ![50k HNSW Recall and DB Exec Latency](eval/results/scale_50k_recall_latency.svg)
 
-| `ef_search` | Recall@5 | Recall@10 | 10-NN@10 | DB Exec p50 (ms) | DB Exec p95 (ms) | DB Speedup vs. Seq Scan (`18.67 ms`) | Client p50 (ms, UX) | Shared Hits (p50) | Index Used |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| 16 | 0.9200 | 0.9200 | 0.9090 | 0.25 | 0.34 | **75.6x** | 1.52 | 342 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
-| 32 | 0.9680 | 0.9680 | 0.9670 | 0.28 | 0.43 | **65.4x** | 1.47 | 402 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
-| 64 | 0.9880 | 0.9880 | 0.9890 | 0.35 | 0.52 | **53.0x** | 1.51 | 478 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
-| 128 | **1.0000** | **1.0000** | **1.0000** | 0.41 | 0.61 | **45.4x** | 1.60 | 602 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
-| 200 | 1.0000 | 1.0000 | 1.0000 | 0.54 | 0.73 | **34.5x** | 1.68 | 744 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
-| 256 | 1.0000 | 1.0000 | 1.0000 | 0.62 | 0.89 | **29.8x** | 2.09 | 971 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+| `ef_search` | 5-NN@5 | 10-NN@10 | DB Exec p50 (ms) | DB Exec p95 (ms) | DB Speedup vs. Seq Scan (`18.83 ms`, n=100) | Client p50 (ms, UX) | Shared Hits (p50) | Index Used |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| 16 | 0.9460 | 0.9380 | 0.20 | 0.30 | **96.1x** | 1.74 | 336 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+| 32 | 0.9880 | 0.9870 | 0.22 | 0.31 | **84.3x** | 1.33 | 404 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+| 64 | 0.9980 | 0.9990 | 0.34 | 0.48 | **56.1x** | 1.36 | 478 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+| 128 | **1.0000** | **1.0000** | 0.36 | 0.53 | **52.0x** | 1.56 | 600 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+| 200 | 1.0000 | 1.0000 | 0.45 | 0.64 | **42.0x** | 1.68 | 738 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
+| 256 | 1.0000 | 1.0000 | 0.58 | 0.83 | **32.5x** | 1.71 | 966 | `Index Scan(idx_bench_chunks_50k_hnsw)` |
 
 Key takeaways at 50k chunks:
 - PostgreSQL stays on `Index Scan(idx_bench_chunks_50k_hnsw)` across every `ef_search` from `16` through `256` (zero `Seq Scans`).
-- Pure PostgreSQL **DB Exec p50** scales cleanly from **0.25 ms** (`342` buffer hits, **75.6x** vs. `18.67 ms` exact `Seq Scan`) at `ef_search=16` to **0.62 ms** (`971` buffer hits, **29.8x**) at `ef_search=256`, whereas client p50 (~1.5–2.1 ms) reflects ~1.2 ms of fixed Python/TCP round-trip overhead.
+- Pure PostgreSQL **DB Exec p50** scales cleanly from **0.20 ms** (`336` buffer hits, **96.1x** vs. `18.83 ms` exact `Seq Scan` on the same 100 queries) at `ef_search=16` to **0.58 ms** (`966` buffer hits, **32.5x**) at `ef_search=256`, whereas client p50 (~1.3–1.7 ms) reflects ~1.1 ms of fixed Python/TCP round-trip overhead.
 - Both `docker-compose.yml` (`shm_size: 512m`) and `.github/workflows/ci.yml` (`--shm-size=512m`) increase `/dev/shm` above Docker's 64 MB default for large PostgreSQL index builds.
 
 Re-run all benchmarks anytime:

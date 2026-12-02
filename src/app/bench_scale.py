@@ -123,8 +123,7 @@ def render_recall_latency_svg(
     right_w = right_x1 - right_x0
 
     efs = [int(r["ef_search"]) for r in rows]
-    rec5 = [float(r["recall@5"]) for r in rows]
-    rec10 = [float(r["recall@10"]) for r in rows]
+    knn5 = [float(r["knn5@5"]) for r in rows]
     knn10 = [float(r["knn10@10"]) for r in rows]
     db_p50 = [float(r["db_p50_ms"]) for r in rows]
     db_p95 = [float(r["db_p95_ms"]) for r in rows]
@@ -135,7 +134,7 @@ def render_recall_latency_svg(
             return x0 + w / 2.0
         return x0 + (idx / (len(rows) - 1)) * w
 
-    rec_min = max(0.0, round((min(*rec5, *rec10, *knn10) - 0.04) * 20) / 20.0)
+    rec_min = max(0.0, round((min(*knn5, *knn10) - 0.04) * 20) / 20.0)
     rec_max = 1.01
 
     def sy_rec(val: float) -> float:
@@ -160,7 +159,7 @@ def render_recall_latency_svg(
         f'  <text x="32" y="50" font-size="12" fill="#4b5563">{subtitle}</text>',
         f'  <text x="{(left_x0 + left_x1) / 2:.1f}" y="70" text-anchor="middle" '
         'font-size="13" font-weight="600" fill="#1f2937">'
-        "Monotonic Recall@5 / Recall@10 (of Exact@5)</text>",
+        "ANN Exact-Neighbor Overlap (5-NN@5 &amp; 10-NN@10)</text>",
         f'  <text x="{(right_x0 + right_x1) / 2:.1f}" y="70" text-anchor="middle" '
         'font-size="13" font-weight="600" fill="#1f2937">'
         "PostgreSQL Server DB Exec Latency (ms)</text>",
@@ -211,21 +210,23 @@ def render_recall_latency_svg(
             f'font-size="11" fill="#374151">ef={ef}</text>'
         )
 
-    # Left panel: Recall@10 (solid green), Recall@5 (solid teal), 10-NN@10 (dashed slate)
-    r10_pts = " ".join(f"{px(i, left_x0, left_w):.1f},{sy_rec(v):.1f}" for i, v in enumerate(rec10))
-    r5_pts = " ".join(f"{px(i, left_x0, left_w):.1f},{sy_rec(v):.1f}" for i, v in enumerate(rec5))
+    # Left panel: 5-NN@5 (solid green) and 10-NN@10 (dashed blue)
+    k5_pts = " ".join(f"{px(i, left_x0, left_w):.1f},{sy_rec(v):.1f}" for i, v in enumerate(knn5))
     k10_pts = " ".join(f"{px(i, left_x0, left_w):.1f},{sy_rec(v):.1f}" for i, v in enumerate(knn10))
     svg.append(
-        f'  <polyline fill="none" stroke="#64748b" stroke-width="1.8" '
+        f'  <polyline fill="none" stroke="#0284c7" stroke-width="2" '
         f'stroke-dasharray="5,3" points="{k10_pts}"/>'
     )
-    svg.append(f'  <polyline fill="none" stroke="#0284c7" stroke-width="2.2" points="{r5_pts}"/>')
-    svg.append(f'  <polyline fill="none" stroke="#16a34a" stroke-width="2.5" points="{r10_pts}"/>')
+    svg.append(f'  <polyline fill="none" stroke="#16a34a" stroke-width="2.5" points="{k5_pts}"/>')
     for i in range(len(rows)):
         cx = px(i, left_x0, left_w)
-        svg.append(f'  <circle cx="{cx:.1f}" cy="{sy_rec(rec10[i]):.1f}" r="4.2" fill="#16a34a"/>')
-        svg.append(f'  <circle cx="{cx:.1f}" cy="{sy_rec(rec5[i]):.1f}" r="3.6" fill="#0284c7"/>')
-        svg.append(f'  <circle cx="{cx:.1f}" cy="{sy_rec(knn10[i]):.1f}" r="3" fill="#64748b"/>')
+        svg.append(f'  <circle cx="{cx:.1f}" cy="{sy_rec(knn5[i]):.1f}" r="4.2" fill="#16a34a"/>')
+        svg.append(f'  <circle cx="{cx:.1f}" cy="{sy_rec(knn10[i]):.1f}" r="3.4" fill="#0284c7"/>')
+        y_lbl = sy_rec(knn10[i]) + 16 if knn10[i] > 0.99 else sy_rec(knn10[i]) - 10
+        svg.append(
+            f'  <text x="{cx:.1f}" y="{y_lbl:.1f}" text-anchor="middle" '
+            f'font-size="10" font-weight="600" fill="#166534">{knn10[i]:.3f}</text>'
+        )
 
     # Right panel: DB Exec p95 (dashed purple), DB Exec p50 (solid purple), Client p50 (dashed gray)
     db95_pts = " ".join(
@@ -258,13 +259,11 @@ def render_recall_latency_svg(
     svg.extend(
         [
             # Left legend
-            '  <line x1="68" y1="392" x2="90" y2="392" stroke="#16a34a" stroke-width="2.5"/>',
-            '  <text x="95" y="396" font-size="11" fill="#374151">Recall@10 (of top-5)</text>',
-            '  <line x1="214" y1="392" x2="236" y2="392" stroke="#0284c7" stroke-width="2.2"/>',
-            '  <text x="241" y="396" font-size="11" fill="#374151">Recall@5</text>',
-            '  <line x1="306" y1="392" x2="328" y2="392" stroke="#64748b" stroke-width="1.8" '
+            '  <line x1="88" y1="392" x2="112" y2="392" stroke="#16a34a" stroke-width="2.5"/>',
+            '  <text x="118" y="396" font-size="11" fill="#374151">5-NN@5</text>',
+            '  <line x1="196" y1="392" x2="220" y2="392" stroke="#0284c7" stroke-width="2" '
             'stroke-dasharray="5,3"/>',
-            '  <text x="333" y="396" font-size="11" fill="#374151">10-NN@10</text>',
+            '  <text x="226" y="396" font-size="11" fill="#374151">10-NN@10</text>',
             # Right legend
             '  <line x1="496" y1="392" x2="518" y2="392" stroke="#7c3aed" stroke-width="2.5"/>',
             '  <text x="523" y="396" font-size="11" fill="#374151">DB Exec p50</text>',
@@ -367,11 +366,11 @@ def run_benchmark(
                 "SELECT id FROM {} ORDER BY embedding <=> %s::vector LIMIT %s"
             ).format(sql.Identifier(BENCH_TABLE))
 
-            # Exact PostgreSQL Seq Scan baseline (client UX + server DB exec across 20 queries).
+            # Exact PostgreSQL Seq Scan baseline on the exact same `num_queries` as HNSW.
             seq_client_ms: list[float] = []
             seq_db_ms: list[float] = []
             seq_hits: list[int] = []
-            seq_sample_count = min(20, num_queries)
+            seq_sample_count = num_queries
 
             for q_lit in query_literals[:seq_sample_count]:
                 t0 = time.perf_counter()
@@ -441,11 +440,10 @@ def run_benchmark(
                     indexes_seen.update(plan["indexes_used"])
                     seq_scans_seen.update(plan["seq_scans"])
 
-                # Fixed Exact@5 ground truth guarantees Recall@10 >= Recall@5 monotonically.
-                rec5 = compute_ann_recall(retrieved_all, exact_topk, k=5, gt_k=5)
-                rec10_of_5 = compute_ann_recall(retrieved_all, exact_topk, k=10, gt_k=5)
+                # pgvector HNSW sorts visited candidates by exact distance, so Recall@10(of top-5)
+                # is mathematically identical to 5-NN@5; report 5-NN@5 and 10-NN@10 cleanly.
+                knn5_at_5 = compute_ann_recall(retrieved_all, exact_topk, k=5, gt_k=5)
                 knn10_at_10 = compute_ann_recall(retrieved_all, exact_topk, k=10, gt_k=10)
-                assert rec10_of_5 >= rec5 - 1e-12
 
                 db_p50 = percentile(db_latencies, 50.0)
                 db_p95 = percentile(db_latencies, 95.0)
@@ -456,8 +454,7 @@ def run_benchmark(
 
                 row = {
                     "ef_search": ef,
-                    "recall@5": round(rec5, 4),
-                    "recall@10": round(rec10_of_5, 4),
+                    "knn5@5": round(knn5_at_5, 4),
                     "knn10@10": round(knn10_at_10, 4),
                     "db_p50_ms": round(db_p50, 3),
                     "db_p95_ms": round(db_p95, 3),
@@ -470,10 +467,9 @@ def run_benchmark(
                 }
                 sweep_rows.append(row)
                 print(
-                    f"  ef={ef:3d}: Recall@5={rec5:.4f} Recall@10={rec10_of_5:.4f} "
-                    f"10-NN@10={knn10_at_10:.4f} | DB p50={db_p50:.2f}ms p95={db_p95:.2f}ms "
-                    f"({db_speedup:.1f}x DB speedup) | client p50={cl_p50:.2f}ms | "
-                    f"hits_p50={hits_p50} idx={sorted(indexes_seen)}"
+                    f"  ef={ef:3d}: 5-NN@5={knn5_at_5:.4f} 10-NN@10={knn10_at_10:.4f} | "
+                    f"DB p50={db_p50:.2f}ms p95={db_p95:.2f}ms ({db_speedup:.1f}x DB speedup) | "
+                    f"client p50={cl_p50:.2f}ms | hits_p50={hits_p50} idx={sorted(indexes_seen)}"
                 )
         finally:
             if not keep_table:
@@ -526,28 +522,29 @@ def run_benchmark(
         f"- **Vectors:** {num_vectors:,} x {dim}-d "
         f"(`{distribution}`, `seed={seed}`, L2-normalized)",
         f"- **Queries:** {num_queries} (exact ground truth via NumPy cosine similarity)",
-        "- **Metric definitions:** `Recall@5` and `Recall@10` share the fixed `Exact@5` "
-        "ground-truth set (guaranteeing `Recall@10 >= Recall@5`); `10-NN@10` reports exact "
-        "top-10 overlap (`|ANN@10 ∩ Exact@10| / 10`).",
+        "- **Metric definitions:** `5-NN@5` (`|ANN@5 ∩ Exact@5| / 5`) and `10-NN@10` "
+        "(`|ANN@10 ∩ Exact@10| / 10`). Because pgvector HNSW re-sorts all visited candidates by "
+        "exact cosine distance, any visited `Exact@5` neighbor is guaranteed to rank in positions "
+        "1–5, making `Recall@10` of `Exact@5` identically equal to `5-NN@5`.",
         f"- **Index:** `hnsw (embedding vector_cosine_ops)` with `m={hnsw_m}`, "
         f"`ef_construction={ef_construction}`",
         f"- **Load & Build:** binary `COPY` in **{load_sec:.2f}s**, "
         f"HNSW build in **{index_build_sec:.2f}s** (table `{table_size}`, index `{index_size}`)",
-        f"- **Exact PostgreSQL Seq Scan baseline (n={seq_sample_count}):** "
+        f"- **Exact PostgreSQL Seq Scan baseline (same n={seq_sample_count} queries):** "
         f"DB Exec p50 **{seq_db_p50:.2f} ms** (p95 **{seq_db_p95:.2f} ms**, "
         f"`shared_hits_p50={seq_hits_p50}`), client UX p50 **{seq_client_p50:.2f} ms**",
         "",
         "![50k HNSW Recall and DB Exec Latency](scale_50k_recall_latency.svg)",
         "",
-        "| `ef_search` | Recall@5 | Recall@10 | 10-NN@10 | DB Exec p50 (ms) | DB Exec p95 (ms) "
+        "| `ef_search` | 5-NN@5 | 10-NN@10 | DB Exec p50 (ms) | DB Exec p95 (ms) "
         "| DB Speedup vs. Seq Scan | Client p50 (ms, UX) | Shared Hits (p50) | Index Used |",
-        "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |",
+        "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |",
     ]
     for r in sweep_rows:
         idx_str = ", ".join(r["indexes_used"]) or "NONE"
         md_lines.append(
-            f"| {r['ef_search']} | {r['recall@5']:.4f} | {r['recall@10']:.4f} | "
-            f"{r['knn10@10']:.4f} | {r['db_p50_ms']:.2f} | {r['db_p95_ms']:.2f} | "
+            f"| {r['ef_search']} | {r['knn5@5']:.4f} | {r['knn10@10']:.4f} | "
+            f"{r['db_p50_ms']:.2f} | {r['db_p95_ms']:.2f} | "
             f"{r['db_speedup_vs_seqscan']:.1f}x | {r['client_p50_ms']:.2f} | "
             f"{r['shared_hits_p50']} | `{idx_str}` |"
         )

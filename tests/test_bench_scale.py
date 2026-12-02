@@ -61,8 +61,7 @@ def test_render_recall_latency_svg_produces_valid_xml() -> None:
     rows = [
         {
             "ef_search": 16,
-            "recall@5": 0.91,
-            "recall@10": 0.96,
+            "knn5@5": 0.91,
             "knn10@10": 0.90,
             "db_p50_ms": 0.25,
             "db_p95_ms": 0.40,
@@ -70,8 +69,7 @@ def test_render_recall_latency_svg_produces_valid_xml() -> None:
         },
         {
             "ef_search": 64,
-            "recall@5": 0.98,
-            "recall@10": 0.99,
+            "knn5@5": 0.98,
             "knn10@10": 0.98,
             "db_p50_ms": 0.35,
             "db_p95_ms": 0.55,
@@ -79,8 +77,7 @@ def test_render_recall_latency_svg_produces_valid_xml() -> None:
         },
         {
             "ef_search": 256,
-            "recall@5": 1.00,
-            "recall@10": 1.00,
+            "knn5@5": 1.00,
             "knn10@10": 1.00,
             "db_p50_ms": 0.85,
             "db_p95_ms": 1.15,
