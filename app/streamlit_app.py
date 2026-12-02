@@ -48,6 +48,8 @@ def get_resources() -> tuple[Settings, SentenceTransformerEmbedder]:
         model_name=settings.embedding_model,
         dimension=settings.embedding_dim,
     )
+    # Warm up the model once so first-query embed latency reflects inference, not weight load.
+    embedder.embed_texts(["warmup"], batch_size=1)
     return settings, embedder
 
 
@@ -80,7 +82,7 @@ def load_eval_index() -> tuple[dict[str, EvalQuery], list[tuple[str, str]]]:
     return by_text, examples
 
 
-def format_highlighted_snippet(snippet: str, *, max_chars: int = 320) -> str:
+def format_highlighted_snippet(snippet: str, *, max_chars: int = 210) -> str:
     """Safely convert PostgreSQL ts_headline <<...>> delimiters into HTML <mark> tags."""
     trimmed = snippet.strip()
     if len(trimmed) > max_chars:
@@ -159,11 +161,28 @@ def _render_result_card(
         )
     else:
         preview = " ".join(hit.content.split())
-        preview = preview[:280].rstrip() + "..." if len(preview) > 280 else preview
+        preview = preview[:190].rstrip() + "..." if len(preview) > 190 else preview
         st.caption(preview)
 
 
+def _inject_compact_styles() -> None:
+    st.markdown(
+        """
+        <style>
+        .block-container { padding-top: 1.4rem; padding-bottom: 1.5rem; }
+        h1 { font-size: 1.65rem !important; margin-bottom: 0.2rem !important; }
+        h3 { font-size: 1.2rem !important; padding-top: 0.1rem !important; }
+        [data-testid="stMetricLabel"] p { font-size: 0.78rem !important; }
+        [data-testid="stMetricValue"] { font-size: 1.3rem !important; line-height: 1.2 !important; }
+        hr { margin: 0.45rem 0 0.65rem 0 !important; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def main() -> None:
+    _inject_compact_styles()
     st.title("arXiv CS Hybrid Search — FTS vs. pgvector vs. RRF")
     settings, embedder = get_resources()
     eval_by_text, example_options = load_eval_index()
@@ -259,7 +278,8 @@ def main() -> None:
                 doc_membership[hit.source_id].append(short_name)
 
     meta_bits = [
-        f"Query embedded once in **{embed_ms:.1f} ms** (`ef_search={ef}`, `RRF k={rrf_k}`)"
+        f"Embedded once in **{embed_ms:.1f} ms** "
+        f"(`k={k}`, `ef_search={ef}`, `RRF k={rrf_k}`, `w_vec={w_vec:g}`, `w_fts={w_fts:g}`)"
     ]
     if eval_match is not None:
         meta_bits.append(
