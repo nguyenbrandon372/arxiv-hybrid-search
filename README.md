@@ -141,6 +141,23 @@ Expanded [eval/queries.jsonl](eval/queries.jsonl) to **150 queries** (`177` uniq
 
 *End-to-end latency (`n=150`): `fts` p50 `32.6 ms` (p95 `48.1 ms`), `vector` p50 `46.6 ms` (p95 `60.1 ms`), `hybrid` p50 `63.8 ms` (p95 `80.6 ms`).*
 
+### Cross-Encoder Reranker Evaluation (`ms-marco-MiniLM-L-6-v2`) — Decision: **No-Ship**
+
+Before wiring a second-stage reranker into the API, we ran a controlled offline experiment ([eval/dump_candidates.py](eval/dump_candidates.py), [eval/eval_rerank.py](eval/eval_rerank.py), [rerank_eval_latest.json](eval/results/rerank_eval_latest.json)) with a **150 ms rerank-only CPU budget** (`16` physical cores, `max_length=256`, `batch_size=32`, `torch.inference_mode()`, 50 timed iterations) and 10,000-sample paired bootstrap 95% CIs across `pool ∈ {10, 20}` and blend weight `α ∈ {1.0, 0.7, 0.5, 0.3}` (`α=1.0` pure cross-encoder, `<1.0` min-max blended with RRF score; note `α` was inspected on the same 150 queries, so clean values `1.0` and `0.5` were prioritized):
+
+- **Tuned CPU Latency (50 iters, real ~600-char chunks):** `top-10` p50 **104.1 ms** / p95 **106.2 ms** (`10.41 ms/pair`, fits 150 ms rerank-only budget); `top-20` p50 **210.2 ms** / p95 **214.8 ms** (`10.51 ms/pair`, exceeds budget).
+- **Offline Quality (`n=150` queries, exact sanity match `base=0.9419`, `oracle@10=+0.0368`, `oracle@20=+0.0514`):**
+
+| Config | ALL nDCG@5 (Δ) | ALL 95% CI Δ | MULTI-DOC nDCG@5 (Δ) | MULTI 95% CI Δ | W / L / T (ALL) | Perfect Broken |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `top10_a1.0` (pure CE) | 0.9523 (+0.0104) | `[-0.0114, +0.0349]` | 0.8486 (+0.0108) | `[-0.0439, +0.0682]` | 15 / 11 / 124 | 3 |
+| `top10_a0.5` (50/50 blend) | 0.9567 (+0.0148) | `[+0.0018, +0.0305]` | 0.8416 (+0.0039) | `[-0.0297, +0.0410]` | 10 / 8 / 132 | 2 |
+| `top20_a1.0` (pure CE) | 0.9522 (+0.0103) | `[-0.0149, +0.0363]` | 0.8609 (+0.0231) | `[-0.0328, +0.0820]` | 17 / 9 / 124 | 3 |
+| `top20_a0.5` (50/50 blend) | 0.9566 (+0.0147) | `[-0.0017, +0.0353]` | 0.8409 (+0.0032) | `[-0.0304, +0.0403]` | 10 / 9 / 131 | 3 |
+
+- **Paired `top-20 minus top-10`:** `Δ = -0.0001` (`[-0.0076, +0.0062]` at `α=1.0`; `[-0.0075, +0.0072]` at `α=0.5`) — zero gain from expanding the pool to 20, ruling out ONNX int8 optimization.
+- **Decision (No-Ship):** Pure cross-encoder (`α=1.0`) fails statistical significance (CI includes 0). The best clean blend (`top10_a0.5`) improves single-answer `hard_nl` (`+0.0249`, 3W/0L) and `semantic` (`+0.0308`), but adds **+106 ms p95 (+131% latency)** while delivering only **`+0.0039`** (`5W/8L/17T`, CI `[-0.0297, +0.0410]`) on the target multi-doc subset (`n=30`, well below our `+0.03` bar). A zero-latency RRF weight check on all 150 queries also confirmed our default `k=20, 1.0:1.5` remains the best Pareto balance (`0.9419` ALL, `0.8378` multi-doc, `1.0000` acronyms; shifting to `2.0:1.0` lifts `hard_cross_domain` to `1.0000` at the cost of `acronym` dropping to `0.9167`). We keep the serving path fast without a reranker and retain the eval scripts for testing domain-adapted rerankers later.
+
 ### Illustrative RRF Reconciliation Cases (Live `POST /search` API)
 
 > **Note:** The 5 queries below are **illustrative hand-picked disagreement cases** from [eval/queries.jsonl](eval/queries.jsonl)—not a statistical significance test—showing qualitatively how RRF behaves when `fts` and `vector` rank the same target paper differently. Parameters (`ef_search=64`, `rrf_k=20`, `vec_weight=1.0`, `fts_weight=1.5`) were selected from the [eval/sweep.py](eval/sweep.py) grid over `rrf_k ∈ {10, 20, 40, 60, 100}` and `(vec_weight, fts_weight) ∈ {(1.0,1.0), (1.5,1.0), (1.0,1.5), (2.0,1.0), (1.0,2.0)}` (`1.0:1.5` won at `ef_search=64` where HNSW stays active; `2.0:1.0` won at `ef_search=128`).

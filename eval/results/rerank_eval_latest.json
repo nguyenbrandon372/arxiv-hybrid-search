@@ -1,0 +1,1298 @@
+{
+  "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "max_length": 256,
+  "threads": 12,
+  "sanity_check": {
+    "base_all": 0.9419,
+    "oracle10_delta": 0.0368,
+    "oracle20_delta": 0.0514
+  },
+  "configs": {
+    "top10_a1.0": {
+      "acronym": {
+        "n": 12,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_cross_domain": {
+        "n": 20,
+        "base": 0.9815,
+        "rerank": 1.0,
+        "delta": 0.0185,
+        "oracle_delta": 0.0185,
+        "w": 1,
+        "l": 0,
+        "t": 19,
+        "ci95": [
+          0.0,
+          0.0554
+        ]
+      },
+      "hard_disambig": {
+        "n": 14,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 14,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_multi_doc": {
+        "n": 21,
+        "base": 0.8233,
+        "rerank": 0.8499,
+        "delta": 0.0266,
+        "oracle_delta": 0.0912,
+        "w": 7,
+        "l": 6,
+        "t": 8,
+        "ci95": [
+          -0.0266,
+          0.0921
+        ]
+      },
+      "hard_nl": {
+        "n": 55,
+        "base": 0.9435,
+        "rerank": 0.9525,
+        "delta": 0.009,
+        "oracle_delta": 0.0383,
+        "w": 3,
+        "l": 2,
+        "t": 50,
+        "ci95": [
+          -0.0389,
+          0.0632
+        ]
+      },
+      "hybrid": {
+        "n": 3,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 3,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "lexical": {
+        "n": 4,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 4,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "multi_doc": {
+        "n": 9,
+        "base": 0.8715,
+        "rerank": 0.8455,
+        "delta": -0.026,
+        "oracle_delta": 0.0851,
+        "w": 3,
+        "l": 3,
+        "t": 3,
+        "ci95": [
+          -0.1453,
+          0.0963
+        ]
+      },
+      "semantic": {
+        "n": 12,
+        "base": 0.9692,
+        "rerank": 1.0,
+        "delta": 0.0308,
+        "oracle_delta": 0.0308,
+        "w": 1,
+        "l": 0,
+        "t": 11,
+        "ci95": [
+          0.0,
+          0.0923
+        ]
+      },
+      "MULTI(combined)": {
+        "n": 30,
+        "base": 0.8378,
+        "rerank": 0.8486,
+        "delta": 0.0108,
+        "oracle_delta": 0.0894,
+        "w": 10,
+        "l": 9,
+        "t": 11,
+        "ci95": [
+          -0.0439,
+          0.0682
+        ]
+      },
+      "ALL": {
+        "n": 150,
+        "base": 0.9419,
+        "rerank": 0.9523,
+        "delta": 0.0104,
+        "oracle_delta": 0.0368,
+        "w": 15,
+        "l": 11,
+        "t": 124,
+        "ci95": [
+          -0.0114,
+          0.0349
+        ]
+      },
+      "already_perfect_broken": 3
+    },
+    "top10_a0.7": {
+      "acronym": {
+        "n": 12,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_cross_domain": {
+        "n": 20,
+        "base": 0.9815,
+        "rerank": 1.0,
+        "delta": 0.0185,
+        "oracle_delta": 0.0185,
+        "w": 1,
+        "l": 0,
+        "t": 19,
+        "ci95": [
+          0.0,
+          0.0554
+        ]
+      },
+      "hard_disambig": {
+        "n": 14,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 14,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_multi_doc": {
+        "n": 21,
+        "base": 0.8233,
+        "rerank": 0.8443,
+        "delta": 0.021,
+        "oracle_delta": 0.0912,
+        "w": 5,
+        "l": 5,
+        "t": 11,
+        "ci95": [
+          -0.0104,
+          0.0603
+        ]
+      },
+      "hard_nl": {
+        "n": 55,
+        "base": 0.9435,
+        "rerank": 0.9636,
+        "delta": 0.0201,
+        "oracle_delta": 0.0383,
+        "w": 3,
+        "l": 2,
+        "t": 50,
+        "ci95": [
+          -0.0186,
+          0.0699
+        ]
+      },
+      "hybrid": {
+        "n": 3,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 3,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "lexical": {
+        "n": 4,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 4,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "multi_doc": {
+        "n": 9,
+        "base": 0.8715,
+        "rerank": 0.85,
+        "delta": -0.0215,
+        "oracle_delta": 0.0851,
+        "w": 3,
+        "l": 3,
+        "t": 3,
+        "ci95": [
+          -0.1377,
+          0.0975
+        ]
+      },
+      "semantic": {
+        "n": 12,
+        "base": 0.9692,
+        "rerank": 1.0,
+        "delta": 0.0308,
+        "oracle_delta": 0.0308,
+        "w": 1,
+        "l": 0,
+        "t": 11,
+        "ci95": [
+          0.0,
+          0.0923
+        ]
+      },
+      "MULTI(combined)": {
+        "n": 30,
+        "base": 0.8378,
+        "rerank": 0.846,
+        "delta": 0.0082,
+        "oracle_delta": 0.0894,
+        "w": 8,
+        "l": 8,
+        "t": 14,
+        "ci95": [
+          -0.0363,
+          0.054
+        ]
+      },
+      "ALL": {
+        "n": 150,
+        "base": 0.9419,
+        "rerank": 0.9559,
+        "delta": 0.0139,
+        "oracle_delta": 0.0368,
+        "w": 13,
+        "l": 10,
+        "t": 127,
+        "ci95": [
+          -0.0046,
+          0.0356
+        ]
+      },
+      "already_perfect_broken": 3
+    },
+    "top10_a0.5": {
+      "acronym": {
+        "n": 12,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_cross_domain": {
+        "n": 20,
+        "base": 0.9815,
+        "rerank": 1.0,
+        "delta": 0.0185,
+        "oracle_delta": 0.0185,
+        "w": 1,
+        "l": 0,
+        "t": 19,
+        "ci95": [
+          0.0,
+          0.0554
+        ]
+      },
+      "hard_disambig": {
+        "n": 14,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 14,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_multi_doc": {
+        "n": 21,
+        "base": 0.8233,
+        "rerank": 0.8261,
+        "delta": 0.0028,
+        "oracle_delta": 0.0912,
+        "w": 2,
+        "l": 5,
+        "t": 14,
+        "ci95": [
+          -0.0187,
+          0.035
+        ]
+      },
+      "hard_nl": {
+        "n": 55,
+        "base": 0.9435,
+        "rerank": 0.9684,
+        "delta": 0.0249,
+        "oracle_delta": 0.0383,
+        "w": 3,
+        "l": 0,
+        "t": 52,
+        "ci95": [
+          0.0,
+          0.0593
+        ]
+      },
+      "hybrid": {
+        "n": 3,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 3,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "lexical": {
+        "n": 4,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 4,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "multi_doc": {
+        "n": 9,
+        "base": 0.8715,
+        "rerank": 0.8778,
+        "delta": 0.0063,
+        "oracle_delta": 0.0851,
+        "w": 3,
+        "l": 3,
+        "t": 3,
+        "ci95": [
+          -0.087,
+          0.1045
+        ]
+      },
+      "semantic": {
+        "n": 12,
+        "base": 0.9692,
+        "rerank": 1.0,
+        "delta": 0.0308,
+        "oracle_delta": 0.0308,
+        "w": 1,
+        "l": 0,
+        "t": 11,
+        "ci95": [
+          0.0,
+          0.0923
+        ]
+      },
+      "MULTI(combined)": {
+        "n": 30,
+        "base": 0.8378,
+        "rerank": 0.8416,
+        "delta": 0.0039,
+        "oracle_delta": 0.0894,
+        "w": 5,
+        "l": 8,
+        "t": 17,
+        "ci95": [
+          -0.0297,
+          0.041
+        ]
+      },
+      "ALL": {
+        "n": 150,
+        "base": 0.9419,
+        "rerank": 0.9567,
+        "delta": 0.0148,
+        "oracle_delta": 0.0368,
+        "w": 10,
+        "l": 8,
+        "t": 132,
+        "ci95": [
+          0.0018,
+          0.0305
+        ]
+      },
+      "already_perfect_broken": 2
+    },
+    "top10_a0.3": {
+      "acronym": {
+        "n": 12,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_cross_domain": {
+        "n": 20,
+        "base": 0.9815,
+        "rerank": 1.0,
+        "delta": 0.0185,
+        "oracle_delta": 0.0185,
+        "w": 1,
+        "l": 0,
+        "t": 19,
+        "ci95": [
+          0.0,
+          0.0554
+        ]
+      },
+      "hard_disambig": {
+        "n": 14,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 14,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_multi_doc": {
+        "n": 21,
+        "base": 0.8233,
+        "rerank": 0.8182,
+        "delta": -0.0051,
+        "oracle_delta": 0.0912,
+        "w": 1,
+        "l": 4,
+        "t": 16,
+        "ci95": [
+          -0.0151,
+          0.0024
+        ]
+      },
+      "hard_nl": {
+        "n": 55,
+        "base": 0.9435,
+        "rerank": 0.966,
+        "delta": 0.0225,
+        "oracle_delta": 0.0383,
+        "w": 3,
+        "l": 0,
+        "t": 52,
+        "ci95": [
+          0.0,
+          0.0517
+        ]
+      },
+      "hybrid": {
+        "n": 3,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 3,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "lexical": {
+        "n": 4,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 4,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "multi_doc": {
+        "n": 9,
+        "base": 0.8715,
+        "rerank": 0.8948,
+        "delta": 0.0233,
+        "oracle_delta": 0.0851,
+        "w": 1,
+        "l": 3,
+        "t": 5,
+        "ci95": [
+          -0.0141,
+          0.0897
+        ]
+      },
+      "semantic": {
+        "n": 12,
+        "base": 0.9692,
+        "rerank": 1.0,
+        "delta": 0.0308,
+        "oracle_delta": 0.0308,
+        "w": 1,
+        "l": 0,
+        "t": 11,
+        "ci95": [
+          0.0,
+          0.0923
+        ]
+      },
+      "MULTI(combined)": {
+        "n": 30,
+        "base": 0.8378,
+        "rerank": 0.8412,
+        "delta": 0.0034,
+        "oracle_delta": 0.0894,
+        "w": 2,
+        "l": 7,
+        "t": 21,
+        "ci95": [
+          -0.0112,
+          0.0257
+        ]
+      },
+      "ALL": {
+        "n": 150,
+        "base": 0.9419,
+        "rerank": 0.9558,
+        "delta": 0.0139,
+        "oracle_delta": 0.0368,
+        "w": 7,
+        "l": 7,
+        "t": 136,
+        "ci95": [
+          0.0032,
+          0.0271
+        ]
+      },
+      "already_perfect_broken": 1
+    },
+    "top20_a1.0": {
+      "acronym": {
+        "n": 12,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_cross_domain": {
+        "n": 20,
+        "base": 0.9815,
+        "rerank": 1.0,
+        "delta": 0.0185,
+        "oracle_delta": 0.0185,
+        "w": 1,
+        "l": 0,
+        "t": 19,
+        "ci95": [
+          0.0,
+          0.0554
+        ]
+      },
+      "hard_disambig": {
+        "n": 14,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 14,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_multi_doc": {
+        "n": 21,
+        "base": 0.8233,
+        "rerank": 0.8645,
+        "delta": 0.0412,
+        "oracle_delta": 0.1335,
+        "w": 8,
+        "l": 4,
+        "t": 9,
+        "ci95": [
+          -0.0141,
+          0.1068
+        ]
+      },
+      "hard_nl": {
+        "n": 55,
+        "base": 0.9435,
+        "rerank": 0.9455,
+        "delta": 0.0019,
+        "oracle_delta": 0.0565,
+        "w": 3,
+        "l": 2,
+        "t": 50,
+        "ci95": [
+          -0.0593,
+          0.0613
+        ]
+      },
+      "hybrid": {
+        "n": 3,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 3,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "lexical": {
+        "n": 4,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 4,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "multi_doc": {
+        "n": 9,
+        "base": 0.8715,
+        "rerank": 0.8525,
+        "delta": -0.019,
+        "oracle_delta": 0.1182,
+        "w": 4,
+        "l": 3,
+        "t": 2,
+        "ci95": [
+          -0.1415,
+          0.1057
+        ]
+      },
+      "semantic": {
+        "n": 12,
+        "base": 0.9692,
+        "rerank": 1.0,
+        "delta": 0.0308,
+        "oracle_delta": 0.0308,
+        "w": 1,
+        "l": 0,
+        "t": 11,
+        "ci95": [
+          0.0,
+          0.0923
+        ]
+      },
+      "MULTI(combined)": {
+        "n": 30,
+        "base": 0.8378,
+        "rerank": 0.8609,
+        "delta": 0.0231,
+        "oracle_delta": 0.1289,
+        "w": 12,
+        "l": 7,
+        "t": 11,
+        "ci95": [
+          -0.0328,
+          0.082
+        ]
+      },
+      "ALL": {
+        "n": 150,
+        "base": 0.9419,
+        "rerank": 0.9522,
+        "delta": 0.0103,
+        "oracle_delta": 0.0514,
+        "w": 17,
+        "l": 9,
+        "t": 124,
+        "ci95": [
+          -0.0149,
+          0.0363
+        ]
+      },
+      "already_perfect_broken": 3
+    },
+    "top20_a0.7": {
+      "acronym": {
+        "n": 12,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_cross_domain": {
+        "n": 20,
+        "base": 0.9815,
+        "rerank": 1.0,
+        "delta": 0.0185,
+        "oracle_delta": 0.0185,
+        "w": 1,
+        "l": 0,
+        "t": 19,
+        "ci95": [
+          0.0,
+          0.0554
+        ]
+      },
+      "hard_disambig": {
+        "n": 14,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 14,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_multi_doc": {
+        "n": 21,
+        "base": 0.8233,
+        "rerank": 0.8481,
+        "delta": 0.0248,
+        "oracle_delta": 0.1335,
+        "w": 6,
+        "l": 5,
+        "t": 10,
+        "ci95": [
+          -0.0077,
+          0.0636
+        ]
+      },
+      "hard_nl": {
+        "n": 55,
+        "base": 0.9435,
+        "rerank": 0.9624,
+        "delta": 0.0189,
+        "oracle_delta": 0.0565,
+        "w": 3,
+        "l": 2,
+        "t": 50,
+        "ci95": [
+          -0.0224,
+          0.0687
+        ]
+      },
+      "hybrid": {
+        "n": 3,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 3,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "lexical": {
+        "n": 4,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 4,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "multi_doc": {
+        "n": 9,
+        "base": 0.8715,
+        "rerank": 0.85,
+        "delta": -0.0215,
+        "oracle_delta": 0.1182,
+        "w": 3,
+        "l": 3,
+        "t": 3,
+        "ci95": [
+          -0.1377,
+          0.0975
+        ]
+      },
+      "semantic": {
+        "n": 12,
+        "base": 0.9692,
+        "rerank": 1.0,
+        "delta": 0.0308,
+        "oracle_delta": 0.0308,
+        "w": 1,
+        "l": 0,
+        "t": 11,
+        "ci95": [
+          0.0,
+          0.0923
+        ]
+      },
+      "MULTI(combined)": {
+        "n": 30,
+        "base": 0.8378,
+        "rerank": 0.8486,
+        "delta": 0.0109,
+        "oracle_delta": 0.1289,
+        "w": 9,
+        "l": 8,
+        "t": 13,
+        "ci95": [
+          -0.0343,
+          0.0566
+        ]
+      },
+      "ALL": {
+        "n": 150,
+        "base": 0.9419,
+        "rerank": 0.9559,
+        "delta": 0.014,
+        "oracle_delta": 0.0514,
+        "w": 14,
+        "l": 10,
+        "t": 126,
+        "ci95": [
+          -0.0049,
+          0.0362
+        ]
+      },
+      "already_perfect_broken": 3
+    },
+    "top20_a0.5": {
+      "acronym": {
+        "n": 12,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_cross_domain": {
+        "n": 20,
+        "base": 0.9815,
+        "rerank": 1.0,
+        "delta": 0.0185,
+        "oracle_delta": 0.0185,
+        "w": 1,
+        "l": 0,
+        "t": 19,
+        "ci95": [
+          0.0,
+          0.0554
+        ]
+      },
+      "hard_disambig": {
+        "n": 14,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 14,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_multi_doc": {
+        "n": 21,
+        "base": 0.8233,
+        "rerank": 0.8252,
+        "delta": 0.0019,
+        "oracle_delta": 0.1335,
+        "w": 2,
+        "l": 5,
+        "t": 14,
+        "ci95": [
+          -0.0201,
+          0.0343
+        ]
+      },
+      "hard_nl": {
+        "n": 55,
+        "base": 0.9435,
+        "rerank": 0.9684,
+        "delta": 0.0249,
+        "oracle_delta": 0.0565,
+        "w": 3,
+        "l": 1,
+        "t": 51,
+        "ci95": [
+          -0.0087,
+          0.0747
+        ]
+      },
+      "hybrid": {
+        "n": 3,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 3,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "lexical": {
+        "n": 4,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 4,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "multi_doc": {
+        "n": 9,
+        "base": 0.8715,
+        "rerank": 0.8778,
+        "delta": 0.0063,
+        "oracle_delta": 0.1182,
+        "w": 3,
+        "l": 3,
+        "t": 3,
+        "ci95": [
+          -0.087,
+          0.1045
+        ]
+      },
+      "semantic": {
+        "n": 12,
+        "base": 0.9692,
+        "rerank": 1.0,
+        "delta": 0.0308,
+        "oracle_delta": 0.0308,
+        "w": 1,
+        "l": 0,
+        "t": 11,
+        "ci95": [
+          0.0,
+          0.0923
+        ]
+      },
+      "MULTI(combined)": {
+        "n": 30,
+        "base": 0.8378,
+        "rerank": 0.8409,
+        "delta": 0.0032,
+        "oracle_delta": 0.1289,
+        "w": 5,
+        "l": 8,
+        "t": 17,
+        "ci95": [
+          -0.0304,
+          0.0403
+        ]
+      },
+      "ALL": {
+        "n": 150,
+        "base": 0.9419,
+        "rerank": 0.9566,
+        "delta": 0.0147,
+        "oracle_delta": 0.0514,
+        "w": 10,
+        "l": 9,
+        "t": 131,
+        "ci95": [
+          -0.0017,
+          0.0353
+        ]
+      },
+      "already_perfect_broken": 3
+    },
+    "top20_a0.3": {
+      "acronym": {
+        "n": 12,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 12,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_cross_domain": {
+        "n": 20,
+        "base": 0.9815,
+        "rerank": 1.0,
+        "delta": 0.0185,
+        "oracle_delta": 0.0185,
+        "w": 1,
+        "l": 0,
+        "t": 19,
+        "ci95": [
+          0.0,
+          0.0554
+        ]
+      },
+      "hard_disambig": {
+        "n": 14,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 14,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "hard_multi_doc": {
+        "n": 21,
+        "base": 0.8233,
+        "rerank": 0.8185,
+        "delta": -0.0048,
+        "oracle_delta": 0.1335,
+        "w": 1,
+        "l": 3,
+        "t": 17,
+        "ci95": [
+          -0.0146,
+          0.003
+        ]
+      },
+      "hard_nl": {
+        "n": 55,
+        "base": 0.9435,
+        "rerank": 0.9684,
+        "delta": 0.0249,
+        "oracle_delta": 0.0565,
+        "w": 3,
+        "l": 0,
+        "t": 52,
+        "ci95": [
+          0.0,
+          0.0593
+        ]
+      },
+      "hybrid": {
+        "n": 3,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 3,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "lexical": {
+        "n": 4,
+        "base": 1.0,
+        "rerank": 1.0,
+        "delta": 0.0,
+        "oracle_delta": 0.0,
+        "w": 0,
+        "l": 0,
+        "t": 4,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "multi_doc": {
+        "n": 9,
+        "base": 0.8715,
+        "rerank": 0.8948,
+        "delta": 0.0233,
+        "oracle_delta": 0.1182,
+        "w": 1,
+        "l": 3,
+        "t": 5,
+        "ci95": [
+          -0.0141,
+          0.0897
+        ]
+      },
+      "semantic": {
+        "n": 12,
+        "base": 0.9692,
+        "rerank": 1.0,
+        "delta": 0.0308,
+        "oracle_delta": 0.0308,
+        "w": 1,
+        "l": 0,
+        "t": 11,
+        "ci95": [
+          0.0,
+          0.0923
+        ]
+      },
+      "MULTI(combined)": {
+        "n": 30,
+        "base": 0.8378,
+        "rerank": 0.8414,
+        "delta": 0.0036,
+        "oracle_delta": 0.1289,
+        "w": 2,
+        "l": 6,
+        "t": 22,
+        "ci95": [
+          -0.011,
+          0.0259
+        ]
+      },
+      "ALL": {
+        "n": 150,
+        "base": 0.9419,
+        "rerank": 0.9567,
+        "delta": 0.0148,
+        "oracle_delta": 0.0514,
+        "w": 7,
+        "l": 6,
+        "t": 137,
+        "ci95": [
+          0.0033,
+          0.0294
+        ]
+      },
+      "already_perfect_broken": 1
+    }
+  },
+  "comparisons": {
+    "top20_a1.0_minus_top10_a1.0": {
+      "delta": -0.0001,
+      "ci95": [
+        -0.0076,
+        0.0062
+      ]
+    },
+    "top20_a0.7_minus_top10_a0.7": {
+      "delta": 0.0001,
+      "ci95": [
+        -0.0014,
+        0.0016
+      ]
+    },
+    "top20_a0.5_minus_top10_a0.5": {
+      "delta": -0.0001,
+      "ci95": [
+        -0.0075,
+        0.0072
+      ]
+    },
+    "top20_a0.3_minus_top10_a0.3": {
+      "delta": 0.0009,
+      "ci95": [
+        0.0,
+        0.0027
+      ]
+    }
+  }
+}
