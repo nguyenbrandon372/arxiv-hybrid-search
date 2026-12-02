@@ -3,6 +3,7 @@ services:
     image: pgvector/pgvector:pg16
     container_name: pgvector-db
     restart: unless-stopped
+    shm_size: 512m
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-app}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
