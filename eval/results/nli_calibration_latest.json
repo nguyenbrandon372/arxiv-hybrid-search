@@ -1,0 +1,443 @@
+{
+  "model": "cross-encoder/nli-deberta-v3-small",
+  "num_pairs": 32,
+  "num_supported": 16,
+  "num_unsupported": 16,
+  "recommended": {
+    "threshold": 0.5,
+    "tp": 15,
+    "fp": 0,
+    "tn": 16,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9375,
+    "f1": 0.9677,
+    "accuracy": 0.9688
+  },
+  "grid": [
+    {
+      "threshold": 0.1,
+      "tp": 15,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "accuracy": 0.9688
+    },
+    {
+      "threshold": 0.15,
+      "tp": 15,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "accuracy": 0.9688
+    },
+    {
+      "threshold": 0.2,
+      "tp": 15,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "accuracy": 0.9688
+    },
+    {
+      "threshold": 0.25,
+      "tp": 15,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "accuracy": 0.9688
+    },
+    {
+      "threshold": 0.3,
+      "tp": 15,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "accuracy": 0.9688
+    },
+    {
+      "threshold": 0.35,
+      "tp": 15,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "accuracy": 0.9688
+    },
+    {
+      "threshold": 0.4,
+      "tp": 15,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "accuracy": 0.9688
+    },
+    {
+      "threshold": 0.45,
+      "tp": 15,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "accuracy": 0.9688
+    },
+    {
+      "threshold": 0.5,
+      "tp": 15,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "accuracy": 0.9688
+    },
+    {
+      "threshold": 0.55,
+      "tp": 15,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "accuracy": 0.9688
+    },
+    {
+      "threshold": 0.6,
+      "tp": 15,
+      "fp": 0,
+      "tn": 16,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9375,
+      "f1": 0.9677,
+      "accuracy": 0.9688
+    },
+    {
+      "threshold": 0.65,
+      "tp": 14,
+      "fp": 0,
+      "tn": 16,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "accuracy": 0.9375
+    },
+    {
+      "threshold": 0.7,
+      "tp": 14,
+      "fp": 0,
+      "tn": 16,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "accuracy": 0.9375
+    },
+    {
+      "threshold": 0.75,
+      "tp": 14,
+      "fp": 0,
+      "tn": 16,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.875,
+      "f1": 0.9333,
+      "accuracy": 0.9375
+    },
+    {
+      "threshold": 0.8,
+      "tp": 13,
+      "fp": 0,
+      "tn": 16,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.8125,
+      "f1": 0.8966,
+      "accuracy": 0.9062
+    },
+    {
+      "threshold": 0.85,
+      "tp": 12,
+      "fp": 0,
+      "tn": 16,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571,
+      "accuracy": 0.875
+    },
+    {
+      "threshold": 0.9,
+      "tp": 12,
+      "fp": 0,
+      "tn": 16,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571,
+      "accuracy": 0.875
+    },
+    {
+      "threshold": 0.95,
+      "tp": 12,
+      "fp": 0,
+      "tn": 16,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571,
+      "accuracy": 0.875
+    }
+  ],
+  "scored_pairs": [
+    {
+      "id": "c01",
+      "arxiv_id": "2611.12063",
+      "label": 1,
+      "entail_p": 0.991785,
+      "note": "direct paraphrase"
+    },
+    {
+      "id": "c02",
+      "arxiv_id": "2611.12063",
+      "label": 0,
+      "entail_p": 0.000184,
+      "note": "hallucinated speedup number"
+    },
+    {
+      "id": "c03",
+      "arxiv_id": "2611.12169",
+      "label": 1,
+      "entail_p": 0.960944,
+      "note": "supported limitation"
+    },
+    {
+      "id": "c04",
+      "arxiv_id": "2611.12169",
+      "label": 0,
+      "entail_p": 1.7e-05,
+      "note": "contradicts storage layer"
+    },
+    {
+      "id": "c05",
+      "arxiv_id": "2611.12512",
+      "label": 1,
+      "entail_p": 0.978312,
+      "note": "supported definition"
+    },
+    {
+      "id": "c06",
+      "arxiv_id": "2611.12512",
+      "label": 0,
+      "entail_p": 0.000285,
+      "note": "inverted claim"
+    },
+    {
+      "id": "c07",
+      "arxiv_id": "2611.12539",
+      "label": 1,
+      "entail_p": 0.99749,
+      "note": "supported problem statement"
+    },
+    {
+      "id": "c08",
+      "arxiv_id": "2611.12539",
+      "label": 0,
+      "entail_p": 5.7e-05,
+      "note": "unsupported benchmark detail"
+    },
+    {
+      "id": "c09",
+      "arxiv_id": "2611.12817",
+      "label": 1,
+      "entail_p": 0.000806,
+      "note": "supported dataset provenance"
+    },
+    {
+      "id": "c10",
+      "arxiv_id": "2611.12817",
+      "label": 0,
+      "entail_p": 7.7e-05,
+      "note": "wrong modality and region"
+    },
+    {
+      "id": "c11",
+      "arxiv_id": "2611.13138",
+      "label": 1,
+      "entail_p": 0.994273,
+      "note": "supported complexity result"
+    },
+    {
+      "id": "c12",
+      "arxiv_id": "2611.13138",
+      "label": 0,
+      "entail_p": 0.000163,
+      "note": "wrong complexity class"
+    },
+    {
+      "id": "c13",
+      "arxiv_id": "2611.13209",
+      "label": 1,
+      "entail_p": 0.818765,
+      "note": "supported objective"
+    },
+    {
+      "id": "c14",
+      "arxiv_id": "2611.13209",
+      "label": 0,
+      "entail_p": 0.00101,
+      "note": "unsupported architecture claim"
+    },
+    {
+      "id": "c15",
+      "arxiv_id": "2611.13765",
+      "label": 1,
+      "entail_p": 0.627096,
+      "note": "supported mechanism"
+    },
+    {
+      "id": "c16",
+      "arxiv_id": "2611.13765",
+      "label": 0,
+      "entail_p": 2.3e-05,
+      "note": "contradicts model-agnostic"
+    },
+    {
+      "id": "c17",
+      "arxiv_id": "2611.13856",
+      "label": 1,
+      "entail_p": 0.764972,
+      "note": "supported design"
+    },
+    {
+      "id": "c18",
+      "arxiv_id": "2611.13856",
+      "label": 0,
+      "entail_p": 0.000149,
+      "note": "contradicts uniform vs hybrid"
+    },
+    {
+      "id": "c19",
+      "arxiv_id": "2611.14317",
+      "label": 1,
+      "entail_p": 0.995829,
+      "note": "supported dual defense"
+    },
+    {
+      "id": "c20",
+      "arxiv_id": "2611.14317",
+      "label": 0,
+      "entail_p": 2.2e-05,
+      "note": "unsupported crypto primitive"
+    },
+    {
+      "id": "c21",
+      "arxiv_id": "2611.14601",
+      "label": 1,
+      "entail_p": 0.978498,
+      "note": "supported failure mode"
+    },
+    {
+      "id": "c22",
+      "arxiv_id": "2611.14601",
+      "label": 0,
+      "entail_p": 0.000202,
+      "note": "unsupported fps number"
+    },
+    {
+      "id": "c23",
+      "arxiv_id": "2611.14706",
+      "label": 1,
+      "entail_p": 0.994689,
+      "note": "supported thesis"
+    },
+    {
+      "id": "c24",
+      "arxiv_id": "2611.14706",
+      "label": 0,
+      "entail_p": 4.6e-05,
+      "note": "unsupported benchmark claim"
+    },
+    {
+      "id": "c25",
+      "arxiv_id": "2611.14765",
+      "label": 1,
+      "entail_p": 0.998602,
+      "note": "supported components"
+    },
+    {
+      "id": "c26",
+      "arxiv_id": "2611.14765",
+      "label": 0,
+      "entail_p": 1.6e-05,
+      "note": "hallucinated data source"
+    },
+    {
+      "id": "c27",
+      "arxiv_id": "2611.14916",
+      "label": 1,
+      "entail_p": 0.990476,
+      "note": "supported description"
+    },
+    {
+      "id": "c28",
+      "arxiv_id": "2611.14916",
+      "label": 0,
+      "entail_p": 2.8e-05,
+      "note": "wrong target platform"
+    },
+    {
+      "id": "c29",
+      "arxiv_id": "2611.14945",
+      "label": 1,
+      "entail_p": 0.997109,
+      "note": "supported formula"
+    },
+    {
+      "id": "c30",
+      "arxiv_id": "2611.14945",
+      "label": 0,
+      "entail_p": 0.000113,
+      "note": "unsupported consensus claim"
+    },
+    {
+      "id": "c31",
+      "arxiv_id": "2611.15105",
+      "label": 1,
+      "entail_p": 0.998277,
+      "note": "supported critique"
+    },
+    {
+      "id": "c32",
+      "arxiv_id": "2611.15105",
+      "label": 0,
+      "entail_p": 6.3e-05,
+      "note": "contradicts pipeline view"
+    }
+  ]
+}
