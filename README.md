@@ -121,6 +121,19 @@ curl "http://127.0.0.1:8000/ingestion-runs?limit=10"
 | `semantic` | 12 | 1.0000 / 0.9276 | 0.9167 / 0.8656 | **1.0000 / 1.0000** |
 | `multi_doc` | 9 | 0.7093 / 0.7544 | 0.6537 / 0.6821 | **0.8982 / 0.8538** |
 
+### Expanded 150-Query Pre-Reranker Baseline (671 Docs / 1,908 Chunks)
+
+Expanded [eval/queries.jsonl](eval/queries.jsonl) to **150 queries** (`177` unique papers, **28.0%** Top-1 `fts`/`vector` disagreement = `42/150`, evaluated at `ef_search=64`, `rrf_k=20`, `vec_weight=1.0`, `fts_weight=1.5`; full report in [baseline_150_hard.md](eval/results/baseline_150_hard.md)):
+
+| Subset | Mode | Recall@5 | MRR@5 | nDCG@5 | Recall@10 | Recall@20 | p50 (ms) | p95 (ms) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **All queries (`n=150`)** | `fts` | 0.9070 | 0.8952 | 0.8852 | 0.9439 | 0.9589 | 32.6 | 48.1 |
+| | `vector` | 0.8987 | 0.9213 | 0.8896 | 0.9489 | 0.9717 | 46.6 | 60.1 |
+| | `hybrid` | **0.9472** | **0.9550** | **0.9419** | **0.9633** | **0.9828** | 63.8 | 80.6 |
+| **Multi-doc subset (`n=30`)** | `fts` | 0.7350 | 0.8750 | 0.7740 | — | 0.8611 | — | — |
+| | `vector` | 0.6600 | 0.9333 | 0.7343 | — | 0.8917 | — | — |
+| | `hybrid` | **0.8028** | 0.9250 | **0.8378** | — | **0.9139** | — | — |
+
 ### Illustrative RRF Reconciliation Cases (Live `POST /search` API)
 
 > **Note:** The 5 queries below are **illustrative hand-picked disagreement cases** from [eval/queries.jsonl](eval/queries.jsonl)—not a statistical significance test—showing qualitatively how RRF behaves when `fts` and `vector` rank the same target paper differently. Parameters (`ef_search=64`, `rrf_k=20`, `vec_weight=1.0`, `fts_weight=1.5`) were selected from the [eval/sweep.py](eval/sweep.py) grid over `rrf_k ∈ {10, 20, 40, 60, 100}` and `(vec_weight, fts_weight) ∈ {(1.0,1.0), (1.5,1.0), (1.0,1.5), (2.0,1.0), (1.0,2.0)}` (`1.0:1.5` won at `ef_search=64` where HNSW stays active; `2.0:1.0` won at `ef_search=128`).
