@@ -1,0 +1,369 @@
+"""Grounded RAG prompt builder, NLI citation verifier, and answer orchestration."""
+
+from __future__ import annotations
+
+import time
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from typing import Any, Literal, Protocol
+
+from app.llm import LLM
+from app.search import HybridSearcher, SearchFilters, SearchResult
+
+CitationStatus = Literal["supported", "unsupported", "uncited", "invalid"]
+
+SYSTEM_PROMPT = (
+    "You answer questions about arXiv papers using ONLY the numbered sources provided. "
+    "Every sentence must cite at least one source ID that directly supports it. "
+    "If the sources do not contain the answer, set abstained=true and return no sentences. "
+    "Never use outside knowledge."
+)
+
+
+@dataclass(frozen=True)
+class RagSource:
+    """Retrieved source chunk exposed in a grounded RAG response."""
+
+    id: str
+    title: str
+    arxiv_id: str
+    content: str
+    chunk_index: int = 0
+    url: str | None = None
+
+
+@dataclass(frozen=True)
+class CheckedSentence:
+    """Single generated sentence annotated with citation verification outcome."""
+
+    text: str
+    citations: list[str]
+    status: CitationStatus
+    entail_p: float | None
+
+
+@dataclass(frozen=True)
+class RagTimings:
+    """Stage-level latency breakdown in milliseconds."""
+
+    retrieve_ms: float
+    gen_ms: float
+    check_ms: float
+
+
+@dataclass(frozen=True)
+class RagResponse:
+    """Complete verified RAG answer payload."""
+
+    query: str
+    abstained: bool
+    answer: str
+    sentences: list[CheckedSentence]
+    sources: list[RagSource]
+    timings: RagTimings
+    prompt_tokens: int | None = None
+    output_tokens: int | None = None
+
+
+def answer_schema(k: int) -> dict[str, Any]:
+    """Build a per-request JSON schema restricting citations to S1..Sk."""
+    if k < 1:
+        raise ValueError("k must be >= 1 to build answer_schema.")
+    return {
+        "type": "object",
+        "required": ["abstained", "sentences"],
+        "properties": {
+            "abstained": {"type": "boolean"},
+            "sentences": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "required": ["text", "citations"],
+                    "properties": {
+                        "text": {"type": "string"},
+                        "citations": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": [f"S{i}" for i in range(1, k + 1)],
+                            },
+                        },
+                    },
+                },
+            },
+        },
+    }
+
+
+def build_rag_sources(results: Sequence[SearchResult]) -> list[RagSource]:
+    """Convert retrieved search hits into numbered RagSource objects S1..Sk."""
+    return [
+        RagSource(
+            id=f"S{idx}",
+            title=hit.title,
+            arxiv_id=hit.source_id,
+            content=hit.content,
+            chunk_index=hit.chunk_index,
+            url=hit.url,
+        )
+        for idx, hit in enumerate(results, start=1)
+    ]
+
+
+def build_user_prompt(query: str, sources: Sequence[RagSource]) -> str:
+    """Format numbered arXiv source chunks and the user question for grounded QA."""
+    blocks = [f"[{src.id}] {src.title} (arXiv:{src.arxiv_id})\n{src.content}" for src in sources]
+    joined = "\n\n".join(blocks)
+    return f"Sources:\n\n{joined}\n\nQuestion: {query.strip()}"
+
+
+class NLIChecker(Protocol):
+    """Protocol for premise-hypothesis entailment probability scoring."""
+
+    def entail(self, pairs: Sequence[tuple[str, str]]) -> list[float]:
+        """Return entailment probabilities in [0, 1] for each (premise, hypothesis) pair."""
+        ...
+
+
+class DebertaNLI:
+    """Cross-encoder NLI entailment scorer with dynamic entailment label resolution."""
+
+    def __init__(
+        self,
+        model_name: str = "cross-encoder/nli-deberta-v3-small",
+        *,
+        max_length: int = 512,
+        batch_size: int = 32,
+        device: str | None = None,
+    ) -> None:
+        self.model_name = model_name
+        self.max_length = max_length
+        self.batch_size = batch_size
+        self.device = device
+        self._model: Any = None
+        self._entail_idx: int | None = None
+
+    def _ensure_loaded(self) -> tuple[Any, int]:
+        if self._model is None:
+            from sentence_transformers import CrossEncoder
+
+            kwargs: dict[str, Any] = {"max_length": self.max_length}
+            if self.device is not None:
+                kwargs["device"] = self.device
+            model = CrossEncoder(self.model_name, **kwargs)
+            id2label = model.model.config.id2label
+            entail_idx = next(
+                int(i) for i, label in id2label.items() if str(label).lower() == "entailment"
+            )
+            self._model = model
+            self._entail_idx = entail_idx
+        assert self._entail_idx is not None
+        return self._model, self._entail_idx
+
+    def entail(self, pairs: Sequence[tuple[str, str]]) -> list[float]:
+        """Score entailment probabilities for (premise, hypothesis) pairs."""
+        if not pairs:
+            return []
+        import torch
+
+        model, entail_idx = self._ensure_loaded()
+        with torch.inference_mode():
+            probs = model.predict(
+                list(pairs),
+                batch_size=self.batch_size,
+                apply_softmax=True,
+                show_progress_bar=False,
+            )
+        return [float(row[entail_idx]) for row in probs]
+
+
+class FakeNLI:
+    """Deterministic NLI stub for offline unit and endpoint tests."""
+
+    def __init__(
+        self,
+        scores: float | dict[tuple[str, str], float] | Callable[[str, str], float],
+        *,
+        default: float = 0.0,
+    ) -> None:
+        self._scores = scores
+        self._default = default
+        self.calls: list[list[tuple[str, str]]] = []
+
+    def entail(self, pairs: Sequence[tuple[str, str]]) -> list[float]:
+        pair_list = list(pairs)
+        self.calls.append(pair_list)
+        if isinstance(self._scores, (int, float)):
+            return [float(self._scores) for _ in pair_list]
+        if callable(self._scores):
+            return [float(self._scores(p, h)) for p, h in pair_list]
+        return [float(self._scores.get((p, h), self._default)) for p, h in pair_list]
+
+
+def check_citations(
+    answer: dict[str, Any],
+    sources: dict[str, str],
+    nli: NLIChecker,
+    *,
+    thr: float = 0.5,
+) -> list[CheckedSentence]:
+    """Verify every sentence's citations against cited source chunks using NLI."""
+    raw_sentences = list(answer.get("sentences") or [])
+    if not raw_sentences:
+        return []
+
+    # Collect valid (premise, hypothesis) pairs for a single batched NLI forward pass.
+    valid_spans: dict[int, tuple[int, int]] = {}
+    batched_pairs: list[tuple[str, str]] = []
+    pre_status: dict[int, CitationStatus] = {}
+
+    for idx, sent in enumerate(raw_sentences):
+        text = str(sent.get("text", "")).strip()
+        cites = [str(c) for c in (sent.get("citations") or [])]
+        if not cites:
+            pre_status[idx] = "uncited"
+        elif any(c not in sources for c in cites):
+            pre_status[idx] = "invalid"
+        else:
+            start = len(batched_pairs)
+            for c in cites:
+                batched_pairs.append((sources[c], text))
+            valid_spans[idx] = (start, len(batched_pairs))
+
+    probs = nli.entail(batched_pairs) if batched_pairs else []
+
+    checked: list[CheckedSentence] = []
+    for idx, sent in enumerate(raw_sentences):
+        text = str(sent.get("text", "")).strip()
+        cites = [str(c) for c in (sent.get("citations") or [])]
+        if idx in pre_status:
+            checked.append(
+                CheckedSentence(
+                    text=text,
+                    citations=cites,
+                    status=pre_status[idx],
+                    entail_p=None,
+                )
+            )
+        else:
+            start, end = valid_spans[idx]
+            p = max(probs[start:end])
+            status: CitationStatus = "supported" if p >= thr else "unsupported"
+            checked.append(
+                CheckedSentence(
+                    text=text,
+                    citations=cites,
+                    status=status,
+                    entail_p=round(float(p), 6),
+                )
+            )
+    return checked
+
+
+def format_checked_answer(
+    sentences: Sequence[CheckedSentence],
+    *,
+    abstained: bool,
+    strict: bool = False,
+) -> tuple[bool, str, list[CheckedSentence]]:
+    """Apply optional strict filtering and assemble the final answer text."""
+    if abstained:
+        return True, "", []
+
+    kept = [s for s in sentences if s.status == "supported"] if strict else list(sentences)
+    if not kept:
+        return True, "", []
+
+    rendered = " ".join(
+        f"{s.text} [{', '.join(s.citations)}]" if s.citations else s.text for s in kept
+    )
+    return False, rendered, kept
+
+
+def generate_grounded_answer(
+    query: str,
+    *,
+    searcher: HybridSearcher,
+    llm: LLM,
+    nli: NLIChecker,
+    k: int = 6,
+    strict: bool = False,
+    nli_threshold: float = 0.5,
+    rrf_k: int = 20,
+    vec_weight: float = 1.0,
+    fts_weight: float = 1.5,
+    dedupe_docs: bool = True,
+    filters: SearchFilters | None = None,
+) -> RagResponse:
+    """Run hybrid retrieval -> structured LLM generation -> NLI citation verification."""
+    cleaned = query.strip()
+    if not cleaned:
+        raise ValueError("Query must not be blank.")
+
+    t_ret = time.perf_counter()
+    search_resp = searcher.search(
+        cleaned,
+        mode="hybrid",
+        top_k=k,
+        rrf_k=rrf_k,
+        vec_weight=vec_weight,
+        fts_weight=fts_weight,
+        filters=filters,
+        dedupe_docs=dedupe_docs,
+    )
+    retrieve_ms = (time.perf_counter() - t_ret) * 1000.0
+    sources = build_rag_sources(search_resp.results)
+
+    if not sources:
+        return RagResponse(
+            query=cleaned,
+            abstained=True,
+            answer="",
+            sentences=[],
+            sources=[],
+            timings=RagTimings(retrieve_ms=retrieve_ms, gen_ms=0.0, check_ms=0.0),
+        )
+
+    user_prompt = build_user_prompt(cleaned, sources)
+    schema = answer_schema(len(sources))
+
+    t_gen = time.perf_counter()
+    llm_resp = llm.generate(SYSTEM_PROMPT, user_prompt, schema)
+    wall_gen_ms = (time.perf_counter() - t_gen) * 1000.0
+    gen_ms = float(llm_resp.get("gen_ms") or wall_gen_ms)
+
+    raw_data = dict(llm_resp.get("data") or {})
+    raw_abstained = bool(raw_data.get("abstained", False))
+
+    source_text_map = {
+        src.id: (
+            src.content if src.content.startswith(src.title) else f"{src.title}\n{src.content}"
+        )
+        for src in sources
+    }
+    t_chk = time.perf_counter()
+    checked = (
+        [] if raw_abstained else check_citations(raw_data, source_text_map, nli, thr=nli_threshold)
+    )
+    check_ms = (time.perf_counter() - t_chk) * 1000.0
+
+    final_abstained, answer_text, final_sentences = format_checked_answer(
+        checked,
+        abstained=raw_abstained,
+        strict=strict,
+    )
+
+    return RagResponse(
+        query=cleaned,
+        abstained=final_abstained,
+        answer=answer_text,
+        sentences=final_sentences,
+        sources=sources,
+        timings=RagTimings(
+            retrieve_ms=round(retrieve_ms, 2),
+            gen_ms=round(gen_ms, 2),
+            check_ms=round(check_ms, 2),
+        ),
+        prompt_tokens=llm_resp.get("prompt_tokens"),
+        output_tokens=llm_resp.get("output_tokens"),
+    )

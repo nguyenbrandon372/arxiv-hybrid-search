@@ -36,6 +36,11 @@ class Settings:
     embedding_dim: int = 384
     embedding_batch_size: int = 32
     db_batch_size: int = 100
+    ollama_host: str = "http://localhost:11434"
+    ollama_model: str = "qwen2.5:7b-instruct"
+    ollama_num_ctx: int = 4096
+    nli_model: str = "cross-encoder/nli-deberta-v3-small"
+    nli_threshold: float = 0.5
 
     @classmethod
     def from_env(cls, env_file: Path | str | None = ".env") -> Settings:
@@ -64,4 +69,9 @@ class Settings:
             embedding_dim=int(os.getenv("EMBEDDING_DIM", "384")),
             embedding_batch_size=int(os.getenv("EMBEDDING_BATCH_SIZE", "32")),
             db_batch_size=int(os.getenv("DB_BATCH_SIZE", "100")),
+            ollama_host=os.getenv("OLLAMA_HOST", "http://localhost:11434"),
+            ollama_model=os.getenv("OLLAMA_MODEL", "qwen2.5:7b-instruct"),
+            ollama_num_ctx=int(os.getenv("OLLAMA_NUM_CTX", "4096")),
+            nli_model=os.getenv("NLI_MODEL", "cross-encoder/nli-deberta-v3-small"),
+            nli_threshold=float(os.getenv("NLI_THRESHOLD", "0.5")),
         )
