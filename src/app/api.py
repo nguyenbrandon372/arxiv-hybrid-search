@@ -12,7 +12,9 @@ from app.config import Settings
 from app.db import get_connection
 from app.embed import Embedder
 from app.extract import ArxivExtractor
+from app.llm import LLM, OllamaLLM
 from app.pipeline import run_ingestion
+from app.rag import CitationStatus, DebertaNLI, NLIChecker, generate_grounded_answer
 from app.search import HybridSearcher, SearchFilters, SearchMode
 
 
@@ -156,15 +158,69 @@ class CorpusStatsResponse(BaseModel):
     latest_run: IngestionRunResponse | None
 
 
+class AnswerRequest(BaseModel):
+    query: str = Field(..., min_length=1, description="Question to answer from retrieved papers.")
+    k: int = Field(6, ge=1, le=20, description="Number of hybrid-retrieved source chunks.")
+    strict: bool = Field(
+        False,
+        description="Drop sentences not verified as 'supported' and abstain if none remain.",
+    )
+    categories: list[str] | None = None
+    source_id_prefix: str | None = None
+
+
+class CheckedSentenceResponse(BaseModel):
+    text: str
+    citations: list[str]
+    status: CitationStatus
+    entail_p: float | None = None
+
+
+class RagSourceResponse(BaseModel):
+    id: str
+    title: str
+    arxiv_id: str
+    url: str | None = None
+
+
+class RagTimingsResponse(BaseModel):
+    retrieve_ms: float
+    gen_ms: float
+    check_ms: float
+
+
+class AnswerResponse(BaseModel):
+    query: str
+    abstained: bool
+    answer: str
+    sentences: list[CheckedSentenceResponse]
+    sources: list[RagSourceResponse]
+    timings: RagTimingsResponse
+    prompt_tokens: int | None = None
+    output_tokens: int | None = None
+
+
 def create_app(
     settings: Settings | None = None,
     *,
     embedder: Embedder | None = None,
     extractor: ArxivExtractor | None = None,
+    llm: LLM | None = None,
+    nli: NLIChecker | None = None,
+    nli_threshold: float | None = None,
 ) -> FastAPI:
     """Create a configured FastAPI application instance."""
     resolved_settings = settings or Settings.from_env()
     shared_searcher = HybridSearcher.from_settings(resolved_settings, embedder=embedder)
+    shared_llm: LLM = llm or OllamaLLM(
+        model=resolved_settings.ollama_model,
+        host=resolved_settings.ollama_host,
+        num_ctx=resolved_settings.ollama_num_ctx,
+    )
+    shared_nli: NLIChecker = nli or DebertaNLI(model_name=resolved_settings.nli_model)
+    resolved_nli_threshold = (
+        resolved_settings.nli_threshold if nli_threshold is None else nli_threshold
+    )
 
     api = FastAPI(
         title="pgvector arXiv Hybrid Search API",
@@ -477,6 +533,68 @@ def create_app(
                 CategoryCount(category=str(c[0]), document_count=int(c[1])) for c in cat_rows
             ],
             latest_run=latest_run,
+        )
+
+    @api.post("/answer", response_model=AnswerResponse, tags=["rag"])
+    def answer(payload: AnswerRequest) -> AnswerResponse:
+        if not payload.query.strip():
+            raise HTTPException(status_code=422, detail="Query must not be blank.")
+
+        filters = SearchFilters(
+            categories=tuple(payload.categories) if payload.categories else None,
+            source="arxiv",
+            source_id_prefix=payload.source_id_prefix,
+        )
+        try:
+            rag_resp = generate_grounded_answer(
+                payload.query,
+                searcher=shared_searcher,
+                llm=shared_llm,
+                nli=shared_nli,
+                k=payload.k,
+                strict=payload.strict,
+                nli_threshold=resolved_nli_threshold,
+                filters=filters,
+            )
+        except Exception as exc:
+            import httpx
+
+            if isinstance(exc, httpx.HTTPError):
+                raise HTTPException(
+                    status_code=503,
+                    detail=f"LLM backend unavailable: {type(exc).__name__}",
+                ) from exc
+            raise
+
+        return AnswerResponse(
+            query=rag_resp.query,
+            abstained=rag_resp.abstained,
+            answer=rag_resp.answer,
+            sentences=[
+                CheckedSentenceResponse(
+                    text=s.text,
+                    citations=s.citations,
+                    status=s.status,
+                    entail_p=s.entail_p,
+                )
+                for s in rag_resp.sentences
+            ],
+            sources=[
+                RagSourceResponse(
+                    id=src.id,
+                    title=src.title,
+                    arxiv_id=src.arxiv_id,
+                    url=src.url,
+                )
+                for src in rag_resp.sources
+            ],
+            timings=RagTimingsResponse(
+                retrieve_ms=rag_resp.timings.retrieve_ms,
+                gen_ms=rag_resp.timings.gen_ms,
+                check_ms=rag_resp.timings.check_ms,
+            ),
+            prompt_tokens=rag_resp.prompt_tokens,
+            output_tokens=rag_resp.output_tokens,
         )
 
     return api
