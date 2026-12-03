@@ -12,9 +12,9 @@ flowchart LR
     D -->|"Transactional UPSERT + COPY"| E[("PostgreSQL 16 + pgvector")]
     E -->|"GIN search_tsv + HNSW embedding"| F["HybridSearcher (FTS / Vector / RRF)"]
     F --> G["CLI (scripts/search_cli.py)"]
-    F --> H["FastAPI (/search, /ingest, /documents, /stats)"]
+    F --> H["FastAPI (/search, /answer, /ingest, /documents, /stats)"]
     F --> I["Streamlit UI (app/streamlit_app.py)"]
-    F --> J["Eval & Sweep (Recall@K, MRR, nDCG, EXPLAIN)"]
+    F --> J["Eval & Sweep (Recall@K, MRR, nDCG, RAG + NLI)"]
 ```
 
 ## Key Features
@@ -29,6 +29,9 @@ flowchart LR
 - **Hybrid Retrieval (`src/app/search.py`):**
   - `fts` (title-weighted `search_tsv` with strict-`AND` + relaxed-`OR` fallback and `ts_headline` snippets), `vector` (HNSW cosine similarity with transaction-scoped `hnsw.ef_search`), and single-CTE `hybrid` Reciprocal Rank Fusion (`RRF`).
   - Metadata filtering (`categories`, `published_after`, `published_before`) and optional document-level deduplication.
+- **Grounded RAG & NLI Citation Verification (`src/app/llm.py`, `src/app/rag.py`):**
+  - Local Ollama `/api/chat` client (`qwen2.5:7b-instruct`, explicit `num_ctx=4096`, `keep_alive="30m"`, `temperature=0`, `seed=42`, context-window warning, plus `FakeLLM` for offline tests).
+  - Per-request JSON schema restricting citations to `S1..Sk`, followed by sentence-level entailment verification with `cross-encoder/nli-deberta-v3-small` (`supported` / `unsupported` / `uncited` / `invalid`) and optional `strict=true` filtering via `POST /answer`.
 - **Interfaces & Observability:**
   - Terminal CLI ([scripts/search_cli.py](scripts/search_cli.py)), FastAPI HTTP service ([src/app/api.py](src/app/api.py)) with OpenAPI docs at `/docs`, and side-by-side Streamlit comparison UI ([app/streamlit_app.py](app/streamlit_app.py)).
   - Reproducible IR evaluation ([eval/run_eval.py](eval/run_eval.py)) and hyperparameter + `EXPLAIN (ANALYZE, BUFFERS)` profiler ([eval/sweep.py](eval/sweep.py)).
@@ -87,6 +90,10 @@ curl -X POST http://127.0.0.1:8000/search \
   -H "Content-Type: application/json" \
   -d '{"query": "REWEAVE HNSW index", "mode": "hybrid", "top_k": 5, "dedupe_docs": true}'
 
+curl -X POST http://127.0.0.1:8000/answer \
+  -H "Content-Type: application/json" \
+  -d '{"query": "How does REWEAVE improve HNSW indexes?", "k": 6, "strict": false}'
+
 curl -X POST http://127.0.0.1:8000/ingest \
   -H "Content-Type: application/json" \
   -d '{"query": "cat:cs.IR", "max_results": 5}'
@@ -120,6 +127,11 @@ Conceptual paraphrase (*"migrating search queries to a new embedding model witho
 Multi-paper synthesis query (*"direct weight-space editing and debugging of neural networks by autonomous LLM agents without retraining or backpropagation"*): FTS (`0.7123`) and Vector (`0.6714`) each surface different relevant papers, while RRF Hybrid lifts all 3 ground-truth papers into `#1–#3` (`nDCG@5 = 1.0000`).
 
 ![Streamlit demo — Multi-doc query where Hybrid beats both FTS and Vector](docs/img/demo_multidoc.png)
+
+### 4. Grounded Answer (RAG) Tab — Sentence-Level NLI Citation Verification (`q13`)
+The **Answer (RAG)** tab synthesizes top-`k` hybrid chunks via local Ollama (`qwen2.5:7b-instruct`) with per-request `S1..Sk` schema constraints and verifies every sentence with `cross-encoder/nli-deberta-v3-small`, color-coding `Supported` (green) vs. `Unsupported` (red) alongside stage timings (`Retrieve` / `Generate` / `NLI Check`) and clickable arXiv sources.
+
+![Streamlit demo — Grounded Answer RAG tab with NLI citation badges](docs/img/demo_rag_answer.png)
 
 ---
 
@@ -230,7 +242,51 @@ Re-run all benchmarks anytime:
 python eval/run_eval.py --modes fts vector hybrid --ks 5 10
 python eval/sweep.py
 python eval/bench_scale.py --num-vectors 50000 --num-queries 100
+python eval/calibrate_nli.py
+python eval/run_rag_eval.py --model qwen2.5:7b-instruct --threshold 0.5 --k 6
 ```
+
+---
+
+## Grounded RAG & NLI Citation Verification Evaluation (`POST /answer`)
+
+### 1. Model Choice & NLI Threshold Calibration
+- **Generator (`qwen2.5:7b-instruct`, Q4_K_M, `num_ctx=4096`, `keep_alive="30m"`):** Runs in VRAM on an RTX 5060 Laptop GPU at **~47 tok/s** (max observed prompt `1,415 / 4,096` tokens, zero silent context truncation). `qwen2.5:3b-instruct` emitted degenerate empty sentence arrays under JSON-schema constrained decoding and was rejected.
+- **NLI Calibration ([eval/calibrate_nli.py](eval/calibrate_nli.py), [eval/nli_calibration.jsonl](eval/nli_calibration.jsonl), [nli_calibration_latest.json](eval/results/nli_calibration_latest.json)):** Scored `cross-encoder/nli-deberta-v3-small` on **32 hand-labeled `(chunk, sentence)` pairs** from 16 ingested arXiv papers (16 supported, 16 realistic unsupported/contradictory claims). Every threshold in **`[0.10, 0.60]`** achieved **`F1 = 0.9677` (`Precision = 1.0000`, `Recall = 0.9375`, `TP=15, FP=0, TN=16, FN=1`)**; all 16 negatives scored `p ≤ 0.0010` and 15/16 positives scored `0.6271–0.9986` (the sole FN was an unexpanded acronym: `LDCT` vs. `low-dose CT`). We selected **`thr = 0.50`** from the upper-middle of the optimal plateau.
+
+### 2. 170-Query Cached RAG Benchmark (`150` Answerable + `20` Unanswerable)
+Generations are cached in [eval/rag_generations.jsonl](eval/rag_generations.jsonl) (`150` queries from [eval/queries.jsonl](eval/queries.jsonl) + `20` unanswerable queries in [eval/unanswerable.jsonl](eval/unanswerable.jsonl): `10` corpus-verified CS `near_miss` + `10` `off_topic`) and verified offline by [eval/run_rag_eval.py](eval/run_rag_eval.py) ([rag_eval_latest.json](eval/rag_eval_latest.json)):
+
+| Query Type | n | Support Rate | Citation Prec | Citation Rec | Abstain (raw) | Abstain (strict) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `acronym` | 12 | 0.8462 | 1.0000 | 1.0000 | 0/12 (0.0%) | 1/12 (8.3%) |
+| `lexical` | 4 | 0.6000 | 1.0000 | 1.0000 | 0/4 (0.0%) | 1/4 (25.0%) |
+| `hybrid` | 3 | 0.6667 | 1.0000 | 1.0000 | 0/3 (0.0%) | 1/3 (33.3%) |
+| `semantic` | 12 | 0.5000 | 0.8000 | 1.0000 | 0/12 (0.0%) | 5/12 (41.7%) |
+| `hard_nl` | 55 | 0.4815 | 0.9630 | 0.9623 | 3/55 (5.5%) | 30/55 (54.5%) |
+| `hard_cross_domain` | 20 | 0.4737 | 1.0000 | 0.9500 | 1/20 (5.0%) | 11/20 (55.0%) |
+| `hard_disambig` | 14 | 0.3333 | 1.0000 | 1.0000 | 0/14 (0.0%) | 9/14 (64.3%) |
+| `multi_doc` | 9 | 0.6111 | 0.8571 | 0.7667 | 0/9 (0.0%) | 3/9 (33.3%) |
+| `hard_multi_doc` | 21 | 0.5556 | 0.8667 | 0.7460 | 1/21 (4.8%) | 9/21 (42.9%) |
+| **multi_doc_combined** | **30** | **0.5741** | **0.8636** | **0.7522** | **1/30 (3.3%)** | **12/30 (40.0%)** |
+| **all_answerable** | **150** | **0.5311** | **0.9263** | **0.9295** | **5/150 (3.3%)** | **70/150 (46.7%)** |
+| `near_miss` | 10 | — | — | — | **10/10 (100.0%)** | **10/10 (100.0%)** |
+| `off_topic` | 10 | — | — | — | **10/10 (100.0%)** | **10/10 (100.0%)** |
+| **all_unanswerable** | **20** | — | — | — | **20/20 (100.0%)** | **20/20 (100.0%)** |
+
+**Stage Latency Breakdown (`n=170`, RTX 5060 GPU for Ollama, CPU for DeBERTa):**
+
+| Stage | p50 (ms) | p95 (ms) |
+| :--- | ---: | ---: |
+| Retrieval (`hybrid`, `k=6`) | 58.42 | 82.19 |
+| Generation (`qwen2.5:7b-instruct`) | 1659.34 | 2646.41 |
+| NLI Check — all queries (`n=170`) | 60.81 | 134.31 |
+| NLI Check — non-abstained (`n=145`) | 63.13 | 135.92 |
+
+**Diagnostic Takeaways:**
+- **Zero schema violations:** Across all 177 generated sentences, **`0` were uncited** and **`0` cited invalid IDs**.
+- **Prompt & NLI hygiene impact (v1 → v2):** Ordering `sentences` before `abstained` in the JSON schema and framing topic queries with `Query:` reduced false abstentions on answerable queries from **68.0% (102/150) → 3.3% (5/150)** while preserving **100% (20/20)** unanswerable abstention (`10/10` near-miss + `10/10` off-topic). Stripping inline `[S1]`/`(S1)` tags before DeBERTa scoring prevented false `neutral` collapses (e.g., `q05` jumped from `p=0.0002` → `0.9901`).
+- **Why `strict=True` abstains on 46.7% of answerable queries:** `cross-encoder/nli-deberta-v3-small` is conservative on cross-chunk pronoun coreference (e.g. chunk `"This enables us..."` vs. sentence `"PocketRL enables..."`) and multi-clause syntheses. We therefore return all sentences with per-sentence `status` and `entail_p` by default (`strict=false`) and expose `strict=true` as an opt-in precision guard.
 
 ---
 
@@ -252,11 +308,11 @@ GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs Ruff 
 ├── .github/workflows/ci.yml   # GitHub Actions CI with pgvector:pg16 service
 ├── Dockerfile                 # Lean CPU-PyTorch FastAPI container image
 ├── docker-compose.yml         # Full local stack: pgvector:pg16 + FastAPI api
-├── app/streamlit_app.py       # Side-by-side FTS vs. Vector vs. Hybrid comparison UI
-├── docs/img/                  # Fixed-width Streamlit demo screenshots
+├── app/streamlit_app.py       # Side-by-side FTS/Vector/Hybrid + Grounded Answer (RAG) UI
+├── docs/img/                  # Fixed-width Streamlit search & RAG demo screenshots
 ├── sql/                       # Ordered idempotent SQL migrations (001, 002)
-├── src/app/                   # Core ETL, search, eval metrics, and FastAPI app
+├── src/app/                   # Core ETL, search, LLM/RAG+NLI, eval metrics & FastAPI app
 ├── scripts/                   # CLI entrypoints (init_db, run_ingest, search_cli, run_api)
-├── eval/                      # Benchmark queries (queries.jsonl), runner, sweep & results
-└── tests/                     # Unit, PostgreSQL/pgvector, FastAPI & Streamlit AppTest tests
+├── eval/                      # Benchmark & unanswerable queries, NLI calibration, RAG cache
+└── tests/                     # Unit, PostgreSQL/pgvector, FastAPI, RAG & Streamlit AppTest tests
 ```
