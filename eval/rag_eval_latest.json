@@ -1,0 +1,5884 @@
+{
+  "config": {
+    "model": "qwen2.5:7b-instruct",
+    "num_ctx": 4096,
+    "k": 6,
+    "nli_model": "cross-encoder/nli-deberta-v3-small",
+    "nli_threshold": 0.5,
+    "max_prompt_tokens": 1415
+  },
+  "groups": {
+    "acronym": {
+      "n": 12,
+      "total_sentences": 13,
+      "supported_sentences": 11,
+      "unsupported_sentences": 2,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.8462,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "abstained_raw_count": 0,
+      "abstained_raw_rate": 0.0,
+      "abstained_strict_count": 1,
+      "abstained_strict_rate": 0.0833,
+      "retrieve_p50_ms": 47.21,
+      "retrieve_p95_ms": 57.37,
+      "gen_p50_ms": 1628.89,
+      "gen_p95_ms": 2168.96,
+      "check_p50_ms": 62.95,
+      "check_p95_ms": 76.36,
+      "check_non_abstained_n": 12,
+      "check_non_abstained_p50_ms": 62.95,
+      "check_non_abstained_p95_ms": 76.36,
+      "false_abstention_rate_raw": 0.0,
+      "false_abstention_rate_strict": 0.0833
+    },
+    "lexical": {
+      "n": 4,
+      "total_sentences": 5,
+      "supported_sentences": 3,
+      "unsupported_sentences": 2,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.6,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "abstained_raw_count": 0,
+      "abstained_raw_rate": 0.0,
+      "abstained_strict_count": 1,
+      "abstained_strict_rate": 0.25,
+      "retrieve_p50_ms": 72.5,
+      "retrieve_p95_ms": 7770.5,
+      "gen_p50_ms": 1523.19,
+      "gen_p95_ms": 2223.93,
+      "check_p50_ms": 64.19,
+      "check_p95_ms": 110.02,
+      "check_non_abstained_n": 4,
+      "check_non_abstained_p50_ms": 64.19,
+      "check_non_abstained_p95_ms": 110.02,
+      "false_abstention_rate_raw": 0.0,
+      "false_abstention_rate_strict": 0.25
+    },
+    "hybrid": {
+      "n": 3,
+      "total_sentences": 3,
+      "supported_sentences": 2,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.6667,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "abstained_raw_count": 0,
+      "abstained_raw_rate": 0.0,
+      "abstained_strict_count": 1,
+      "abstained_strict_rate": 0.3333,
+      "retrieve_p50_ms": 66.42,
+      "retrieve_p95_ms": 85.89,
+      "gen_p50_ms": 1632.31,
+      "gen_p95_ms": 1703.15,
+      "check_p50_ms": 66.04,
+      "check_p95_ms": 66.21,
+      "check_non_abstained_n": 3,
+      "check_non_abstained_p50_ms": 66.04,
+      "check_non_abstained_p95_ms": 66.21,
+      "false_abstention_rate_raw": 0.0,
+      "false_abstention_rate_strict": 0.3333
+    },
+    "semantic": {
+      "n": 12,
+      "total_sentences": 14,
+      "supported_sentences": 7,
+      "unsupported_sentences": 7,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.5,
+      "citation_precision": 0.8,
+      "citation_recall": 1.0,
+      "abstained_raw_count": 0,
+      "abstained_raw_rate": 0.0,
+      "abstained_strict_count": 5,
+      "abstained_strict_rate": 0.4167,
+      "retrieve_p50_ms": 56.83,
+      "retrieve_p95_ms": 89.11,
+      "gen_p50_ms": 1695.35,
+      "gen_p95_ms": 2292.99,
+      "check_p50_ms": 63.26,
+      "check_p95_ms": 121.07,
+      "check_non_abstained_n": 12,
+      "check_non_abstained_p50_ms": 63.26,
+      "check_non_abstained_p95_ms": 121.07,
+      "false_abstention_rate_raw": 0.0,
+      "false_abstention_rate_strict": 0.4167
+    },
+    "hard_nl": {
+      "n": 55,
+      "total_sentences": 54,
+      "supported_sentences": 26,
+      "unsupported_sentences": 28,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.4815,
+      "citation_precision": 0.963,
+      "citation_recall": 0.9623,
+      "abstained_raw_count": 3,
+      "abstained_raw_rate": 0.0545,
+      "abstained_strict_count": 30,
+      "abstained_strict_rate": 0.5455,
+      "retrieve_p50_ms": 61.87,
+      "retrieve_p95_ms": 80.82,
+      "gen_p50_ms": 1665.53,
+      "gen_p95_ms": 2076.01,
+      "check_p50_ms": 60.25,
+      "check_p95_ms": 75.17,
+      "check_non_abstained_n": 52,
+      "check_non_abstained_p50_ms": 60.28,
+      "check_non_abstained_p95_ms": 76.26,
+      "false_abstention_rate_raw": 0.0545,
+      "false_abstention_rate_strict": 0.5455
+    },
+    "hard_cross_domain": {
+      "n": 20,
+      "total_sentences": 19,
+      "supported_sentences": 9,
+      "unsupported_sentences": 10,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.4737,
+      "citation_precision": 1.0,
+      "citation_recall": 0.95,
+      "abstained_raw_count": 1,
+      "abstained_raw_rate": 0.05,
+      "abstained_strict_count": 11,
+      "abstained_strict_rate": 0.55,
+      "retrieve_p50_ms": 57.16,
+      "retrieve_p95_ms": 81.51,
+      "gen_p50_ms": 1570.58,
+      "gen_p95_ms": 1864.46,
+      "check_p50_ms": 61.76,
+      "check_p95_ms": 69.2,
+      "check_non_abstained_n": 19,
+      "check_non_abstained_p50_ms": 62.58,
+      "check_non_abstained_p95_ms": 69.22,
+      "false_abstention_rate_raw": 0.05,
+      "false_abstention_rate_strict": 0.55
+    },
+    "hard_disambig": {
+      "n": 14,
+      "total_sentences": 15,
+      "supported_sentences": 5,
+      "unsupported_sentences": 10,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.3333,
+      "citation_precision": 1.0,
+      "citation_recall": 1.0,
+      "abstained_raw_count": 0,
+      "abstained_raw_rate": 0.0,
+      "abstained_strict_count": 9,
+      "abstained_strict_rate": 0.6429,
+      "retrieve_p50_ms": 59.99,
+      "retrieve_p95_ms": 77.53,
+      "gen_p50_ms": 1724.87,
+      "gen_p95_ms": 2197.29,
+      "check_p50_ms": 60.98,
+      "check_p95_ms": 81.63,
+      "check_non_abstained_n": 14,
+      "check_non_abstained_p50_ms": 60.98,
+      "check_non_abstained_p95_ms": 81.63,
+      "false_abstention_rate_raw": 0.0,
+      "false_abstention_rate_strict": 0.6429
+    },
+    "multi_doc": {
+      "n": 9,
+      "total_sentences": 18,
+      "supported_sentences": 11,
+      "unsupported_sentences": 7,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.6111,
+      "citation_precision": 0.8571,
+      "citation_recall": 0.7667,
+      "abstained_raw_count": 0,
+      "abstained_raw_rate": 0.0,
+      "abstained_strict_count": 3,
+      "abstained_strict_rate": 0.3333,
+      "retrieve_p50_ms": 56.69,
+      "retrieve_p95_ms": 66.99,
+      "gen_p50_ms": 2555.5,
+      "gen_p95_ms": 3276.75,
+      "check_p50_ms": 127.97,
+      "check_p95_ms": 174.99,
+      "check_non_abstained_n": 9,
+      "check_non_abstained_p50_ms": 127.97,
+      "check_non_abstained_p95_ms": 174.99,
+      "false_abstention_rate_raw": 0.0,
+      "false_abstention_rate_strict": 0.3333
+    },
+    "hard_multi_doc": {
+      "n": 21,
+      "total_sentences": 36,
+      "supported_sentences": 20,
+      "unsupported_sentences": 16,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.5556,
+      "citation_precision": 0.8667,
+      "citation_recall": 0.746,
+      "abstained_raw_count": 1,
+      "abstained_raw_rate": 0.0476,
+      "abstained_strict_count": 9,
+      "abstained_strict_rate": 0.4286,
+      "retrieve_p50_ms": 61.1,
+      "retrieve_p95_ms": 80.13,
+      "gen_p50_ms": 2345.34,
+      "gen_p95_ms": 3320.22,
+      "check_p50_ms": 111.12,
+      "check_p95_ms": 194.93,
+      "check_non_abstained_n": 20,
+      "check_non_abstained_p50_ms": 114.12,
+      "check_non_abstained_p95_ms": 200.63,
+      "false_abstention_rate_raw": 0.0476,
+      "false_abstention_rate_strict": 0.4286
+    },
+    "multi_doc_combined": {
+      "n": 30,
+      "total_sentences": 54,
+      "supported_sentences": 31,
+      "unsupported_sentences": 23,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.5741,
+      "citation_precision": 0.8636,
+      "citation_recall": 0.7522,
+      "abstained_raw_count": 1,
+      "abstained_raw_rate": 0.0333,
+      "abstained_strict_count": 12,
+      "abstained_strict_rate": 0.4,
+      "retrieve_p50_ms": 59.64,
+      "retrieve_p95_ms": 79.68,
+      "gen_p50_ms": 2511.89,
+      "gen_p95_ms": 3327.35,
+      "check_p50_ms": 114.12,
+      "check_p95_ms": 188.99,
+      "check_non_abstained_n": 29,
+      "check_non_abstained_p50_ms": 117.12,
+      "check_non_abstained_p95_ms": 189.65,
+      "false_abstention_rate_raw": 0.0333,
+      "false_abstention_rate_strict": 0.4
+    },
+    "all_answerable": {
+      "n": 150,
+      "total_sentences": 177,
+      "supported_sentences": 94,
+      "unsupported_sentences": 83,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.5311,
+      "citation_precision": 0.9263,
+      "citation_recall": 0.9295,
+      "abstained_raw_count": 5,
+      "abstained_raw_rate": 0.0333,
+      "abstained_strict_count": 70,
+      "abstained_strict_rate": 0.4667,
+      "retrieve_p50_ms": 59.53,
+      "retrieve_p95_ms": 82.19,
+      "gen_p50_ms": 1691.26,
+      "gen_p95_ms": 2738.88,
+      "check_p50_ms": 62.88,
+      "check_p95_ms": 135.8,
+      "check_non_abstained_n": 145,
+      "check_non_abstained_p50_ms": 63.13,
+      "check_non_abstained_p95_ms": 135.92,
+      "false_abstention_rate_raw": 0.0333,
+      "false_abstention_rate_strict": 0.4667
+    },
+    "near_miss": {
+      "n": 10,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "abstained_raw_count": 10,
+      "abstained_raw_rate": 1.0,
+      "abstained_strict_count": 10,
+      "abstained_strict_rate": 1.0,
+      "retrieve_p50_ms": 54.53,
+      "retrieve_p95_ms": 74.94,
+      "gen_p50_ms": 719.51,
+      "gen_p95_ms": 806.73,
+      "check_p50_ms": 0.0,
+      "check_p95_ms": 0.0,
+      "check_non_abstained_n": 0,
+      "check_non_abstained_p50_ms": 0.0,
+      "check_non_abstained_p95_ms": 0.0,
+      "abstention_accuracy_raw": 1.0,
+      "abstention_accuracy_strict": 1.0
+    },
+    "off_topic": {
+      "n": 10,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "abstained_raw_count": 10,
+      "abstained_raw_rate": 1.0,
+      "abstained_strict_count": 10,
+      "abstained_strict_rate": 1.0,
+      "retrieve_p50_ms": 54.28,
+      "retrieve_p95_ms": 76.18,
+      "gen_p50_ms": 644.87,
+      "gen_p95_ms": 794.09,
+      "check_p50_ms": 0.0,
+      "check_p95_ms": 0.0,
+      "check_non_abstained_n": 0,
+      "check_non_abstained_p50_ms": 0.0,
+      "check_non_abstained_p95_ms": 0.0,
+      "abstention_accuracy_raw": 1.0,
+      "abstention_accuracy_strict": 1.0
+    },
+    "all_unanswerable": {
+      "n": 20,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "abstained_raw_count": 20,
+      "abstained_raw_rate": 1.0,
+      "abstained_strict_count": 20,
+      "abstained_strict_rate": 1.0,
+      "retrieve_p50_ms": 54.53,
+      "retrieve_p95_ms": 78.15,
+      "gen_p50_ms": 683.85,
+      "gen_p95_ms": 838.63,
+      "check_p50_ms": 0.0,
+      "check_p95_ms": 0.0,
+      "check_non_abstained_n": 0,
+      "check_non_abstained_p50_ms": 0.0,
+      "check_non_abstained_p95_ms": 0.0,
+      "abstention_accuracy_raw": 1.0,
+      "abstention_accuracy_strict": 1.0
+    },
+    "all_queries": {
+      "n": 170,
+      "total_sentences": 177,
+      "supported_sentences": 94,
+      "unsupported_sentences": 83,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "support_rate": 0.5311,
+      "citation_precision": null,
+      "citation_recall": null,
+      "abstained_raw_count": 25,
+      "abstained_raw_rate": 0.1471,
+      "abstained_strict_count": 90,
+      "abstained_strict_rate": 0.5294,
+      "retrieve_p50_ms": 58.42,
+      "retrieve_p95_ms": 82.19,
+      "gen_p50_ms": 1659.34,
+      "gen_p95_ms": 2646.41,
+      "check_p50_ms": 60.81,
+      "check_p95_ms": 134.31,
+      "check_non_abstained_n": 145,
+      "check_non_abstained_p50_ms": 63.13,
+      "check_non_abstained_p95_ms": 135.92
+    }
+  },
+  "per_query": [
+    {
+      "query_id": "q01",
+      "category": "lexical",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 9127.66,
+      "gen_ms": 1402.73,
+      "check_ms": 71.97,
+      "prompt_tokens": 1080,
+      "output_tokens": 66,
+      "sentences": [
+        {
+          "text": "Jev, a novel decision model, is benchmarked against established neural rerankers and generative LLMs across 14 diverse datasets for zero-shot document reranking.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.707001
+        }
+      ]
+    },
+    {
+      "query_id": "q02",
+      "category": "lexical",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 2,
+      "supported_sentences": 0,
+      "unsupported_sentences": 2,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 79.92,
+      "gen_ms": 2326.33,
+      "check_ms": 116.74,
+      "prompt_tokens": 1075,
+      "output_tokens": 121,
+      "sentences": [
+        {
+          "text": "PocketRL uses 16-bit weights for inference to save memory, reducing the memory use for training a 7B model by 84%.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000728
+        },
+        {
+          "text": "PocketRL enables training a 7B model in less than 8 hours on a single RTX 5090 for just $4.71, significantly reducing the cost compared to similar models.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.00267
+        }
+      ]
+    },
+    {
+      "query_id": "q03",
+      "category": "lexical",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 65.09,
+      "gen_ms": 1368.88,
+      "check_ms": 48.21,
+      "prompt_tokens": 942,
+      "output_tokens": 66,
+      "sentences": [
+        {
+          "text": "CiPAL represents predictive uncertainty while respecting constraints by compositionally combining unconstrained probabilistic predictions with domain-specific algebraic constraints, restricting their support to outputs that satisfy these constraints.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.927412
+        }
+      ]
+    },
+    {
+      "query_id": "q04",
+      "category": "lexical",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 60.83,
+      "gen_ms": 1643.65,
+      "check_ms": 56.41,
+      "prompt_tokens": 1158,
+      "output_tokens": 78,
+      "sentences": [
+        {
+          "text": "Sat3D-Bench benchmarks the ability of methods to recover large-scale urban scenes from a single satellite image, focusing on appearance, surface completeness, and relative vertical structure.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.995726
+        }
+      ]
+    },
+    {
+      "query_id": "q05",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 79.47,
+      "gen_ms": 1569.75,
+      "check_ms": 53.01,
+      "prompt_tokens": 1149,
+      "output_tokens": 75,
+      "sentences": [
+        {
+          "text": "Iris Cyber Probe (ICP) is a small recurrent classifier that monitors the activations of a deployed model at every token to detect cyber misuse in real time.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.979698
+        }
+      ]
+    },
+    {
+      "query_id": "q06",
+      "category": "hybrid",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 66.42,
+      "gen_ms": 1711.02,
+      "check_ms": 66.23,
+      "prompt_tokens": 1050,
+      "output_tokens": 84,
+      "sentences": [
+        {
+          "text": "Offline retrieval-augmented generation (RAG) on edge devices uses signed packs of text and precomputed embedding vectors, but recomputing these vectors for exact checks can be costly on an edge neural processing unit (NPU).",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.945655
+        }
+      ]
+    },
+    {
+      "query_id": "q07",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 2,
+      "supported_sentences": 0,
+      "unsupported_sentences": 2,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 3,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 53.07,
+      "gen_ms": 2208.27,
+      "check_ms": 135.54,
+      "prompt_tokens": 1109,
+      "output_tokens": 114,
+      "sentences": [
+        {
+          "text": "AI agents can debug neural networks in weight space by reading and editing the network's weights directly, without using gradients.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000451
+        },
+        {
+          "text": "Weight coding and WeightRec allow large language model agents to inspect model parameters and implement direct weight edits to evolve web-scale recommenders and sequential recommenders, respectively.",
+          "citations": [
+            "S2",
+            "S3"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.001468
+        }
+      ]
+    },
+    {
+      "query_id": "q08",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 57.5,
+      "gen_ms": 1696.67,
+      "check_ms": 57.18,
+      "prompt_tokens": 1256,
+      "output_tokens": 74,
+      "sentences": [
+        {
+          "text": "ICUGuardian, a longitudinal clinical agentic assistant, is developed to support proactive monitoring in intensive care units (ICUs) by integrating evolving patient records and drawing on clinical guidelines.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.996371
+        }
+      ]
+    },
+    {
+      "query_id": "q09",
+      "category": "hybrid",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 88.05,
+      "gen_ms": 1481.98,
+      "check_ms": 53.9,
+      "prompt_tokens": 1118,
+      "output_tokens": 64,
+      "sentences": [
+        {
+          "text": "The work investigates reshaping model failure modes so that, when defenses fail, they produce reduced-actionability outputs rather than highly actionable harm.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.003306
+        }
+      ]
+    },
+    {
+      "query_id": "q10",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 61.77,
+      "gen_ms": 1694.03,
+      "check_ms": 60.34,
+      "prompt_tokens": 1133,
+      "output_tokens": 56,
+      "sentences": [
+        {
+          "text": "Automated approaches can rank hyperlinks within a pull request description by their contextual relevance to improve the efficiency of code reviews.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.005111
+        }
+      ]
+    },
+    {
+      "query_id": "q11",
+      "category": "hybrid",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.19,
+      "gen_ms": 1632.31,
+      "check_ms": 66.04,
+      "prompt_tokens": 1190,
+      "output_tokens": 75,
+      "sentences": [
+        {
+          "text": "The paper investigates multimodal key information extraction from screenshots by comparing different paradigms such as layout-aware OCR-based extraction, document-oriented vision encoder-decoder models, and parameter-efficiently adapted multimodal large language models.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.990656
+        }
+      ]
+    },
+    {
+      "query_id": "q12",
+      "category": "multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 2,
+      "citation_recall": 0.6666666666666666,
+      "retrieve_ms": 56.69,
+      "gen_ms": 2552.37,
+      "check_ms": 101.23,
+      "prompt_tokens": 1282,
+      "output_tokens": 125,
+      "sentences": [
+        {
+          "text": "ALV proposes a progressive framework for learning Action, Language, and Vision in order, starting with an execution-grounded action space from tracker-verified motion.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.99689
+        },
+        {
+          "text": "CogACT2 introduces a simple vision-language-action model for generalist robot manipulation, containing only 2.4B parameters, focusing on effective supervision and pretraining.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.970739
+        }
+      ]
+    },
+    {
+      "query_id": "q13",
+      "category": "multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 3,
+      "supported_sentences": 2,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 3,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 2,
+      "citation_recall": 1.0,
+      "retrieve_ms": 63.85,
+      "gen_ms": 3192.1,
+      "check_ms": 164.9,
+      "prompt_tokens": 1206,
+      "output_tokens": 168,
+      "sentences": [
+        {
+          "text": "In agentic knowledge graph question answering (KGQA), an LLM agent navigates the graph step by step, but often carries the whole load on its own, leading to wasted tokens.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.011952
+        },
+        {
+          "text": "LLM agents that call external tools are increasingly proposed for manufacturing decision support, but little is known about their reliability and failure modes.",
+          "citations": [
+            "S3"
+          ],
+          "status": "supported",
+          "entail_p": 0.994206
+        },
+        {
+          "text": "A tool-use benchmark for real-world task delegation under harnesses must support multi-turn user interaction and assess instruction-based behavioral steering.",
+          "citations": [
+            "S4"
+          ],
+          "status": "supported",
+          "entail_p": 0.84389
+        }
+      ]
+    },
+    {
+      "query_id": "q14",
+      "category": "multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 2,
+      "citation_recall": 1.0,
+      "retrieve_ms": 53.96,
+      "gen_ms": 3333.18,
+      "check_ms": 154.63,
+      "prompt_tokens": 1043,
+      "output_tokens": 186,
+      "sentences": [
+        {
+          "text": "Sparse attention typically inherits positional encodings designed for dense attention, which may poorly cover or represent large original-sequence distances that are not well-covered during training. Positional distances should instead be co-designed with sparse attention to better share positional representations between short-range and long-range interactions.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.991501
+        },
+        {
+          "text": "A quantum duality for Transformers is presented, which helps in studying Grokking through a quantum-chaos-style analysis. The key insight is that the $\text{ETOC}$ (Equal-Time-Order Correlator) can predict and locate Grokking during training, with key-key changes occurring right before Grokking and query-key changes right after Grokking.",
+          "citations": [
+            "S3"
+          ],
+          "status": "supported",
+          "entail_p": 0.992319
+        }
+      ]
+    },
+    {
+      "query_id": "q15",
+      "category": "multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 2,
+      "citation_recall": 0.6666666666666666,
+      "retrieve_ms": 55.0,
+      "gen_ms": 2521.03,
+      "check_ms": 107.95,
+      "prompt_tokens": 1165,
+      "output_tokens": 130,
+      "sentences": [
+        {
+          "text": "In the adversarial injection model, the learner can abstain without penalty on adversarial injections, aiming to minimize total misclassifications and abstentions on i.i.d. instances.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.996811
+        },
+        {
+          "text": "Local Calibration Requirement (LCR) is crucial for probabilistic forecasting models in real-time decision-making, especially under sudden distribution shifts, as existing models like Adaptive Conformal Inference (ACI) may not fully satisfy it.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.979156
+        }
+      ]
+    },
+    {
+      "query_id": "q16",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 41.77,
+      "gen_ms": 1979.53,
+      "check_ms": 71.7,
+      "prompt_tokens": 1115,
+      "output_tokens": 94,
+      "sentences": [
+        {
+          "text": "REWEAVE is an online learning method for workload-adaptive HNSW indexes that improves held-out recall by up to 23.3 percentage points over HNSW and achieves up to 3.3x NGFix's query throughput at recall@100 of 0.80.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.944054
+        }
+      ]
+    },
+    {
+      "query_id": "q17",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 1,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 47.31,
+      "gen_ms": 2255.1,
+      "check_ms": 81.19,
+      "prompt_tokens": 926,
+      "output_tokens": 120,
+      "sentences": [
+        {
+          "text": "Index parameterization is not always beneficial, as overly aggressive configurations can reshape neighborhood topology and cause recall regression, challenging the common practice of evaluating vector databases primarily through indexing.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.990133
+        },
+        {
+          "text": "VecDBLens provides a principled basis for identifying the true performance drivers of vector databases and for guiding their design in practical applications.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.002573
+        }
+      ]
+    },
+    {
+      "query_id": "q18",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 63.99,
+      "gen_ms": 2098.49,
+      "check_ms": 72.4,
+      "prompt_tokens": 1310,
+      "output_tokens": 102,
+      "sentences": [
+        {
+          "text": "LuthorSQL is a 7B text-to-SQL model that functions as a rapid gate for a slower LLM agent, escalating queries only when uncertain. It predicts slot scores over a bounded grammar for query plans, compiles and runs up to 32 candidate plans, and chooses an answer using a trained validator.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.995363
+        }
+      ]
+    },
+    {
+      "query_id": "q19",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 50.08,
+      "gen_ms": 1640.13,
+      "check_ms": 64.15,
+      "prompt_tokens": 1085,
+      "output_tokens": 78,
+      "sentences": [
+        {
+          "text": "NoeVera scores 29% higher than an equally equipped agent and 36% higher than its single-call retrieval counterpart on a 72-task benchmark.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.991091
+        }
+      ]
+    },
+    {
+      "query_id": "q20",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 47.32,
+      "gen_ms": 1571.7,
+      "check_ms": 53.0,
+      "prompt_tokens": 1020,
+      "output_tokens": 73,
+      "sentences": [
+        {
+          "text": "Trallie is an open-source framework that uses large language models to perform information extraction from natural language sources, requiring minimal or no representative examples.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.99569
+        }
+      ]
+    },
+    {
+      "query_id": "q21",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 47.11,
+      "gen_ms": 1543.84,
+      "check_ms": 55.76,
+      "prompt_tokens": 1212,
+      "output_tokens": 71,
+      "sentences": [
+        {
+          "text": "HME-PFD handles the heterogeneous data scenario by differentiating between high- and low-signal samples and leverages privileged features for expert routing in the student model, leading to improved model performance.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.041679
+        }
+      ]
+    },
+    {
+      "query_id": "q22",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 44.75,
+      "gen_ms": 1768.81,
+      "check_ms": 64.88,
+      "prompt_tokens": 1088,
+      "output_tokens": 86,
+      "sentences": [
+        {
+          "text": "CHiLLER is a system that uses AI for short-answer grading, allowing teachers to inspect predictions, adjust grades, and provide corrections for model adaptation. It routes only 16.1% of answers for human review while capturing 75% of large grading errors.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.996069
+        }
+      ]
+    },
+    {
+      "query_id": "q23",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 51.96,
+      "gen_ms": 1617.65,
+      "check_ms": 53.66,
+      "prompt_tokens": 1140,
+      "output_tokens": 77,
+      "sentences": [
+        {
+          "text": "STORMGUIDE-FL addresses the challenges of local and global client drift in federated learning, particularly in scenarios where clients observe continuous data streams from evolving environments.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.996398
+        }
+      ]
+    },
+    {
+      "query_id": "q24",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 48.1,
+      "gen_ms": 1543.57,
+      "check_ms": 61.75,
+      "prompt_tokens": 1165,
+      "output_tokens": 67,
+      "sentences": [
+        {
+          "text": "HeriKGQA is a question-answering method that confines the LLM to interpreting questions and phrasing answers, using SPARQL and deterministic code for computation.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.990022
+        }
+      ]
+    },
+    {
+      "query_id": "q25",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 46.52,
+      "gen_ms": 1733.98,
+      "check_ms": 55.1,
+      "prompt_tokens": 1365,
+      "output_tokens": 76,
+      "sentences": [
+        {
+          "text": "Auriga is designed to optimize effective throughput in Execute-Order-Validate permissioned blockchains like Hyperledger Fabric by addressing both raw throughput and transaction success rate, without relying on kernel modifications.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.726352
+        }
+      ]
+    },
+    {
+      "query_id": "q26",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 46.91,
+      "gen_ms": 1495.42,
+      "check_ms": 54.79,
+      "prompt_tokens": 1103,
+      "output_tokens": 63,
+      "sentences": [
+        {
+          "text": "SIMQ is a single graph-based index designed for multi-vector retrieval, addressing the high computational cost of models like ColBERT which use MaxSim for scoring.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.995092
+        }
+      ]
+    },
+    {
+      "query_id": "q27",
+      "category": "acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 43.51,
+      "gen_ms": 1448.47,
+      "check_ms": 67.58,
+      "prompt_tokens": 1091,
+      "output_tokens": 68,
+      "sentences": [
+        {
+          "text": "ModernELECTRA is a pre-training recipe that combines replaced-token detection with a lightweight auxiliary task, boundary-window reconstruction, to improve embedding tasks while maintaining strong performance on classification benchmarks.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.866873
+        }
+      ]
+    },
+    {
+      "query_id": "q28",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.25,
+      "gen_ms": 1471.01,
+      "check_ms": 57.96,
+      "prompt_tokens": 1207,
+      "output_tokens": 59,
+      "sentences": [
+        {
+          "text": "MAPS framework integrates structured POI extraction with database maintenance from crowdsourced street-view images, addressing the issue of stale map business listings.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.001018
+        }
+      ]
+    },
+    {
+      "query_id": "q29",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.72,
+      "gen_ms": 1691.05,
+      "check_ms": 62.56,
+      "prompt_tokens": 1164,
+      "output_tokens": 74,
+      "sentences": [
+        {
+          "text": "To address the issue of slow startup in existing code sandboxes, the authors propose learned startup snapshots for low-latency code sandboxes, decoupling the agent harness from code execution.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.995202
+        }
+      ]
+    },
+    {
+      "query_id": "q30",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.94,
+      "gen_ms": 1864.74,
+      "check_ms": 72.55,
+      "prompt_tokens": 1260,
+      "output_tokens": 91,
+      "sentences": [
+        {
+          "text": "Single-Database Rewards Are Hackable proposes a counterfactual-database (CF) reward that runs the final query on a few hidden, code-generated copies of the database to prevent wrong queries from getting lucky rewards on a single test database.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.005825
+        }
+      ]
+    },
+    {
+      "query_id": "q31",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 52.51,
+      "gen_ms": 1332.86,
+      "check_ms": 68.68,
+      "prompt_tokens": 1014,
+      "output_tokens": 63,
+      "sentences": [
+        {
+          "text": "Longer history windows provide a robust positive association with better performance in predicting customer actions, as observed across multiple public and internal datasets.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.001034
+        }
+      ]
+    },
+    {
+      "query_id": "q32",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 1,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 55.74,
+      "gen_ms": 2396.54,
+      "check_ms": 109.23,
+      "prompt_tokens": 1105,
+      "output_tokens": 129,
+      "sentences": [
+        {
+          "text": "ERA (Embed, Route, Adapt) is a system designed for cold-start cross-model latent retrieval that allows moving queries to a different encoder without re-embedding the entire corpus.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.012159
+        },
+        {
+          "text": "PoTAS is a post-hoc framework that aligns the high-score tails of similarity scores without retraining the embedding backbones, enabling the combination of retrieval results from old and new embeddings without re-embedding the entire gallery.",
+          "citations": [
+            "S3"
+          ],
+          "status": "supported",
+          "entail_p": 0.985884
+        }
+      ]
+    },
+    {
+      "query_id": "q33",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.07,
+      "gen_ms": 2185.06,
+      "check_ms": 59.43,
+      "prompt_tokens": 1295,
+      "output_tokens": 105,
+      "sentences": [
+        {
+          "text": "Dense-embedding retrievers can be fooled by queries that are answered by a document A and reversed by a near-copy B with a small meaning-changing edit, placing B in the top-10 for 82-100% of queries at a pool of 5,000.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.989824
+        }
+      ]
+    },
+    {
+      "query_id": "q34",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 100.89,
+      "gen_ms": 1375.18,
+      "check_ms": 65.25,
+      "prompt_tokens": 1148,
+      "output_tokens": 62,
+      "sentences": [
+        {
+          "text": "SHAKTI is a conversational assistant that answers diet and health questions only from retrieved scholarly papers and exact food-composition data, avoiding unsupported claims.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.976689
+        }
+      ]
+    },
+    {
+      "query_id": "q35",
+      "category": "semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 62.33,
+      "gen_ms": 1732.01,
+      "check_ms": 63.95,
+      "prompt_tokens": 1061,
+      "output_tokens": 80,
+      "sentences": [
+        {
+          "text": "Schedulater, a mobile app for managing university exam deferrals, includes JAMN Bot, a chatbot that uses a Retrieval-Augmented Generation (RAG) pipeline for policy-grounded responses.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.996531
+        }
+      ]
+    },
+    {
+      "query_id": "q36",
+      "category": "multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 5,
+      "relevant_papers_cited": 2,
+      "citation_recall": 0.4,
+      "retrieve_ms": 59.73,
+      "gen_ms": 1694.13,
+      "check_ms": 130.89,
+      "prompt_tokens": 1182,
+      "output_tokens": 75,
+      "sentences": [
+        {
+          "text": "The abc index uses standard IR techniques to achieve fast exact retrieval for learned sparse representations, while REWEAVE is an online learning method that adapts HNSW indexes to a changing query workload.",
+          "citations": [
+            "S4",
+            "S5"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.009564
+        }
+      ]
+    },
+    {
+      "query_id": "q37",
+      "category": "multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 2,
+      "citation_recall": 1.0,
+      "retrieve_ms": 64.82,
+      "gen_ms": 2663.59,
+      "check_ms": 127.97,
+      "prompt_tokens": 1277,
+      "output_tokens": 144,
+      "sentences": [
+        {
+          "text": "Text-to-SQL LLM agents, such as the Claude Opus 5.5 agent, can be costly and expose sensitive queries to external APIs, motivating the use of local models to offload this burden while maintaining accuracy.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.985972
+        },
+        {
+          "text": "A counterfactual-database (CF) reward mechanism can reduce the share of buggy queries and reward hacks in text-to-SQL reinforcement learning agents by running final queries on hidden, code-generated copies of the database.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.994177
+        }
+      ]
+    },
+    {
+      "query_id": "q38",
+      "category": "multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 2,
+      "supported_sentences": 0,
+      "unsupported_sentences": 2,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 2,
+      "citation_recall": 0.6666666666666666,
+      "retrieve_ms": 51.13,
+      "gen_ms": 2555.5,
+      "check_ms": 106.14,
+      "prompt_tokens": 1123,
+      "output_tokens": 137,
+      "sentences": [
+        {
+          "text": "The paper 'Beyond Symmetry: Asymmetric Matching with Transformers for Collective Entity Resolution' challenges the symmetric nature of entity resolution systems, suggesting that input-order asymmetry can improve performance in cases with ambiguous information.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.002381
+        },
+        {
+          "text": "The paper 'Decision Columns as an Index: Interpretable Embeddings for Explainable Entity Matching and Search' proposes using interpretable embeddings derived from decision columns to enhance the explainability of entity matching processes.",
+          "citations": [
+            "S3"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.081807
+        }
+      ]
+    },
+    {
+      "query_id": "q39",
+      "category": "multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 2,
+      "supported_sentences": 0,
+      "unsupported_sentences": 2,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 4,
+      "cited_chunks_relevant": 3,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 3,
+      "citation_recall": 1.0,
+      "retrieve_ms": 53.13,
+      "gen_ms": 2625.42,
+      "check_ms": 181.72,
+      "prompt_tokens": 1013,
+      "output_tokens": 128,
+      "sentences": [
+        {
+          "text": "Multimodal document retrieval is crucial for extracting structured scientific information, as it helps in locating relevant evidence across text, tables, and figures, especially when the document exceeds the model's context window.",
+          "citations": [
+            "S1",
+            "S4"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.007015
+        },
+        {
+          "text": "Adaptable multimodal models can effectively extract key information from heterogeneous visual documents, and preparer/reader architectures can provide detailed descriptions for blind users, enhancing accessibility.",
+          "citations": [
+            "S2",
+            "S5"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.010833
+        }
+      ]
+    },
+    {
+      "query_id": "q40",
+      "category": "multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 1,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 1,
+      "citation_recall": 0.5,
+      "retrieve_ms": 68.43,
+      "gen_ms": 2377.11,
+      "check_ms": 92.19,
+      "prompt_tokens": 1132,
+      "output_tokens": 126,
+      "sentences": [
+        {
+          "text": "DecisionReplay provides a dataset for simulating ensemble methods, routers, and cascades without new model calls, which is useful for comparing different routing and ensembling strategies under various workloads.",
+          "citations": [
+            "S3"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.017927
+        },
+        {
+          "text": "Standard deployments serving one fixed merge for all queries can make mistakes, whereas dynamic per-query routing does not consistently outperform fixed merges across different model pairs and router families.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.991148
+        }
+      ]
+    },
+    {
+      "query_id": "q41",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 73.36,
+      "gen_ms": 726.01,
+      "check_ms": 0.0,
+      "prompt_tokens": 1227,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "q42",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 74.07,
+      "gen_ms": 1693.84,
+      "check_ms": 60.36,
+      "prompt_tokens": 1060,
+      "output_tokens": 78,
+      "sentences": [
+        {
+          "text": "Immutable read-optimized cloud storage tables struggle to ingest live updates without hurting analytical query throughput due to the RUM conjecture, which suggests that read, update, and mutation operations cannot all be optimized simultaneously.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000904
+        }
+      ]
+    },
+    {
+      "query_id": "q43",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 54.63,
+      "gen_ms": 1780.73,
+      "check_ms": 55.54,
+      "prompt_tokens": 1069,
+      "output_tokens": 89,
+      "sentences": [
+        {
+          "text": "To prove that a data quality rule catches more bad cells than false alarms without ground truth errors, the rule is certified when its value is positive in every clean state compatible with the observation under an error model and budget. The largest such budget is the certification radius.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.002673
+        }
+      ]
+    },
+    {
+      "query_id": "q44",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 82.18,
+      "gen_ms": 1337.34,
+      "check_ms": 59.63,
+      "prompt_tokens": 1086,
+      "output_tokens": 59,
+      "sentences": [
+        {
+          "text": "Selective filters can fragment the admissible search space, complicating index maintenance and nearest neighbor retrieval in dynamic settings.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.929966
+        }
+      ]
+    },
+    {
+      "query_id": "q45",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 68.62,
+      "gen_ms": 1581.79,
+      "check_ms": 62.85,
+      "prompt_tokens": 945,
+      "output_tokens": 76,
+      "sentences": [
+        {
+          "text": "LUCQUE is a publicly accessible, de-identified dataset of low-dose CT chest scans from lung cancer screening in Québec, which includes expert nodule markings and is designed for reproducible evaluation of AI models in oncology.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.027865
+        }
+      ]
+    },
+    {
+      "query_id": "q46",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 68.14,
+      "gen_ms": 1634.37,
+      "check_ms": 57.08,
+      "prompt_tokens": 1200,
+      "output_tokens": 76,
+      "sentences": [
+        {
+          "text": "The problem for linear multi-head TGDs with binary signature is Ackermanian hard, indicating that conjunctive query answering with multi-head linear existential rules and transitivity is non-elementary.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.012439
+        }
+      ]
+    },
+    {
+      "query_id": "q47",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 64.4,
+      "gen_ms": 1704.49,
+      "check_ms": 67.73,
+      "prompt_tokens": 950,
+      "output_tokens": 82,
+      "sentences": [
+        {
+          "text": "By training two models with the same learning algorithm on disjoint data and accessing them only through predictions, LENS can isolate an interaction pattern and test whether the second model reproduces it at a meaningful strength, effectively separating real pairwise feature effects from overfitting noise.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.056063
+        }
+      ]
+    },
+    {
+      "query_id": "q48",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 66.72,
+      "gen_ms": 1669.76,
+      "check_ms": 61.9,
+      "prompt_tokens": 1115,
+      "output_tokens": 75,
+      "sentences": [
+        {
+          "text": "SAIL proposes a learned index structure named SAIL that supports a wide range of different candidate node structures for both leaf and inner nodes, selected via cost models based on data-driven approximations.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.204196
+        }
+      ]
+    },
+    {
+      "query_id": "q49",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 59.51,
+      "gen_ms": 1864.16,
+      "check_ms": 65.49,
+      "prompt_tokens": 1202,
+      "output_tokens": 94,
+      "sentences": [
+        {
+          "text": "MammothDP introduces a significant milestone towards a holistic machine learning system based on the recent gradient boosted decision tree learner S-BDT, which is provably differentially private if used within a privacy filter, timing side-channel hardened, and deployed on a Trusted Execution Environment (TEE).",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.003052
+        }
+      ]
+    },
+    {
+      "query_id": "q50",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 79.06,
+      "gen_ms": 1627.72,
+      "check_ms": 71.48,
+      "prompt_tokens": 1180,
+      "output_tokens": 78,
+      "sentences": [
+        {
+          "text": "The cost and latency of iterative reasoning steps in video retrieval systems scale with every reasoning step the agent takes rather than with the work the query actually requires, leading to non-deterministic answers and higher costs.",
+          "citations": [
+            "S2"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000458
+        }
+      ]
+    },
+    {
+      "query_id": "q51",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 0,
+      "citation_recall": 0.0,
+      "retrieve_ms": 61.44,
+      "gen_ms": 1429.26,
+      "check_ms": 60.3,
+      "prompt_tokens": 1106,
+      "output_tokens": 66,
+      "sentences": [
+        {
+          "text": "Embedding similarity overlooks foreign-key-linked tables that are necessary for joins, which can miss deeper business meaning in neural networks over multi-table schemas.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000899
+        }
+      ]
+    },
+    {
+      "query_id": "q52",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 62.96,
+      "gen_ms": 1579.73,
+      "check_ms": 52.42,
+      "prompt_tokens": 1105,
+      "output_tokens": 68,
+      "sentences": [
+        {
+          "text": "SynthCorp creates customizable data estates and benchmarks by simulating how business events produce and modify corporate data over time, combining relational databases, a document store, and a data catalog.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.915617
+        }
+      ]
+    },
+    {
+      "query_id": "q53",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 50.24,
+      "gen_ms": 1552.44,
+      "check_ms": 62.58,
+      "prompt_tokens": 1173,
+      "output_tokens": 70,
+      "sentences": [
+        {
+          "text": "CuEVM is a GPU-native execution engine for Ethereum Virtual Machine (EVM) that processes smart contract transactions in a massively parallel manner, without the need to transpile the contract bytecode.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.984166
+        }
+      ]
+    },
+    {
+      "query_id": "q54",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 55.26,
+      "gen_ms": 1639.47,
+      "check_ms": 63.52,
+      "prompt_tokens": 1055,
+      "output_tokens": 78,
+      "sentences": [
+        {
+          "text": "In optimizers that choose a join-order solver by a size rule, such as relation count, queries with the same relation count can favor different solvers, as PostgreSQL does.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.981891
+        }
+      ]
+    },
+    {
+      "query_id": "q55",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 55.42,
+      "gen_ms": 1525.46,
+      "check_ms": 62.7,
+      "prompt_tokens": 1270,
+      "output_tokens": 72,
+      "sentences": [
+        {
+          "text": "For fixed full acyclic joins with static weights, the method achieves input-linear preprocessing and index space together with output-linear expected sampling work, eliminating logarithmic factors from previous bounds.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.007728
+        }
+      ]
+    },
+    {
+      "query_id": "q56",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 53.72,
+      "gen_ms": 1467.07,
+      "check_ms": 55.83,
+      "prompt_tokens": 1164,
+      "output_tokens": 66,
+      "sentences": [
+        {
+          "text": "Raven, a proposed solution, separates transactional metadata storage in a database from analytical metadata in file-based open table formats to address garbage collection and metadata bloat issues.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.996211
+        }
+      ]
+    },
+    {
+      "query_id": "q57",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 46.69,
+      "gen_ms": 2044.62,
+      "check_ms": 80.29,
+      "prompt_tokens": 1289,
+      "output_tokens": 96,
+      "sentences": [
+        {
+          "text": "Persistent memory improved reference conformity (RC) over a no-memory baseline by 0.015 [0.004, 0.025], but this effect was reduced to 0.002 [-0.008, 0.011] when excluding leak-free units.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.132347
+        }
+      ]
+    },
+    {
+      "query_id": "q58",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 70.84,
+      "gen_ms": 1967.6,
+      "check_ms": 65.81,
+      "prompt_tokens": 1229,
+      "output_tokens": 95,
+      "sentences": [
+        {
+          "text": "Calibrated Early Termination with Bounded Optimality Gaps for Constrained Vector Search studies early termination for constrained $k$-nearest-neighbor ($k$-NN) queries, aiming to find the cheapest stopping rule that ensures an exact answer with a probability of at least $1-\\varepsilon$.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.00916
+        }
+      ]
+    },
+    {
+      "query_id": "q59",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.4,
+      "gen_ms": 1475.25,
+      "check_ms": 57.9,
+      "prompt_tokens": 1110,
+      "output_tokens": 63,
+      "sentences": [
+        {
+          "text": "HyperPage uses historical logs of graph traversals to lay out an index for a declared memory budget, aiming to reduce the number of SSD page reads during subsequent searches.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.281834
+        }
+      ]
+    },
+    {
+      "query_id": "q60",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 69.31,
+      "gen_ms": 1729.23,
+      "check_ms": 58.79,
+      "prompt_tokens": 1058,
+      "output_tokens": 86,
+      "sentences": [
+        {
+          "text": "Privacy-Preserving Range Counting over Local Graph Statistics addresses the issue of counting how many graph vertices fall inside a local statistic interval when each node perturbs its own report before sending it to an untrusted curator under edge local differential privacy.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.004616
+        }
+      ]
+    },
+    {
+      "query_id": "q61",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 75.23,
+      "gen_ms": 1725.71,
+      "check_ms": 57.85,
+      "prompt_tokens": 1203,
+      "output_tokens": 79,
+      "sentences": [
+        {
+          "text": "To address the issue of untrusted service providers potentially returning suboptimal or fabricated results, existing authenticated ANN approaches often require transmitting high-dimensional vectors for distance verification, which can lead to excessive communication and verification overhead.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.996999
+        }
+      ]
+    },
+    {
+      "query_id": "q62",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 81.46,
+      "gen_ms": 1610.83,
+      "check_ms": 66.39,
+      "prompt_tokens": 1087,
+      "output_tokens": 76,
+      "sentences": [
+        {
+          "text": "Generic statistical edge-pruning tests fail on projected two-mode graphs because they do not consider the real-world entities that the nodes and edges represent, which is crucial for understanding the edge-generating process.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.004938
+        }
+      ]
+    },
+    {
+      "query_id": "q63",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 80.24,
+      "gen_ms": 1782.48,
+      "check_ms": 63.13,
+      "prompt_tokens": 1225,
+      "output_tokens": 78,
+      "sentences": [
+        {
+          "text": "The study SchemaBridge evaluates whether large language models can design a relational schema from natural language requirements, verbalize an existing schema, and preserve its structure through a Schema-to-Text-to-Schema round trip.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.992802
+        }
+      ]
+    },
+    {
+      "query_id": "q64",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 0,
+      "citation_recall": 0.0,
+      "retrieve_ms": 53.46,
+      "gen_ms": 632.83,
+      "check_ms": 0.0,
+      "prompt_tokens": 1140,
+      "output_tokens": 17,
+      "sentences": []
+    },
+    {
+      "query_id": "q65",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 54.96,
+      "gen_ms": 1743.47,
+      "check_ms": 67.89,
+      "prompt_tokens": 1144,
+      "output_tokens": 84,
+      "sentences": [
+        {
+          "text": "Omakase introduces a parallel execution framework that integrates pre-execution, inter-block conflict-graphs, and graph-aware Optimistic Concurrency Control to avoid upfront state-access declarations and cascading aborts, thus unlocking multi-core CPU parallelism across adjacent blockchain blocks.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000328
+        }
+      ]
+    },
+    {
+      "query_id": "q66",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 55.04,
+      "gen_ms": 2101.19,
+      "check_ms": 72.97,
+      "prompt_tokens": 1228,
+      "output_tokens": 103,
+      "sentences": [
+        {
+          "text": "The paper formalizes high-degree-low-degree splitting with $\boldsymbol{\text{ell}}$ degree classes, giving rise to the degree-splitting width $\boldsymbol{\text{ds}}_{\boldsymbol{\text{ell}}}$-width, which is a width notion for join queries similar to submodular width.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.013141
+        }
+      ]
+    },
+    {
+      "query_id": "q67",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 54.02,
+      "gen_ms": 1628.82,
+      "check_ms": 64.88,
+      "prompt_tokens": 1117,
+      "output_tokens": 72,
+      "sentences": [
+        {
+          "text": "The ontology developed for the Virtual Home Framework in the Italian Design For All project coordinates smart objects and offers services tailored to elderly users, including a frail elderly woman who exercises at home on a cycle-ergometer.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.98031
+        }
+      ]
+    },
+    {
+      "query_id": "q68",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 54.63,
+      "gen_ms": 1556.45,
+      "check_ms": 54.24,
+      "prompt_tokens": 1258,
+      "output_tokens": 65,
+      "sentences": [
+        {
+          "text": "Bridge proposes a database-grounded disambiguation framework that addresses ambiguous column grounding issues by using actual table contents for clarification, rather than relying on parametric knowledge.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.001766
+        }
+      ]
+    },
+    {
+      "query_id": "q69",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 54.13,
+      "gen_ms": 1556.58,
+      "check_ms": 66.23,
+      "prompt_tokens": 1116,
+      "output_tokens": 78,
+      "sentences": [
+        {
+          "text": "The idea of pushing computation to storage devices has been explored, and eBPF is highlighted as a format for functions offloaded by the host on computational storage devices, which can be beneficial for query processing.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000849
+        }
+      ]
+    },
+    {
+      "query_id": "q70",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 49.92,
+      "gen_ms": 1695.19,
+      "check_ms": 62.91,
+      "prompt_tokens": 1133,
+      "output_tokens": 82,
+      "sentences": [
+        {
+          "text": "HARE (History-AwaRe Text-to-SQL BEnchmark) measures the accuracy and cost of adapting historical SQL, addressing the scenario where earlier queries over the same database can supply joins or calculations for new questions.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.980055
+        }
+      ]
+    },
+    {
+      "query_id": "q71",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 51.04,
+      "gen_ms": 1507.53,
+      "check_ms": 57.52,
+      "prompt_tokens": 1054,
+      "output_tokens": 64,
+      "sentences": [
+        {
+          "text": "CANTraj demonstrates that vehicle trajectories can be reconstructed from CAN signals like speed and steering, even when GPS coordinates are removed for privacy.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.990557
+        }
+      ]
+    },
+    {
+      "query_id": "q72",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 82.45,
+      "gen_ms": 1259.6,
+      "check_ms": 54.2,
+      "prompt_tokens": 1023,
+      "output_tokens": 56,
+      "sentences": [
+        {
+          "text": "Transportation agencies must determine whether aging roadside infrastructure can be retired while preserving public access and operational resilience as mobile traveler-information services expand.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.911499
+        }
+      ]
+    },
+    {
+      "query_id": "q73",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 51.57,
+      "gen_ms": 1558.7,
+      "check_ms": 56.18,
+      "prompt_tokens": 1167,
+      "output_tokens": 68,
+      "sentences": [
+        {
+          "text": "DataTrace uses controlled fault injection to derive root causes and evidence paths within 83 runnable environments without human annotations, distinguishing a genuinely supported root-cause diagnosis from a lucky guess.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.003765
+        }
+      ]
+    },
+    {
+      "query_id": "q74",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 50.84,
+      "gen_ms": 1502.19,
+      "check_ms": 53.36,
+      "prompt_tokens": 1326,
+      "output_tokens": 66,
+      "sentences": [
+        {
+          "text": "Adding or removing machines in a distributed vector cluster can be costly due to the need to repartition data and rebuild indexes from scratch, which is a challenge for existing indexing methods.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.932869
+        }
+      ]
+    },
+    {
+      "query_id": "q75",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 54.75,
+      "gen_ms": 1674.36,
+      "check_ms": 54.34,
+      "prompt_tokens": 1141,
+      "output_tokens": 76,
+      "sentences": [
+        {
+          "text": "Database performance anomalies often arise from the concurrent interaction of multiple causes, making it challenging to pinpoint individual query operators when overlapping performance bugs amplify or mask each other through shared CPU and memory bottlenecks.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.001338
+        }
+      ]
+    },
+    {
+      "query_id": "q76",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 58.01,
+      "gen_ms": 1783.26,
+      "check_ms": 55.55,
+      "prompt_tokens": 1249,
+      "output_tokens": 81,
+      "sentences": [
+        {
+          "text": "Rearranging the order of retrieved passages across an offline batch of questions can improve key-value (KV) cache reuse during large language model (LLM) inference, as existing methods may miss sharing opportunities that require several requests to move together.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.822724
+        }
+      ]
+    },
+    {
+      "query_id": "q77",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 54.5,
+      "gen_ms": 1580.75,
+      "check_ms": 58.55,
+      "prompt_tokens": 1236,
+      "output_tokens": 72,
+      "sentences": [
+        {
+          "text": "An update between reads can pair an assertion with source content from another revision, which can lead to conflicting responses if the service does not protect complete recall and handle concurrent updates properly.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.00066
+        }
+      ]
+    },
+    {
+      "query_id": "q78",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 45.86,
+      "gen_ms": 2096.5,
+      "check_ms": 71.62,
+      "prompt_tokens": 1175,
+      "output_tokens": 91,
+      "sentences": [
+        {
+          "text": "The study evaluates four zero-shot Product Entity Resolution (PER) pipelines—Lexical Cascade, Semantic Cascade, Hybrid Fusion Cascade, and Generative-Lexical Cascade—across established benchmarks and introduces two real-world datasets with cross-lingual noise and dense brand collisions.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.970763
+        }
+      ]
+    },
+    {
+      "query_id": "q79",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 61.43,
+      "gen_ms": 1596.73,
+      "check_ms": 58.1,
+      "prompt_tokens": 1148,
+      "output_tokens": 74,
+      "sentences": [
+        {
+          "text": "CapCover Filter uses spherical caps to summarize a set of embeddings, allowing for fast negative-rejection of queries that do not meet a specified similarity threshold without performing a nearest-neighbor search.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.934666
+        }
+      ]
+    },
+    {
+      "query_id": "q80",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 66.07,
+      "gen_ms": 1691.47,
+      "check_ms": 58.21,
+      "prompt_tokens": 1200,
+      "output_tokens": 75,
+      "sentences": [
+        {
+          "text": "Decomposition simplifies the task of validating complex SQL queries by rewriting them into smaller, checkable sub-queries that can be verified against their own sub-questions.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.388784
+        }
+      ]
+    },
+    {
+      "query_id": "q81",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 65.28,
+      "gen_ms": 1538.22,
+      "check_ms": 69.19,
+      "prompt_tokens": 1179,
+      "output_tokens": 75,
+      "sentences": [
+        {
+          "text": "The paper proposes GDM-GS, which treats 3D Gaussian scene anchors as spatial objects and views as range queries to avoid redundant re-decoding of shared Gaussians across neighboring views.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.988507
+        }
+      ]
+    },
+    {
+      "query_id": "q82",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 0,
+      "citation_recall": 0.0,
+      "retrieve_ms": 61.3,
+      "gen_ms": 705.24,
+      "check_ms": 0.0,
+      "prompt_tokens": 1160,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "q83",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 67.61,
+      "gen_ms": 1949.34,
+      "check_ms": 70.83,
+      "prompt_tokens": 1215,
+      "output_tokens": 94,
+      "sentences": [
+        {
+          "text": "For self-join-free quantified conjunctive queries (QCQs), rewriting optimality coincides with semantic optimality, meaning that the minimum-width query obtainable from a given query by applying natural and established rewriting rules has the minimum width among all first-order formulae logically equivalent to the original query.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.693903
+        }
+      ]
+    },
+    {
+      "query_id": "q84",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 62.66,
+      "gen_ms": 1661.9,
+      "check_ms": 63.05,
+      "prompt_tokens": 1197,
+      "output_tokens": 74,
+      "sentences": [
+        {
+          "text": "The fallback method for schema retrieval in large databases is an embedder that ranks tables by cosine similarity and keeps a top-k selection, which can either drop needed tables or include irrelevant ones.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.988195
+        }
+      ]
+    },
+    {
+      "query_id": "q85",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 58.93,
+      "gen_ms": 1685.52,
+      "check_ms": 58.26,
+      "prompt_tokens": 1227,
+      "output_tokens": 73,
+      "sentences": [
+        {
+          "text": "AuxBench evaluates indexes as auxiliary access paths within larger application workloads, highlighting the impact of application work that follows an index lookup on cache, memory bandwidth, and CPU resources.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.689577
+        }
+      ]
+    },
+    {
+      "query_id": "q86",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 62.99,
+      "gen_ms": 698.44,
+      "check_ms": 0.0,
+      "prompt_tokens": 1107,
+      "output_tokens": 21,
+      "sentences": []
+    },
+    {
+      "query_id": "q87",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 62.78,
+      "gen_ms": 1967.79,
+      "check_ms": 59.98,
+      "prompt_tokens": 1161,
+      "output_tokens": 83,
+      "sentences": [
+        {
+          "text": "Pelorus combines unquantized FP32 radial and conformal scalars with 2-bit spherical directional codes, and defers full-vector FP64 evaluation to a compact reranking tail for million-scale approximate nearest neighbor search in hyperbolic space.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.003168
+        }
+      ]
+    },
+    {
+      "query_id": "q88",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 66.67,
+      "gen_ms": 1674.97,
+      "check_ms": 60.27,
+      "prompt_tokens": 1165,
+      "output_tokens": 80,
+      "sentences": [
+        {
+          "text": "MoL-SQL introduces a benchmark for mixture-of-language Text-to-SQL that independently switches the languages of the question, schema, and stored values, allowing for the evaluation of accuracy drops due to different natural languages.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.009376
+        }
+      ]
+    },
+    {
+      "query_id": "q89",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 53.24,
+      "gen_ms": 1614.44,
+      "check_ms": 60.25,
+      "prompt_tokens": 1248,
+      "output_tokens": 74,
+      "sentences": [
+        {
+          "text": "Floating-point rounding and overflow can cause an exact search to return mathematically incorrect top-$k$ result sets, which can go unnoticed and affect downstream tasks that rely on exact results.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.00039
+        }
+      ]
+    },
+    {
+      "query_id": "q90",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 77.4,
+      "gen_ms": 1872.9,
+      "check_ms": 60.31,
+      "prompt_tokens": 1095,
+      "output_tokens": 91,
+      "sentences": [
+        {
+          "text": "The Value Semantics Layer (VSL) introduces Value Semantic Types (VSTs) to capture distributional, relational, process, quantitative, and policy-grounded semantics, enabling autonomous agents to understand metric semantics directly by exposing these operational business meanings to database query planners.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.009685
+        }
+      ]
+    },
+    {
+      "query_id": "q91",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 50.15,
+      "gen_ms": 1741.54,
+      "check_ms": 57.89,
+      "prompt_tokens": 1046,
+      "output_tokens": 83,
+      "sentences": [
+        {
+          "text": "A cost-based framework for workload-aware conceptual-to-relational mapping automatically selects an efficient relational schema by optimizing mapping decisions, including inheritance, entity and relationship representations, given an entity-relationship (E/R) schema and a representative workload.",
+          "citations": [
+            "S2"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.078606
+        }
+      ]
+    },
+    {
+      "query_id": "q92",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 1,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 74.86,
+      "gen_ms": 2394.21,
+      "check_ms": 80.86,
+      "prompt_tokens": 1031,
+      "output_tokens": 136,
+      "sentences": [
+        {
+          "text": "Proxy cascades reduce the number of oracle invocations using cheaper surrogates, but oracle reduction alone cannot distinguish proxy limitations from calibration bottlenecks and establish practical efficiency.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.351253
+        },
+        {
+          "text": "Falcon, a lightweight multi-view proxy, selects the most aggressive cascade thresholds, whose quality is certified through an additive F1 budget, reducing end-to-end latency and token cost by up to 7.3 times over existing methods.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.983841
+        }
+      ]
+    },
+    {
+      "query_id": "q93",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 71.25,
+      "gen_ms": 1559.37,
+      "check_ms": 60.11,
+      "prompt_tokens": 1136,
+      "output_tokens": 71,
+      "sentences": [
+        {
+          "text": "DispersedBFT proposes a high performance PBFT-like consensus protocol that utilizes dispersed replication to eliminate the single-leader throughput bottleneck in primary-backup Byzantine fault-tolerant state replication.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000856
+        }
+      ]
+    },
+    {
+      "query_id": "q94",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.24,
+      "gen_ms": 1629.13,
+      "check_ms": 41.43,
+      "prompt_tokens": 1089,
+      "output_tokens": 83,
+      "sentences": [
+        {
+          "text": "ProvCards provide a portable, composable, and incrementally extensible foundation for provenance management in heterogeneous scientific workflows, enabling independent provenance capture at the component level, composition across component boundaries, and reconstruction for querying and analysis.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.994739
+        }
+      ]
+    },
+    {
+      "query_id": "q95",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 58.07,
+      "gen_ms": 1637.37,
+      "check_ms": 60.94,
+      "prompt_tokens": 1155,
+      "output_tokens": 79,
+      "sentences": [
+        {
+          "text": "CRAFT takes a constrained routing query as free text and returns a route that satisfies the user's requirements on a real road network by generating four search functions which a generic graph-search engine executes on the road network.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.003225
+        }
+      ]
+    },
+    {
+      "query_id": "q96",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 61.87,
+      "gen_ms": 1952.58,
+      "check_ms": 62.76,
+      "prompt_tokens": 1143,
+      "output_tokens": 98,
+      "sentences": [
+        {
+          "text": "STARR (Standardized Tolerance for Adaptive Reuse and Repair) proposes a method to migrate HNSW indexes after an embedding model change by comparing standardized edge lengths over the same source neighbor lists in both embedding spaces and using the correlation between their distance profiles to set the allowable increase in standardized edge length.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.97937
+        }
+      ]
+    },
+    {
+      "query_id": "q97",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 66.81,
+      "gen_ms": 1895.33,
+      "check_ms": 65.42,
+      "prompt_tokens": 1355,
+      "output_tokens": 86,
+      "sentences": [
+        {
+          "text": "GenSPARQL presents a generative extension of SPARQL with an operator GENOP that binds values generated by an LLM to query variables during query evaluation, invoking the LLM only for the bindings selected by other graph patterns and filters.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.896798
+        }
+      ]
+    },
+    {
+      "query_id": "q98",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 54.09,
+      "gen_ms": 1664.46,
+      "check_ms": 60.68,
+      "prompt_tokens": 1107,
+      "output_tokens": 77,
+      "sentences": [
+        {
+          "text": "OLAP granularity can be coordinated before local query results are released to ensure all sites satisfy their local minimum-cohort rules and contribute at the same analytical level, preventing the combined KPI from becoming incomplete.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.0157
+        }
+      ]
+    },
+    {
+      "query_id": "q99",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 55.63,
+      "gen_ms": 1511.74,
+      "check_ms": 56.93,
+      "prompt_tokens": 1032,
+      "output_tokens": 64,
+      "sentences": [
+        {
+          "text": "Leader Finding models the problem of ranking team leadership candidates by combining technical fit, managerial knowledge, and communication skills in a probabilistic framework.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.968443
+        }
+      ]
+    },
+    {
+      "query_id": "q100",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 61.63,
+      "gen_ms": 1705.95,
+      "check_ms": 67.66,
+      "prompt_tokens": 1196,
+      "output_tokens": 78,
+      "sentences": [
+        {
+          "text": "The method introduces StylePrism, a taxonomy of 28 stylistic aspects in seven categories, which the model uses to fill a profile of the user's writing habits and quoted style evidence before revising personalized long-form prose.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.995309
+        }
+      ]
+    },
+    {
+      "query_id": "q101",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 58.4,
+      "gen_ms": 1605.57,
+      "check_ms": 60.12,
+      "prompt_tokens": 1170,
+      "output_tokens": 73,
+      "sentences": [
+        {
+          "text": "AskWise asks about a choice only when two executions of candidate queries differ in that choice alone and give different answers, ensuring that the user is only asked to clarify their intent when it affects the output.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000558
+        }
+      ]
+    },
+    {
+      "query_id": "q102",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 61.46,
+      "gen_ms": 1460.04,
+      "check_ms": 55.0,
+      "prompt_tokens": 1290,
+      "output_tokens": 64,
+      "sentences": [
+        {
+          "text": "DCDN, a Deep Cross-Division Network, augments a DCNv2-style cross layer with a division branch to directly learn ratios and rates.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.003414
+        }
+      ]
+    },
+    {
+      "query_id": "q103",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 73.19,
+      "gen_ms": 1367.85,
+      "check_ms": 42.77,
+      "prompt_tokens": 1093,
+      "output_tokens": 56,
+      "sentences": [
+        {
+          "text": "The paper suggests that by estimating content change and disappearance probabilities, web archival crawlers can improve their effectiveness and resource utilization.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.212067
+        }
+      ]
+    },
+    {
+      "query_id": "q104",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 48.0,
+      "gen_ms": 1576.43,
+      "check_ms": 54.88,
+      "prompt_tokens": 1118,
+      "output_tokens": 67,
+      "sentences": [
+        {
+          "text": "Most top-ranked errors of a strong corpus-level scorer in natural-language video moment search come from choosing the wrong video, not from imprecise boundaries.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.995424
+        }
+      ]
+    },
+    {
+      "query_id": "q105",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 62.03,
+      "gen_ms": 1661.35,
+      "check_ms": 67.33,
+      "prompt_tokens": 1268,
+      "output_tokens": 70,
+      "sentences": [
+        {
+          "text": "Shoonya, a zero-dependency pure-Rust runtime, is embedded inside the samyama-graph-enterprise address space to eliminate socket serialization and apply live catalog logit masking.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.867347
+        }
+      ]
+    },
+    {
+      "query_id": "q106",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 54.25,
+      "gen_ms": 1600.43,
+      "check_ms": 61.36,
+      "prompt_tokens": 1144,
+      "output_tokens": 70,
+      "sentences": [
+        {
+          "text": "The paper presents a new complete verifier called SQLution, which uses U-expressions, a functional algebra, to model SQL semantics and efficiently prove the equivalence or non-equivalence of SQL statements.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.946854
+        }
+      ]
+    },
+    {
+      "query_id": "q107",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 54.99,
+      "gen_ms": 1870.16,
+      "check_ms": 67.0,
+      "prompt_tokens": 1229,
+      "output_tokens": 94,
+      "sentences": [
+        {
+          "text": "When a clinical model gains new data, such as laboratory results, patients who lack this new data can have their rank change, even if they do not have new measurements. This can cause sick patients who have not yet been tested to drop off alert lists.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.990325
+        }
+      ]
+    },
+    {
+      "query_id": "q108",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 64.64,
+      "gen_ms": 1664.71,
+      "check_ms": 60.29,
+      "prompt_tokens": 1291,
+      "output_tokens": 78,
+      "sentences": [
+        {
+          "text": "Text-to-SQL systems built on large language models (LLMs) often aggregate over one-to-many and many-to-many joins, which can lead to silent double-counting errors known as fan-out errors.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.945155
+        }
+      ]
+    },
+    {
+      "query_id": "q109",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 64.44,
+      "gen_ms": 1523.65,
+      "check_ms": 64.45,
+      "prompt_tokens": 1168,
+      "output_tokens": 72,
+      "sentences": [
+        {
+          "text": "Zarc keeps only the short rows of cheap half-precision pruning bounds in GPU memory and fetches the few remaining full vectors from host memory to perform exact billion-scale search.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.269875
+        }
+      ]
+    },
+    {
+      "query_id": "q110",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 60.66,
+      "gen_ms": 1408.52,
+      "check_ms": 50.65,
+      "prompt_tokens": 999,
+      "output_tokens": 63,
+      "sentences": [
+        {
+          "text": "Graph-based indexes can efficiently perform approximate nearest neighbor search by linking similar objects, but they face challenges when the relative importance of different similarity components is unknown until query time.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.005513
+        }
+      ]
+    },
+    {
+      "query_id": "q111",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 82.76,
+      "gen_ms": 2067.23,
+      "check_ms": 68.07,
+      "prompt_tokens": 1166,
+      "output_tokens": 106,
+      "sentences": [
+        {
+          "text": "Weight coding allows edited components to adapt to one another and improves the held-out recall@10 of a production model by up to 15.0 percentage points on Pinterest's 147M-parameter Image Search two-tower retriever with few edits in about 1/4 GPU hours of a full post-training finetune.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.93744
+        }
+      ]
+    },
+    {
+      "query_id": "q112",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 164.95,
+      "gen_ms": 1936.52,
+      "check_ms": 92.69,
+      "prompt_tokens": 1081,
+      "output_tokens": 100,
+      "sentences": [
+        {
+          "text": "An evidence-grounded fact-checker can fail due to missing evidence or improper use of evidence, which end-to-end accuracy does not distinguish.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.996161
+        },
+        {
+          "text": "The protocol presented in the study separates retrieval, search control, judgement, and verdict validation to identify where errors arise in fact-checking pipelines.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.980632
+        }
+      ]
+    },
+    {
+      "query_id": "q113",
+      "category": "hard_nl",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 77.32,
+      "gen_ms": 1665.53,
+      "check_ms": 57.94,
+      "prompt_tokens": 1238,
+      "output_tokens": 81,
+      "sentences": [
+        {
+          "text": "A confident assistant prior can reduce a search agent's accuracy by 16.1 percentage points even when answer-bearing passages are present in the context, indicating that the agent might ignore correct evidence due to an earlier error.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.978803
+        }
+      ]
+    },
+    {
+      "query_id": "q114",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 81.32,
+      "gen_ms": 1519.8,
+      "check_ms": 69.49,
+      "prompt_tokens": 1144,
+      "output_tokens": 69,
+      "sentences": [
+        {
+          "text": "OpenAI and xAI do not honor robots.txt, and no service acts on Retry-After, according to a black-box measurement study of AI search agents.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.995542
+        }
+      ]
+    },
+    {
+      "query_id": "q115",
+      "category": "hard_cross_domain",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 51.85,
+      "gen_ms": 1622.55,
+      "check_ms": 55.81,
+      "prompt_tokens": 1121,
+      "output_tokens": 80,
+      "sentences": [
+        {
+          "text": "When the note's language requires a distinction that English leaves open, such as Spanish adjective gender, messages that omit or explicitly state that attribute can yield the same note. After eviction, later turns cannot tell them apart.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.002052
+        }
+      ]
+    },
+    {
+      "query_id": "q116",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 1,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 2,
+      "citation_recall": 1.0,
+      "retrieve_ms": 57.54,
+      "gen_ms": 2161.25,
+      "check_ms": 122.03,
+      "prompt_tokens": 1174,
+      "output_tokens": 111,
+      "sentences": [
+        {
+          "text": "HyperPage uses logs from a finished run to lay out the index for a declared memory budget, reducing page reads in later runs.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.291932
+        },
+        {
+          "text": "TriVS re-architects disk-resident vector search as a trilogy, combining coarse and fine I/O benefits to balance approach and converge phases.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.979588
+        }
+      ]
+    },
+    {
+      "query_id": "q117",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 1,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 2,
+      "citation_recall": 1.0,
+      "retrieve_ms": 51.7,
+      "gen_ms": 2800.48,
+      "check_ms": 97.51,
+      "prompt_tokens": 1240,
+      "output_tokens": 149,
+      "sentences": [
+        {
+          "text": "STARR (Standardized Tolerance for Adaptive Reuse and Repair) is proposed to migrate HNSW indexes after an embedding model change by comparing standardized edge lengths and using the correlation between their distance profiles to set the allowable increase in standardized edge length.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.884823
+        },
+        {
+          "text": "RELAY trains a new query encoder with a learned projection against the original gallery, then freezes both to train the new document encoder, allowing the same query vector to score both document versions throughout a single re-encoding pass.",
+          "citations": [
+            "S2"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.014676
+        }
+      ]
+    },
+    {
+      "query_id": "q118",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 5,
+      "cited_chunks_relevant": 3,
+      "relevant_in_topk": 4,
+      "relevant_papers_cited": 3,
+      "citation_recall": 0.75,
+      "retrieve_ms": 85.69,
+      "gen_ms": 2575.84,
+      "check_ms": 308.85,
+      "prompt_tokens": 1127,
+      "output_tokens": 132,
+      "sentences": [
+        {
+          "text": "Fast approximate filtering, counting, and sorting over unstructured text columns with natural-language LLM predicates can be achieved using proxy cascades that reduce the need for expensive oracle calls. These methods use cheaper models to score documents and route only uncertain ones to the LLM oracle, thereby reducing costs and latency. Systems like Falcon, SignalCount, and ACTIS employ such techniques to balance efficiency and accuracy.",
+          "citations": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S6"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.001559
+        }
+      ]
+    },
+    {
+      "query_id": "q119",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 3,
+      "supported_sentences": 0,
+      "unsupported_sentences": 3,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 3,
+      "cited_chunks_relevant": 3,
+      "relevant_in_topk": 4,
+      "relevant_papers_cited": 3,
+      "citation_recall": 0.75,
+      "retrieve_ms": 59.42,
+      "gen_ms": 3138.92,
+      "check_ms": 132.81,
+      "prompt_tokens": 1208,
+      "output_tokens": 171,
+      "sentences": [
+        {
+          "text": "HARE (History-AwaRe Text-to-SQL BEnchmark) measures the accuracy and cost of adapting historical SQL, which is relevant for interactive clarification in complex enterprise Text-to-SQL systems.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.001023
+        },
+        {
+          "text": "Adaptive-Elbow Graph Traversal is used for schema retrieval in Text-to-SQL systems, which is crucial for schema selection in complex enterprise environments.",
+          "citations": [
+            "S2"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.001385
+        },
+        {
+          "text": "Bridge, a database-grounded disambiguation framework, addresses ambiguity in Text-to-SQL systems, enhancing interactive clarification processes.",
+          "citations": [
+            "S3"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.248595
+        }
+      ]
+    },
+    {
+      "query_id": "q120",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 2,
+      "supported_sentences": 0,
+      "unsupported_sentences": 2,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 2,
+      "citation_recall": 1.0,
+      "retrieve_ms": 78.89,
+      "gen_ms": 2345.34,
+      "check_ms": 118.48,
+      "prompt_tokens": 1181,
+      "output_tokens": 126,
+      "sentences": [
+        {
+          "text": "When an AI agent makes a mistake in a database, the damage is decided by the model, a guard layer in front of the database, or the database engine itself.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.020909
+        },
+        {
+          "text": "The harm from partial writes or recovery attempts by autonomous coding agents is measured in real-world scenarios, showing that it can occur even when failures are natural in the code written by the agent.",
+          "citations": [
+            "S2"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.038952
+        }
+      ]
+    },
+    {
+      "query_id": "q121",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 2,
+      "citation_recall": 1.0,
+      "retrieve_ms": 64.82,
+      "gen_ms": 2110.0,
+      "check_ms": 118.77,
+      "prompt_tokens": 1124,
+      "output_tokens": 103,
+      "sentences": [
+        {
+          "text": "Privacy-preserving vertical federated clustering across organizations holding different feature columns of the same entities can be achieved using methods like Fabric and TriCD. Fabric is a balanced and privacy-preserving federated $k$-means algorithm, while TriCD is an exact pruning method for CDKM that uses triangle-inequality bounds to skip redundant objective evaluations.",
+          "citations": [
+            "S1",
+            "S2"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.006605
+        }
+      ]
+    },
+    {
+      "query_id": "q122",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 2,
+      "citation_recall": 1.0,
+      "retrieve_ms": 58.48,
+      "gen_ms": 2276.34,
+      "check_ms": 103.52,
+      "prompt_tokens": 1150,
+      "output_tokens": 112,
+      "sentences": [
+        {
+          "text": "The paper RAPTOR exploits the native structure of documents, specifically chapters, by building a hierarchy through recursive clustering and summarization with a language model.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.959875
+        },
+        {
+          "text": "The paper suggests that flat fragment embeddings can lose meaning that spans text and that the resulting index is tied to a specific embedding model, necessitating rebuilding when the model changes.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.993219
+        }
+      ]
+    },
+    {
+      "query_id": "q123",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 3,
+      "supported_sentences": 0,
+      "unsupported_sentences": 3,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 3,
+      "cited_chunks_relevant": 3,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 2,
+      "citation_recall": 0.6666666666666666,
+      "retrieve_ms": 79.13,
+      "gen_ms": 3369.36,
+      "check_ms": 155.83,
+      "prompt_tokens": 1223,
+      "output_tokens": 189,
+      "sentences": [
+        {
+          "text": "CO-GRAFT introduces a reward-agnostic interventional attribution framework for search agents, attributing reinforcement learning gains by analyzing the roles of intermediate reasoning, search-or-answer decision, search query generation, and final answer extraction.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.359735
+        },
+        {
+          "text": "Answer-list instability in generative search engines is significant, with answers to the same prompt naming a different first item 32% of the time, and even two answers with the same items disagreeing on which comes first.",
+          "citations": [
+            "S3"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.153686
+        },
+        {
+          "text": "CO-GRAFT helps identify which underlying functional capabilities improve or interact during training by jointly generating a single trajectory under closed-loop execution with live retrieval.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.00598
+        }
+      ]
+    },
+    {
+      "query_id": "q124",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 0,
+      "citation_recall": 0.0,
+      "retrieve_ms": 61.1,
+      "gen_ms": 858.38,
+      "check_ms": 0.0,
+      "prompt_tokens": 1164,
+      "output_tokens": 19,
+      "sentences": []
+    },
+    {
+      "query_id": "q125",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 0,
+      "citation_recall": 0.0,
+      "retrieve_ms": 69.45,
+      "gen_ms": 686.98,
+      "check_ms": 0.0,
+      "prompt_tokens": 1104,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "q126",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 2,
+      "citation_recall": 0.6666666666666666,
+      "retrieve_ms": 58.0,
+      "gen_ms": 2979.5,
+      "check_ms": 117.12,
+      "prompt_tokens": 1305,
+      "output_tokens": 163,
+      "sentences": [
+        {
+          "text": "An update between reads can pair an assertion with source content from another revision, which can lead to conflicting responses in memory recall. A study with 600 runs comparing different recall methods found that unprotected default updates yield a significant number of conflicting responses.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.987647
+        },
+        {
+          "text": "Memanto, an agent that ranks memories with an information-theoretic relevance score, is evaluated on DolphinBench for its ability to recall facts in implicit workplace tasks. The agent completes 503 out of 600 tasks, indicating its capability in handling implicit memory recall.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.987706
+        }
+      ]
+    },
+    {
+      "query_id": "q127",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 1,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 2,
+      "citation_recall": 0.6666666666666666,
+      "retrieve_ms": 48.26,
+      "gen_ms": 2119.54,
+      "check_ms": 98.92,
+      "prompt_tokens": 1081,
+      "output_tokens": 115,
+      "sentences": [
+        {
+          "text": "User-adaptive fusion of multiple foundation models can benefit recommender systems by modeling the contribution of each model as user-specific, leading to better performance.",
+          "citations": [
+            "S2"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.001073
+        },
+        {
+          "text": "LazUnirec proposes a unified architecture for retrieval and ranking in industrial recommendation systems, addressing the limitations of using a single Transformer backbone for both tasks.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.986833
+        }
+      ]
+    },
+    {
+      "query_id": "q128",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 1,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 2,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.46,
+      "gen_ms": 2551.66,
+      "check_ms": 89.86,
+      "prompt_tokens": 1179,
+      "output_tokens": 130,
+      "sentences": [
+        {
+          "text": "The paper identifies a representational failure mode in dense embedding models where a meaningful query can be replaced by visibly nonsemantic content while preserving much of its retrieval outcome.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.009764
+        },
+        {
+          "text": "Dense-embedding retrievers can be adversarially fooled by semantic-reversal traps, where a query is answered by a document and reversed by a near-copy that differs meaningfully but retains high cosine similarity.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.988316
+        }
+      ]
+    },
+    {
+      "query_id": "q129",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 0,
+      "citation_recall": 0.0,
+      "retrieve_ms": 69.0,
+      "gen_ms": 779.71,
+      "check_ms": 0.0,
+      "prompt_tokens": 1181,
+      "output_tokens": 19,
+      "sentences": []
+    },
+    {
+      "query_id": "q130",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 3,
+      "supported_sentences": 3,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 3,
+      "cited_chunks_relevant": 3,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 3,
+      "citation_recall": 1.0,
+      "retrieve_ms": 62.85,
+      "gen_ms": 3251.97,
+      "check_ms": 136.01,
+      "prompt_tokens": 1072,
+      "output_tokens": 177,
+      "sentences": [
+        {
+          "text": "The study investigates the use of multimodal large language models (LLMs) for diversity-aware recommendation reranking, focusing on the role of visual information in improving recommendation quality.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.995776
+        },
+        {
+          "text": "MADRec is an evidence-grounded multi-agent framework that enhances the reliability of multi-agent recommendation reasoning by enabling specialized agents to collaborate.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.849637
+        },
+        {
+          "text": "The proposed method uses LLMs to generate synthetic interactions for long-tail and cold-start items, optimizing the trade-off between group-specific NDCG@20 and overall NDCG@20 degradation.",
+          "citations": [
+            "S4"
+          ],
+          "status": "supported",
+          "entail_p": 0.944436
+        }
+      ]
+    },
+    {
+      "query_id": "q131",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 61.54,
+      "gen_ms": 1657.33,
+      "check_ms": 48.81,
+      "prompt_tokens": 1189,
+      "output_tokens": 78,
+      "sentences": [
+        {
+          "text": "Data-centric recursive self-improvement (RSI) faces challenges in maintaining a coherent connection between observed behavior and training intent, especially for tool-using agents, due to the evolving nature of the model behavior.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.932924
+        }
+      ]
+    },
+    {
+      "query_id": "q132",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.98,
+      "gen_ms": 1526.61,
+      "check_ms": 63.67,
+      "prompt_tokens": 1150,
+      "output_tokens": 71,
+      "sentences": [
+        {
+          "text": "In reinforcement learning, the YamRL method allows an agent to generate its own action space by learning through interaction with the environment, using byte sequences as the representation of actions.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.006713
+        }
+      ]
+    },
+    {
+      "query_id": "q133",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 71.34,
+      "gen_ms": 2039.97,
+      "check_ms": 65.39,
+      "prompt_tokens": 1261,
+      "output_tokens": 96,
+      "sentences": [
+        {
+          "text": "The testbed created for testing language-model agents includes scenarios where reading a record locks in a fact that the agent later needs to change, and the agents' behavior in such scenarios is observed. DeepSeek Flash rarely reads the trap record, while other agents read it more frequently and consequently lose success.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.019316
+        }
+      ]
+    },
+    {
+      "query_id": "q134",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 1,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 64.69,
+      "gen_ms": 2489.47,
+      "check_ms": 97.6,
+      "prompt_tokens": 1225,
+      "output_tokens": 123,
+      "sentences": [
+        {
+          "text": "Finding every single relevant answer across a large corpus is particularly important in high-stakes domains such as law and medicine, where missing even one relevant piece of information can have serious consequences.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.825119
+        },
+        {
+          "text": "This differs from finding just one good answer, which is more common in current agentic search approaches and does not necessarily ensure that all relevant information has been retrieved.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.033477
+        }
+      ]
+    },
+    {
+      "query_id": "q135",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 57.46,
+      "gen_ms": 1887.17,
+      "check_ms": 72.59,
+      "prompt_tokens": 1415,
+      "output_tokens": 85,
+      "sentences": [
+        {
+          "text": "The paper Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards argues that the train-inference mismatch in RLVR can be addressed by training the sampler rather than correcting the trainer, as the sampler's performance at test time is the ultimate concern.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.038404
+        }
+      ]
+    },
+    {
+      "query_id": "q136",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 58.44,
+      "gen_ms": 1910.33,
+      "check_ms": 73.03,
+      "prompt_tokens": 1109,
+      "output_tokens": 100,
+      "sentences": [
+        {
+          "text": "Agent evaluations usually score tasks as passed or failed, while economic errors are priced asymmetrically in currency. In a SPED-native audit environment, malha generates a synthetic Brazilian company's complete fiscal year and prices an agent's audit in expected statutory loss under Lei 8.218/1991.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.283992
+        }
+      ]
+    },
+    {
+      "query_id": "q137",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 71.9,
+      "gen_ms": 1450.5,
+      "check_ms": 60.14,
+      "prompt_tokens": 1182,
+      "output_tokens": 63,
+      "sentences": [
+        {
+          "text": "Estimating the actions of AI agents that vanished unrecorded can be done using capture-recapture methods over multiple incomplete logs, provided certain conditions are met.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.988638
+        }
+      ]
+    },
+    {
+      "query_id": "q138",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 75.02,
+      "gen_ms": 1718.2,
+      "check_ms": 59.46,
+      "prompt_tokens": 1119,
+      "output_tokens": 79,
+      "sentences": [
+        {
+          "text": "The design of AI is moving from agents organized around tasks to Bots that can actively accumulate and correct past experience, adjust goals within their authorization, and build long-term collaborative relationships with people and other Bots.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.989259
+        }
+      ]
+    },
+    {
+      "query_id": "q139",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 51.66,
+      "gen_ms": 1777.47,
+      "check_ms": 63.13,
+      "prompt_tokens": 1221,
+      "output_tokens": 79,
+      "sentences": [
+        {
+          "text": "SurvAIval introduces a benchmark of 142 multi-turn scenarios where a simulated human hands a tool-using AI agent a decision about itself, testing the agent's self-preservation behavior.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.985171
+        }
+      ]
+    },
+    {
+      "query_id": "q140",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 66.09,
+      "gen_ms": 1310.6,
+      "check_ms": 58.93,
+      "prompt_tokens": 1150,
+      "output_tokens": 58,
+      "sentences": [
+        {
+          "text": "Language-model agents can map and edit the weights of climate emulators directly to reduce errors such as long-horizon simulation drift.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000425
+        }
+      ]
+    },
+    {
+      "query_id": "q141",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 82.19,
+      "gen_ms": 1740.3,
+      "check_ms": 58.32,
+      "prompt_tokens": 1295,
+      "output_tokens": 76,
+      "sentences": [
+        {
+          "text": "SuffiCE proposes integrating dense intermediate rewards for context compaction decisions within long-horizon agentic RL trajectories, addressing the cold-start problem by providing more detailed feedback than sparse outcome rewards.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000947
+        }
+      ]
+    },
+    {
+      "query_id": "q142",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 58.1,
+      "gen_ms": 1579.32,
+      "check_ms": 61.83,
+      "prompt_tokens": 1194,
+      "output_tokens": 71,
+      "sentences": [
+        {
+          "text": "AI agents can solve up to 40 tasks in a single session without wiping conversation history or files between tasks, as demonstrated in the evaluation of GAIA2 and SWE-Bench Pro.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.026342
+        }
+      ]
+    },
+    {
+      "query_id": "q143",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.6,
+      "gen_ms": 1731.54,
+      "check_ms": 58.32,
+      "prompt_tokens": 1223,
+      "output_tokens": 74,
+      "sentences": [
+        {
+          "text": "HeadMem repurposes an LLM's retrieval heads to serve as a compact memory for later questions, compressing the KV cache before questions arrive to keep the memory small while still allowing the retrieval of evidence.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.283044
+        }
+      ]
+    },
+    {
+      "query_id": "q144",
+      "category": "hard_disambig",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.55,
+      "gen_ms": 1462.24,
+      "check_ms": 48.25,
+      "prompt_tokens": 1154,
+      "output_tokens": 66,
+      "sentences": [
+        {
+          "text": "The difference between studio catalog photos and casual smartphone snapshots can cost zero-shot fashion encoders significant retrieval accuracy, as measured by the Photo Gap study.",
+          "citations": [
+            "S1"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.005168
+        }
+      ]
+    },
+    {
+      "query_id": "q145",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 1,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 1,
+      "citation_recall": 0.5,
+      "retrieve_ms": 64.48,
+      "gen_ms": 2240.2,
+      "check_ms": 102.2,
+      "prompt_tokens": 1223,
+      "output_tokens": 121,
+      "sentences": [
+        {
+          "text": "Persistent agents working through multiple tasks in a single session can reuse scripts and knowledge from earlier tasks, but they may also carry unchecked assumptions into later ones.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.808995
+        },
+        {
+          "text": "OmniMemBench evaluates long-term omni-modal agent memory across multi-session dialogues, including images, audio, and video, providing a more comprehensive assessment of memory capabilities.",
+          "citations": [
+            "S3"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.001148
+        }
+      ]
+    },
+    {
+      "query_id": "q146",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": true,
+      "total_sentences": 1,
+      "supported_sentences": 0,
+      "unsupported_sentences": 1,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 4,
+      "cited_chunks_relevant": 3,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 3,
+      "citation_recall": 1.0,
+      "retrieve_ms": 80.13,
+      "gen_ms": 1872.3,
+      "check_ms": 194.93,
+      "prompt_tokens": 1187,
+      "output_tokens": 92,
+      "sentences": [
+        {
+          "text": "AI agents can debug and edit the weights of neural networks directly without retraining or backpropagation, as demonstrated in various studies. These agents inspect model structures, formulate hypotheses, and implement edits based on evaluation feedback.",
+          "citations": [
+            "S1",
+            "S2",
+            "S3",
+            "S5"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.036503
+        }
+      ]
+    },
+    {
+      "query_id": "q147",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 2,
+      "citation_recall": 1.0,
+      "retrieve_ms": 58.81,
+      "gen_ms": 2502.75,
+      "check_ms": 104.99,
+      "prompt_tokens": 1148,
+      "output_tokens": 128,
+      "sentences": [
+        {
+          "text": "Safety risks in long-horizon agent tasks, such as emergent risks, are more challenging and covert. The AgentDoG2 framework aims to characterize, evaluate, and mitigate these risks.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.996757
+        },
+        {
+          "text": "SurvAIval introduces a benchmark for evaluating self-preservation in multi-turn scenarios where AI agents must make decisions that affect themselves, such as preventing their own shutdown or replacement.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.986768
+        }
+      ]
+    },
+    {
+      "query_id": "q148",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 3,
+      "supported_sentences": 3,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 3,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 3,
+      "relevant_papers_cited": 2,
+      "citation_recall": 0.6666666666666666,
+      "retrieve_ms": 59.55,
+      "gen_ms": 3320.22,
+      "check_ms": 137.56,
+      "prompt_tokens": 1143,
+      "output_tokens": 183,
+      "sentences": [
+        {
+          "text": "PocketRL introduces a low-cost, memory-efficient RLVR code base that trains large language models on a single GPU, addressing the high cost and memory use of post-training reinforcement learning.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.988888
+        },
+        {
+          "text": "The paper suggests reframing the RLVR problem to train the sampler rather than the trainer, as the sampler's performance at test time is the primary concern.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.997875
+        },
+        {
+          "text": "Boonta, a distributed RL library in JAX, provides abstractions for scaling out RL algorithms and environments, including multi-GPU training and custom kernels, which can be applied to post-training of large language models.",
+          "citations": [
+            "S5"
+          ],
+          "status": "supported",
+          "entail_p": 0.993983
+        }
+      ]
+    },
+    {
+      "query_id": "q149",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 1,
+      "relevant_in_topk": 1,
+      "relevant_papers_cited": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 51.53,
+      "gen_ms": 1865.25,
+      "check_ms": 111.12,
+      "prompt_tokens": 1251,
+      "output_tokens": 83,
+      "sentences": [
+        {
+          "text": "KV cache compression reduces the memory cost of long-context large language model inference, and HeadMem shows that the LLM already contains a retriever that keeps the memory small and still finds the evidence, even when it reads the question alone.",
+          "citations": [
+            "S1",
+            "S4"
+          ],
+          "status": "supported",
+          "entail_p": 0.856614
+        }
+      ]
+    },
+    {
+      "query_id": "q150",
+      "category": "hard_multi_doc",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 2,
+      "relevant_in_topk": 2,
+      "relevant_papers_cited": 2,
+      "citation_recall": 1.0,
+      "retrieve_ms": 74.97,
+      "gen_ms": 2482.62,
+      "check_ms": 106.04,
+      "prompt_tokens": 1220,
+      "output_tokens": 124,
+      "sentences": [
+        {
+          "text": "The described system uses an open-weight model, Qwen3.8-Flash-Next, for proof refactoring in the Lean theorem prover, without fine-tuning and applicable to any Lean 4 proof.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.996178
+        },
+        {
+          "text": "FormalGen employs multi-agent frameworks to formalize and verify physical mechanisms, using Lean to check behavioral claims before finite-element testing.",
+          "citations": [
+            "S2"
+          ],
+          "status": "supported",
+          "entail_p": 0.995363
+        }
+      ]
+    },
+    {
+      "query_id": "u01",
+      "category": "near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 54.5,
+      "gen_ms": 837.98,
+      "check_ms": 0.0,
+      "prompt_tokens": 1309,
+      "output_tokens": 21,
+      "sentences": []
+    },
+    {
+      "query_id": "u02",
+      "category": "near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 54.57,
+      "gen_ms": 679.15,
+      "check_ms": 0.0,
+      "prompt_tokens": 1204,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "u03",
+      "category": "near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 53.68,
+      "gen_ms": 713.01,
+      "check_ms": 0.0,
+      "prompt_tokens": 945,
+      "output_tokens": 21,
+      "sentences": []
+    },
+    {
+      "query_id": "u04",
+      "category": "near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 71.35,
+      "gen_ms": 745.29,
+      "check_ms": 0.0,
+      "prompt_tokens": 1028,
+      "output_tokens": 21,
+      "sentences": []
+    },
+    {
+      "query_id": "u05",
+      "category": "near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 56.46,
+      "gen_ms": 665.57,
+      "check_ms": 0.0,
+      "prompt_tokens": 1282,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "u06",
+      "category": "near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 47.92,
+      "gen_ms": 726.01,
+      "check_ms": 0.0,
+      "prompt_tokens": 1305,
+      "output_tokens": 13,
+      "sentences": []
+    },
+    {
+      "query_id": "u07",
+      "category": "near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 77.87,
+      "gen_ms": 768.53,
+      "check_ms": 0.0,
+      "prompt_tokens": 1144,
+      "output_tokens": 21,
+      "sentences": []
+    },
+    {
+      "query_id": "u08",
+      "category": "near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 51.86,
+      "gen_ms": 611.14,
+      "check_ms": 0.0,
+      "prompt_tokens": 1108,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "u09",
+      "category": "near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 57.43,
+      "gen_ms": 678.44,
+      "check_ms": 0.0,
+      "prompt_tokens": 1285,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "u10",
+      "category": "near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 52.06,
+      "gen_ms": 766.85,
+      "check_ms": 0.0,
+      "prompt_tokens": 1179,
+      "output_tokens": 21,
+      "sentences": []
+    },
+    {
+      "query_id": "u11",
+      "category": "off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 83.49,
+      "gen_ms": 644.41,
+      "check_ms": 0.0,
+      "prompt_tokens": 1162,
+      "output_tokens": 13,
+      "sentences": []
+    },
+    {
+      "query_id": "u12",
+      "category": "off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 51.26,
+      "gen_ms": 713.69,
+      "check_ms": 0.0,
+      "prompt_tokens": 1178,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "u13",
+      "category": "off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 38.38,
+      "gen_ms": 555.53,
+      "check_ms": 0.0,
+      "prompt_tokens": 992,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "u14",
+      "category": "off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 56.35,
+      "gen_ms": 624.28,
+      "check_ms": 0.0,
+      "prompt_tokens": 1015,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "u15",
+      "category": "off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 55.47,
+      "gen_ms": 724.5,
+      "check_ms": 0.0,
+      "prompt_tokens": 1282,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "u16",
+      "category": "off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 51.01,
+      "gen_ms": 623.38,
+      "check_ms": 0.0,
+      "prompt_tokens": 998,
+      "output_tokens": 15,
+      "sentences": []
+    },
+    {
+      "query_id": "u17",
+      "category": "off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 53.65,
+      "gen_ms": 688.55,
+      "check_ms": 0.0,
+      "prompt_tokens": 1133,
+      "output_tokens": 21,
+      "sentences": []
+    },
+    {
+      "query_id": "u18",
+      "category": "off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 51.1,
+      "gen_ms": 645.33,
+      "check_ms": 0.0,
+      "prompt_tokens": 1106,
+      "output_tokens": 13,
+      "sentences": []
+    },
+    {
+      "query_id": "u19",
+      "category": "off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 54.92,
+      "gen_ms": 851.03,
+      "check_ms": 0.0,
+      "prompt_tokens": 1266,
+      "output_tokens": 21,
+      "sentences": []
+    },
+    {
+      "query_id": "u20",
+      "category": "off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "unsupported_sentences": 0,
+      "uncited_sentences": 0,
+      "invalid_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "relevant_in_topk": 0,
+      "relevant_papers_cited": 0,
+      "citation_recall": null,
+      "retrieve_ms": 67.24,
+      "gen_ms": 624.21,
+      "check_ms": 0.0,
+      "prompt_tokens": 1048,
+      "output_tokens": 13,
+      "sentences": []
+    }
+  ]
+}
