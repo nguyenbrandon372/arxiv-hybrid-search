@@ -1,6 +1,16 @@
-# pgvector-app — arXiv CS ETL, Hybrid Search & Evaluation
+# pgvector-app — arXiv CS ETL, Hybrid Search & Grounded RAG
 
-End-to-end arXiv Computer Science ingestion pipeline, PostgreSQL hybrid search engine (`tsvector` + `pgvector` HNSW fused with Reciprocal Rank Fusion), FastAPI service, and IR evaluation harness.
+End-to-end arXiv Computer Science ingestion pipeline, PostgreSQL hybrid search engine (`tsvector` + `pgvector` HNSW fused with Reciprocal Rank Fusion), grounded local RAG service with sentence-level NLI citation verification, Streamlit comparison UI, and reproducible IR evaluation harness.
+
+## Results at a Glance
+
+| Metric | Measured Result | Scope / Evidence |
+| :--- | :--- | :--- |
+| **Hybrid Retrieval `nDCG@5`** | **0.9419** (150-query) · **1.0000** (10-query held-out) | 671 arXiv CS papers / 1,908 chunks (`rrf_k=20`, `1.0:1.5`, `ef_search=64`) |
+| **50k HNSW ANN Speedup** | **56.1×** at 0.998 5-NN@5 (**52.0×** at 1.000) | Isolated 50k × 384-d synthetic upper-bound DB exec (`0.34 ms` vs `18.83 ms` Seq Scan) |
+| **RAG Faithfulness / Support Rate** | **87.6% audited** (`2.8%` hallucinations) · **70.6%** NLI (`90.9%` held-out) | 177 sentences audited ([nli_audit_83.jsonl](eval/nli_audit_83.jsonl)); windowed + multi-cite NLI @ `thr=0.30` |
+| **Unanswerable Abstention** | **100.0%** (`20/20` eval + `10/10` held-out) · **3.3%** false abstention | `qwen2.5:7b-instruct` across 15 CS near-misses + 15 off-topic queries |
+| **Stage p95 Latency** | **82 ms** retrieve · **2.65 s** generate · **275 ms** NLI check | Hybrid search (`k=6`), Ollama RTX 5060 GPU, DeBERTa-v3-small CPU (`n=170`) |
 
 ## Architecture
 
@@ -16,6 +26,17 @@ flowchart LR
     F --> I["Streamlit UI (app/streamlit_app.py)"]
     F --> J["Eval & Sweep (Recall@K, MRR, nDCG, RAG + NLI)"]
 ```
+
+## Engineering Decisions & Negative Results
+
+Every architectural choice was gated by an offline measurement before shipping:
+
+- **Cross-encoder reranker (`ms-marco-MiniLM-L-6-v2`) — No-Ship:** Oracle ceiling analysis showed only `+0.0368` (`@10`) / `+0.0514` (`@20`) headroom on 150 queries. Paired 10,000-sample bootstrap tests showed pure reranking wasn't statistically significant (`CI [-0.0114, +0.0349]`), and the best 50/50 blend added **+106 ms p95 (+131%)** for only `+0.0039` on the target multi-doc subset.
+- **ONNX int8 optimization — Ruled Out:** Paired `top-20 − top-10` rerank delta was **`-0.0001`** (`CI [-0.0076, +0.0062]`), proving wider candidate pools added zero quality gain.
+- **`qwen2.5:3b-instruct` — Rejected:** Under Ollama JSON-schema constrained decoding, 3B emitted degenerate `abstained=false, sentences=[]` payloads on 3/3 probe queries; `qwen2.5:7b-instruct` followed the schema cleanly at ~47 tok/s in 8 GB VRAM.
+- **RRF weights (`rrf_k=20`, `vec=1.0`, `fts=1.5`) — Kept:** Grid sweep across 150 queries showed shifting to `2.0:1.0` lifted `hard_cross_domain` to `1.0000` at the cost of dropping exact `acronym` `nDCG@5` from `1.0000` → `0.9167`.
+- **Prepending the query to NLI hypotheses — Rejected:** On a 50/50 held-out real-sentence split, prepending the user query to hypotheses dropped held-out F1 from `0.686` → `0.554` and let 3/5 genuine hallucinations score `>0.90`; windowed + joined multi-citation premises lifted held-out F1 from `0.280` → **`0.686`** while catching 4/5 genuine hallucinations.
+- **`strict=false` default on `POST /answer` — Kept:** Auditing all 83 NLI-flagged sentences proved **73.5% (61/83)** were checker false negatives and only **2.8% (5/177)** were genuine hallucinations, so returning all sentences with inline `status` and `entail_p` (with `strict=true` opt-in) avoids discarding ~31% of valid answers.
 
 ## Key Features
 
@@ -40,15 +61,20 @@ flowchart LR
 
 ## Quickstart
 
-### Option A — Full Stack in Two Commands (Docker Compose)
-Requires **Docker Desktop** and **Git**:
+### Option A — One-Command Full-Stack Demo (Docker Compose)
+Requires **Docker Desktop** and **Git** (and optionally local [Ollama](https://ollama.com) with `ollama pull qwen2.5:7b-instruct` for the RAG Answer tab and `POST /answer`):
 
 ```powershell
 Copy-Item .env.example .env
 docker compose up -d --build
 ```
 
-This starts PostgreSQL (`pgvector/pgvector:pg16`), automatically applies SQL migrations (`001_init.sql`, `002_fts_weighted_tsv.sql`), and launches the FastAPI service on **http://127.0.0.1:8000** (interactive Swagger docs at **http://127.0.0.1:8000/docs**).
+This single command starts:
+1. **PostgreSQL 16 + pgvector (`db`):** Applies SQL migrations (`001_init.sql`, `002_fts_weighted_tsv.sql`) with `shm_size: 512m`.
+2. **FastAPI service (`api`, http://127.0.0.1:8000/docs):** On an empty database, [scripts/seed_demo.py](scripts/seed_demo.py) automatically embeds and loads **25 showcase arXiv CS papers** from [data/demo_seed/papers.jsonl](data/demo_seed/papers.jsonl) (~2 s, offline, skipped automatically if the DB already has documents).
+3. **Streamlit comparison & RAG UI (`ui`, http://127.0.0.1:8501):** Launches both the 3-column Search Comparison tab (with Eval Mode) and the Grounded Answer (RAG) tab.
+
+Both containers default `OLLAMA_HOST=http://host.docker.internal:11434` (`host-gateway` mapped) so they connect directly to an Ollama server running on your host machine (`ollama serve`).
 
 ### Option B — Local Python Environment (ETL, CLI, Eval & Dev)
 Requires **Python 3.11+**:
@@ -243,33 +269,47 @@ python eval/run_eval.py --modes fts vector hybrid --ks 5 10
 python eval/sweep.py
 python eval/bench_scale.py --num-vectors 50000 --num-queries 100
 python eval/calibrate_nli.py
-python eval/run_rag_eval.py --model qwen2.5:7b-instruct --threshold 0.5 --k 6
+python eval/run_rag_eval.py --model qwen2.5:7b-instruct --threshold 0.30 --k 6
+python eval/run_heldout.py
 ```
 
 ---
 
 ## Grounded RAG & NLI Citation Verification Evaluation (`POST /answer`)
 
-### 1. Model Choice & NLI Threshold Calibration
-- **Generator (`qwen2.5:7b-instruct`, Q4_K_M, `num_ctx=4096`, `keep_alive="30m"`):** Runs in VRAM on an RTX 5060 Laptop GPU at **~47 tok/s** (max observed prompt `1,415 / 4,096` tokens, zero silent context truncation). `qwen2.5:3b-instruct` emitted degenerate empty sentence arrays under JSON-schema constrained decoding and was rejected.
-- **NLI Calibration ([eval/calibrate_nli.py](eval/calibrate_nli.py), [eval/nli_calibration.jsonl](eval/nli_calibration.jsonl), [nli_calibration_latest.json](eval/results/nli_calibration_latest.json)):** Scored `cross-encoder/nli-deberta-v3-small` on **32 hand-labeled `(chunk, sentence)` pairs** from 16 ingested arXiv papers (16 supported, 16 realistic unsupported/contradictory claims). Every threshold in **`[0.10, 0.60]`** achieved **`F1 = 0.9677` (`Precision = 1.0000`, `Recall = 0.9375`, `TP=15, FP=0, TN=16, FN=1`)**; all 16 negatives scored `p ≤ 0.0010` and 15/16 positives scored `0.6271–0.9986` (the sole FN was an unexpanded acronym: `LDCT` vs. `low-dose CT`). We selected **`thr = 0.50`** from the upper-middle of the optimal plateau.
+### 1. 83-Sentence Manual Audit & Checker Ablation (50/50 Real-Sentence Split)
+An initial whole-chunk NLI pass at `thr=0.50` reported `53.1%` support across 177 generated sentences (`94` supported, `83` flagged). Hand-auditing **all 83 flagged sentences** ([eval/nli_audit_83.jsonl](eval/nli_audit_83.jsonl)) answered whether the generator was hallucinating or the checker was overly strict:
+
+- **Checker false negatives (`supported`): `61 / 83` (73.5%)** — driven by MNLI premise dilution (even word-for-word verbatim sentences buried inside 6-sentence academic abstracts scored `p < 0.01`) and multi-source synthesis.
+- **Mild query-echo / question-to-assertion overstatements (`partial`): `17 / 83` (20.5%)**
+- **Genuine hallucinations / inversions / contradictions (`unsupported`): `5 / 83` (6.0%)** — e.g., expanding RUM as *"Read, Update, Mutation"* instead of *Memory*, inverting *"on the 103 leak-free units"* to *"excluding leak-free units"*, and claiming HeadMem compresses the KV cache.
+- **Audited generator faithfulness (`qwen2.5:7b-instruct`):** **`87.6%` (`155/177`) strictly supported**, **`2.8%` (`5/177`) genuine hallucinations**.
+
+We then evaluated checker improvements on a stratified **50/50 dev/test split of 108 real model sentences** (`86` supported, `22` partial/unsupported; synthetic 32-pair baseline also recorded in [nli_calibration_latest.json](eval/results/nli_calibration_latest.json)):
+
+| Checker Strategy | Dev-Calibrated `thr` | Held-Out TEST F1 | Held-Out Prec | Held-Out Rec | Held-Out TNR | Genuine Hallucinations Caught |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `baseline_chunk` (whole chunk) | 0.50 | 0.280 | 1.000 | 0.163 | 1.000 | 5 / 5 |
+| `joined_multicite` | 0.30 | 0.407 | 1.000 | 0.256 | 1.000 | 5 / 5 |
+| `window_plus_query` (query prefix) | 0.95 | 0.554 | 0.818 | 0.419 | 0.636 | 4 / 5 (3 scored >0.90) |
+| **`window_top1 + full_chunk + joined_multicite` (shipped)** | **0.30** | **0.686** | **0.889** | **0.558** | **0.727** | **4 / 5** |
 
 ### 2. 170-Query Cached RAG Benchmark (`150` Answerable + `20` Unanswerable)
-Generations are cached in [eval/rag_generations.jsonl](eval/rag_generations.jsonl) (`150` queries from [eval/queries.jsonl](eval/queries.jsonl) + `20` unanswerable queries in [eval/unanswerable.jsonl](eval/unanswerable.jsonl): `10` corpus-verified CS `near_miss` + `10` `off_topic`) and verified offline by [eval/run_rag_eval.py](eval/run_rag_eval.py) ([rag_eval_latest.json](eval/rag_eval_latest.json)):
+Generations are cached in [eval/rag_generations.jsonl](eval/rag_generations.jsonl) (`qwen2.5:7b-instruct`, `num_ctx=4096`, `keep_alive="30m"`, max prompt `1,415` tokens; `150` queries from [eval/queries.jsonl](eval/queries.jsonl) + `20` unanswerable queries in [eval/unanswerable.jsonl](eval/unanswerable.jsonl)) and verified with the shipped windowed + multi-cite checker at `thr=0.30` ([rag_eval_latest.json](eval/rag_eval_latest.json)):
 
 | Query Type | n | Support Rate | Citation Prec | Citation Rec | Abstain (raw) | Abstain (strict) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `acronym` | 12 | 0.8462 | 1.0000 | 1.0000 | 0/12 (0.0%) | 1/12 (8.3%) |
-| `lexical` | 4 | 0.6000 | 1.0000 | 1.0000 | 0/4 (0.0%) | 1/4 (25.0%) |
-| `hybrid` | 3 | 0.6667 | 1.0000 | 1.0000 | 0/3 (0.0%) | 1/3 (33.3%) |
-| `semantic` | 12 | 0.5000 | 0.8000 | 1.0000 | 0/12 (0.0%) | 5/12 (41.7%) |
-| `hard_nl` | 55 | 0.4815 | 0.9630 | 0.9623 | 3/55 (5.5%) | 30/55 (54.5%) |
-| `hard_cross_domain` | 20 | 0.4737 | 1.0000 | 0.9500 | 1/20 (5.0%) | 11/20 (55.0%) |
-| `hard_disambig` | 14 | 0.3333 | 1.0000 | 1.0000 | 0/14 (0.0%) | 9/14 (64.3%) |
-| `multi_doc` | 9 | 0.6111 | 0.8571 | 0.7667 | 0/9 (0.0%) | 3/9 (33.3%) |
-| `hard_multi_doc` | 21 | 0.5556 | 0.8667 | 0.7460 | 1/21 (4.8%) | 9/21 (42.9%) |
-| **multi_doc_combined** | **30** | **0.5741** | **0.8636** | **0.7522** | **1/30 (3.3%)** | **12/30 (40.0%)** |
-| **all_answerable** | **150** | **0.5311** | **0.9263** | **0.9295** | **5/150 (3.3%)** | **70/150 (46.7%)** |
+| `acronym` | 12 | 0.9231 | 1.0000 | 1.0000 | 0/12 (0.0%) | 1/12 (8.3%) |
+| `lexical` | 4 | 1.0000 | 1.0000 | 1.0000 | 0/4 (0.0%) | 0/4 (0.0%) |
+| `hybrid` | 3 | 1.0000 | 1.0000 | 1.0000 | 0/3 (0.0%) | 0/3 (0.0%) |
+| `semantic` | 12 | 0.6429 | 0.8000 | 1.0000 | 0/12 (0.0%) | 4/12 (33.3%) |
+| `hard_nl` | 55 | 0.6667 | 0.9630 | 0.9623 | 3/55 (5.5%) | 21/55 (38.2%) |
+| `hard_cross_domain` | 20 | 0.6316 | 1.0000 | 0.9500 | 1/20 (5.0%) | 8/20 (40.0%) |
+| `hard_disambig` | 14 | 0.4667 | 1.0000 | 1.0000 | 0/14 (0.0%) | 7/14 (50.0%) |
+| `multi_doc` | 9 | 0.7778 | 0.8571 | 0.7667 | 0/9 (0.0%) | 1/9 (11.1%) |
+| `hard_multi_doc` | 21 | 0.7500 | 0.8667 | 0.7460 | 1/21 (4.8%) | 5/21 (23.8%) |
+| **multi_doc_combined** | **30** | **0.7593** | **0.8636** | **0.7522** | **1/30 (3.3%)** | **6/30 (20.0%)** |
+| **all_answerable** | **150** | **0.7062** | **0.9263** | **0.9295** | **5/150 (3.3%)** | **47/150 (31.3%)** |
 | `near_miss` | 10 | — | — | — | **10/10 (100.0%)** | **10/10 (100.0%)** |
 | `off_topic` | 10 | — | — | — | **10/10 (100.0%)** | **10/10 (100.0%)** |
 | **all_unanswerable** | **20** | — | — | — | **20/20 (100.0%)** | **20/20 (100.0%)** |
@@ -280,13 +320,20 @@ Generations are cached in [eval/rag_generations.jsonl](eval/rag_generations.json
 | :--- | ---: | ---: |
 | Retrieval (`hybrid`, `k=6`) | 58.42 | 82.19 |
 | Generation (`qwen2.5:7b-instruct`) | 1659.34 | 2646.41 |
-| NLI Check — all queries (`n=170`) | 60.81 | 134.31 |
-| NLI Check — non-abstained (`n=145`) | 63.13 | 135.92 |
+| NLI Check — all queries (`n=170`) | 97.46 | 262.24 |
+| NLI Check — non-abstained (`n=145`) | 101.81 | 274.58 |
 
-**Diagnostic Takeaways:**
-- **Zero schema violations:** Across all 177 generated sentences, **`0` were uncited** and **`0` cited invalid IDs**.
-- **Prompt & NLI hygiene impact (v1 → v2):** Ordering `sentences` before `abstained` in the JSON schema and framing topic queries with `Query:` reduced false abstentions on answerable queries from **68.0% (102/150) → 3.3% (5/150)** while preserving **100% (20/20)** unanswerable abstention (`10/10` near-miss + `10/10` off-topic). Stripping inline `[S1]`/`(S1)` tags before DeBERTa scoring prevented false `neutral` collapses (e.g., `q05` jumped from `p=0.0002` → `0.9901`).
-- **Why `strict=True` abstains on 46.7% of answerable queries:** `cross-encoder/nli-deberta-v3-small` is conservative on cross-chunk pronoun coreference (e.g. chunk `"This enables us..."` vs. sentence `"PocketRL enables..."`) and multi-clause syntheses. We therefore return all sentences with per-sentence `status` and `entail_p` by default (`strict=false`) and expose `strict=true` as an opt-in precision guard.
+### 3. Untouched 20-Query Held-Out Verification (`eval/heldout_20.jsonl`)
+To confirm results generalize beyond the queries used for prompt/threshold tuning, [eval/run_heldout.py](eval/run_heldout.py) evaluates **10 unseen corpus papers** (zero overlap with the 177 papers in `eval/queries.jsonl`) and **10 fresh unanswerable queries** (5 CS near-misses + 5 off-topic) with zero tuning ([heldout_20_latest.json](eval/results/heldout_20_latest.json)):
+
+| Held-Out Metric | Result |
+| :--- | :--- |
+| Hybrid Retrieval (`n=10` unseen papers) | `Recall@5 = 1.0000`, `nDCG@5 = 1.0000`, `p50 = 72.3 ms` |
+| RAG Support Rate (`thr=0.30`) | **0.9091** (`10/11` sentences supported) |
+| Citation Precision / Citation Recall | **0.9091** / **1.0000** |
+| False Abstention on Answerable (`raw` / `strict`) | **0/10 (0.0%)** / **0/10 (0.0%)** |
+| Correct Abstention on Unanswerable (`raw` / `strict`) | **10/10 (100.0%)** / **10/10 (100.0%)** |
+| Stage p50 Latency (`Retrieve` / `Generate` / `NLI Check`) | `66.3 ms` / `1206.2 ms` / `101.9 ms` |
 
 ---
 
@@ -306,13 +353,14 @@ GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs Ruff 
 
 ```text
 ├── .github/workflows/ci.yml   # GitHub Actions CI with pgvector:pg16 service
-├── Dockerfile                 # Lean CPU-PyTorch FastAPI container image
-├── docker-compose.yml         # Full local stack: pgvector:pg16 + FastAPI api
+├── Dockerfile                 # Lean CPU-PyTorch image powering FastAPI + Streamlit UI
+├── docker-compose.yml         # One-command stack: pgvector:pg16 + auto-seed + API + UI
+├── data/demo_seed/            # 25 offline showcase arXiv CS papers for fresh Compose boots
 ├── app/streamlit_app.py       # Side-by-side FTS/Vector/Hybrid + Grounded Answer (RAG) UI
 ├── docs/img/                  # Fixed-width Streamlit search & RAG demo screenshots
 ├── sql/                       # Ordered idempotent SQL migrations (001, 002)
 ├── src/app/                   # Core ETL, search, LLM/RAG+NLI, eval metrics & FastAPI app
-├── scripts/                   # CLI entrypoints (init_db, run_ingest, search_cli, run_api)
-├── eval/                      # Benchmark & unanswerable queries, NLI calibration, RAG cache
+├── scripts/                   # CLI entrypoints (init_db, seed_demo, run_ingest, search_cli, run_api)
+├── eval/                      # Benchmark, unanswerable, held-out, 83-sentence audit & RAG cache
 └── tests/                     # Unit, PostgreSQL/pgvector, FastAPI, RAG & Streamlit AppTest tests
 ```
