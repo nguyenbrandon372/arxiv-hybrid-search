@@ -17,11 +17,14 @@ RUN pip install --upgrade pip \
 
 COPY pyproject.toml README.md ./
 COPY src ./src
+COPY app ./app
 COPY sql ./sql
 COPY scripts ./scripts
+COPY eval/queries.jsonl ./eval/queries.jsonl
+COPY data/demo_seed ./data/demo_seed
 
-RUN pip install .
+RUN pip install ".[ui]"
 
-EXPOSE 8000
+EXPOSE 8000 8501
 
-CMD ["sh", "-c", "python scripts/init_db.py && uvicorn app.api:app --host 0.0.0.0 --port 8000"]
+CMD ["sh", "-c", "python scripts/seed_demo.py && uvicorn app.api:app --host 0.0.0.0 --port 8000"]
