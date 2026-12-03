@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -13,11 +14,20 @@ from app.search import HybridSearcher, SearchFilters, SearchResult
 CitationStatus = Literal["supported", "unsupported", "uncited", "invalid"]
 
 SYSTEM_PROMPT = (
-    "You answer questions or summarize topics about arXiv papers using ONLY the numbered sources "
-    "provided. Write 2 to 4 concise, factual sentences synthesizing all relevant sources. "
-    "Every sentence must cite at least one source ID that directly supports it. "
-    "If none of the sources contain relevant information to address the query, "
-    "return an empty sentences list and set abstained=true. Never use outside knowledge."
+    "You synthesize answers about arXiv papers using ONLY the numbered sources provided. "
+    "The user query may be a question or a research topic. "
+    "If one or more sources discuss the query, write 2 to 4 concise, factual sentences "
+    "(one sentence per element in the sentences array) summarizing what those sources state, "
+    "and list the supporting source ID(s) in each sentence's citations array. "
+    "Keep each sentence faithful to a single source's claims and NEVER write [S1] or (S1) "
+    "markers inside the text field. Set abstained=true with an empty sentences list ONLY when "
+    "none of the sources discuss the asked system, method, or topic. Never use outside knowledge."
+)
+
+_INLINE_CITE_RE = re.compile(
+    r"(?:,\s*(?:as\s+(?:described|stated|noted|reported)\s+in\s+)?)?"
+    r"(?:\[\s*S\d+(?:\s*,\s*S\d+)*\s*\]|\(\s*S\d+(?:\s*,\s*S\d+)*\s*\))",
+    flags=re.IGNORECASE,
 )
 
 
@@ -114,10 +124,10 @@ def build_rag_sources(results: Sequence[SearchResult]) -> list[RagSource]:
 
 
 def build_user_prompt(query: str, sources: Sequence[RagSource]) -> str:
-    """Format numbered arXiv source chunks and the user question for grounded QA."""
+    """Format numbered arXiv source chunks and the user query for grounded QA."""
     blocks = [f"[{src.id}] {src.title} (arXiv:{src.arxiv_id})\n{src.content}" for src in sources]
     joined = "\n\n".join(blocks)
-    return f"Sources:\n\n{joined}\n\nQuestion: {query.strip()}"
+    return f"Sources:\n\n{joined}\n\nQuery: {query.strip()}"
 
 
 class NLIChecker(Protocol):
@@ -203,6 +213,13 @@ class FakeNLI:
         return [float(self._scores.get((p, h), self._default)) for p, h in pair_list]
 
 
+def _strip_inline_citations(text: str) -> str:
+    """Strip inline [S1] / (S1) tags before NLI scoring so citation syntax doesn't skew scores."""
+    cleaned = _INLINE_CITE_RE.sub("", text)
+    cleaned = re.sub(r"\s+([.,;:])", r"\1", cleaned)
+    return re.sub(r"\s{2,}", " ", cleaned).strip()
+
+
 def check_citations(
     answer: dict[str, Any],
     sources: dict[str, str],
@@ -229,8 +246,9 @@ def check_citations(
             pre_status[idx] = "invalid"
         else:
             start = len(batched_pairs)
+            hyp = _strip_inline_citations(text) or text
             for c in cites:
-                batched_pairs.append((sources[c], text))
+                batched_pairs.append((sources[c], hyp))
             valid_spans[idx] = (start, len(batched_pairs))
 
     probs = nli.entail(batched_pairs) if batched_pairs else []

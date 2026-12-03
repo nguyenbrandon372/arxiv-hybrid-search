@@ -199,6 +199,7 @@ def _aggregate_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
     retrieve_times = [float(r["retrieve_ms"]) for r in rows]
     gen_times = [float(r["gen_ms"]) for r in rows]
     check_times = [float(r["check_ms"]) for r in rows]
+    checked_only_times = [float(r["check_ms"]) for r in rows if not r["raw_abstained"]]
 
     is_unanswerable_group = all(not r["answerable"] for r in rows)
     is_answerable_group = all(r["answerable"] for r in rows)
@@ -231,6 +232,13 @@ def _aggregate_group(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "gen_p95_ms": round(percentile(gen_times, 95), 2),
         "check_p50_ms": round(percentile(check_times, 50), 2),
         "check_p95_ms": round(percentile(check_times, 95), 2),
+        "check_non_abstained_n": len(checked_only_times),
+        "check_non_abstained_p50_ms": (
+            round(percentile(checked_only_times, 50), 2) if checked_only_times else 0.0
+        ),
+        "check_non_abstained_p95_ms": (
+            round(percentile(checked_only_times, 95), 2) if checked_only_times else 0.0
+        ),
     }
     if is_unanswerable_group:
         summary["abstention_accuracy_raw"] = round(abstained_raw / n, 4)
@@ -432,6 +440,9 @@ def render_markdown_table(report: dict[str, Any]) -> str:
     ret_p50, ret_p95 = all_q.get("retrieve_p50_ms", 0), all_q.get("retrieve_p95_ms", 0)
     gen_p50, gen_p95 = all_q.get("gen_p50_ms", 0), all_q.get("gen_p95_ms", 0)
     chk_p50, chk_p95 = all_q.get("check_p50_ms", 0), all_q.get("check_p95_ms", 0)
+    chk_na_n = all_q.get("check_non_abstained_n", 0)
+    chk_na_p50 = all_q.get("check_non_abstained_p50_ms", 0)
+    chk_na_p95 = all_q.get("check_non_abstained_p95_ms", 0)
     lines.extend(
         [
             "",
@@ -441,7 +452,8 @@ def render_markdown_table(report: dict[str, Any]) -> str:
             "| :--- | ---: | ---: |",
             f"| Retrieval (`hybrid`, `k={cfg['k']}`) | {ret_p50:.2f} | {ret_p95:.2f} |",
             f"| Generation (`{cfg['model']}`) | {gen_p50:.2f} | {gen_p95:.2f} |",
-            f"| NLI Verification (`{cfg['nli_model']}`) | {chk_p50:.2f} | {chk_p95:.2f} |",
+            f"| NLI Check — all (`n={all_q.get('n', 0)}`) | {chk_p50:.2f} | {chk_p95:.2f} |",
+            f"| NLI Check — non-abstained (`n={chk_na_n}`) | {chk_na_p50:.2f} | {chk_na_p95:.2f} |",
             "",
         ]
     )

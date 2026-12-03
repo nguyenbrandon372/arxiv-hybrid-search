@@ -64,7 +64,7 @@ def test_build_user_prompt_formats_numbered_sources() -> None:
     prompt = build_user_prompt("What does Paper One do?", sources)
     assert "[S1] Paper One (arXiv:2611.00001)\nChunk body one." in prompt
     assert "[S2] Paper Two (arXiv:2611.00002)\nChunk body two." in prompt
-    assert "Question: What does Paper One do?" in prompt
+    assert "Query: What does Paper One do?" in prompt
 
 
 def test_check_citations_classifies_all_four_statuses() -> None:
