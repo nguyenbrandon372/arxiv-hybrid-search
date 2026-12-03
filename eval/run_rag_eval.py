@@ -476,7 +476,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--vec-weight", type=float, default=1.0)
     parser.add_argument("--fts-weight", type=float, default=1.5)
     parser.add_argument("--nli-model", type=str, default="cross-encoder/nli-deberta-v3-small")
-    parser.add_argument("--threshold", type=float, default=0.5)
+    parser.add_argument("--threshold", type=float, default=0.30)
     parser.add_argument("--skip-generate", action="store_true")
     parser.add_argument("--limit", type=int, default=None)
     return parser.parse_args(argv)

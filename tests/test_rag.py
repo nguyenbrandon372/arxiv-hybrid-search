@@ -26,6 +26,7 @@ from app.rag import (
     answer_schema,
     build_user_prompt,
     check_citations,
+    select_evidence_window,
 )
 from app.transform import transform_paper
 
@@ -106,6 +107,42 @@ def test_check_citations_classifies_all_four_statuses() -> None:
     assert checked[2].entail_p == pytest.approx(0.11)
     assert checked[3].entail_p is None
     assert checked[4].entail_p is None
+
+
+def test_window_selection_and_joined_multicite_scoring() -> None:
+    long_chunk = (
+        "Background sentence about unrelated history. "
+        "Another introductory remark on database hardware. "
+        "VecDBLens identifies true performance drivers across indexing and execution. "
+        "Concluding note on open-source release."
+    )
+    win = select_evidence_window(
+        long_chunk,
+        "VecDBLens identifies performance drivers across indexing and execution.",
+    )
+    assert "VecDBLens identifies true performance drivers" in win
+    assert len(win) < len(long_chunk)
+
+    # Multi-citation sentence requires combining facts from S1 and S2 together.
+    sources = {
+        "S1": "REWEAVE rewires bottom-layer HNSW edges online.",
+        "S2": "The abc index accelerates exact learned sparse retrieval on CPUs.",
+    }
+    answer = {
+        "abstained": False,
+        "sentences": [
+            {
+                "text": (
+                    "REWEAVE rewires HNSW edges while abc accelerates learned sparse retrieval."
+                ),
+                "citations": ["S1", "S2"],
+            }
+        ],
+    }
+    nli = FakeNLI(lambda p, _h: 0.91 if ("REWEAVE" in p and "abc index" in p) else 0.05)
+    checked = check_citations(answer, sources, nli, thr=0.25)
+    assert checked[0].status == "supported"
+    assert checked[0].entail_p == pytest.approx(0.91)
 
 
 def test_ollama_llm_warns_when_prompt_approaches_num_ctx(

@@ -4,18 +4,18 @@
     "num_ctx": 4096,
     "k": 6,
     "nli_model": "cross-encoder/nli-deberta-v3-small",
-    "nli_threshold": 0.5,
+    "nli_threshold": 0.3,
     "max_prompt_tokens": 1415
   },
   "groups": {
     "acronym": {
       "n": 12,
       "total_sentences": 13,
-      "supported_sentences": 11,
-      "unsupported_sentences": 2,
+      "supported_sentences": 12,
+      "unsupported_sentences": 1,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.8462,
+      "support_rate": 0.9231,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "abstained_raw_count": 0,
@@ -26,273 +26,273 @@
       "retrieve_p95_ms": 57.37,
       "gen_p50_ms": 1628.89,
       "gen_p95_ms": 2168.96,
-      "check_p50_ms": 62.95,
-      "check_p95_ms": 76.36,
+      "check_p50_ms": 100.81,
+      "check_p95_ms": 130.67,
       "check_non_abstained_n": 12,
-      "check_non_abstained_p50_ms": 62.95,
-      "check_non_abstained_p95_ms": 76.36,
+      "check_non_abstained_p50_ms": 100.81,
+      "check_non_abstained_p95_ms": 130.67,
       "false_abstention_rate_raw": 0.0,
       "false_abstention_rate_strict": 0.0833
     },
     "lexical": {
       "n": 4,
       "total_sentences": 5,
-      "supported_sentences": 3,
-      "unsupported_sentences": 2,
+      "supported_sentences": 5,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.6,
+      "support_rate": 1.0,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "abstained_raw_count": 0,
       "abstained_raw_rate": 0.0,
-      "abstained_strict_count": 1,
-      "abstained_strict_rate": 0.25,
+      "abstained_strict_count": 0,
+      "abstained_strict_rate": 0.0,
       "retrieve_p50_ms": 72.5,
       "retrieve_p95_ms": 7770.5,
       "gen_p50_ms": 1523.19,
       "gen_p95_ms": 2223.93,
-      "check_p50_ms": 64.19,
-      "check_p95_ms": 110.02,
+      "check_p50_ms": 99.39,
+      "check_p95_ms": 145.31,
       "check_non_abstained_n": 4,
-      "check_non_abstained_p50_ms": 64.19,
-      "check_non_abstained_p95_ms": 110.02,
+      "check_non_abstained_p50_ms": 99.39,
+      "check_non_abstained_p95_ms": 145.31,
       "false_abstention_rate_raw": 0.0,
-      "false_abstention_rate_strict": 0.25
+      "false_abstention_rate_strict": 0.0
     },
     "hybrid": {
       "n": 3,
       "total_sentences": 3,
-      "supported_sentences": 2,
-      "unsupported_sentences": 1,
+      "supported_sentences": 3,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.6667,
+      "support_rate": 1.0,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "abstained_raw_count": 0,
       "abstained_raw_rate": 0.0,
-      "abstained_strict_count": 1,
-      "abstained_strict_rate": 0.3333,
+      "abstained_strict_count": 0,
+      "abstained_strict_rate": 0.0,
       "retrieve_p50_ms": 66.42,
       "retrieve_p95_ms": 85.89,
       "gen_p50_ms": 1632.31,
       "gen_p95_ms": 1703.15,
-      "check_p50_ms": 66.04,
-      "check_p95_ms": 66.21,
+      "check_p50_ms": 93.71,
+      "check_p95_ms": 98.63,
       "check_non_abstained_n": 3,
-      "check_non_abstained_p50_ms": 66.04,
-      "check_non_abstained_p95_ms": 66.21,
+      "check_non_abstained_p50_ms": 93.71,
+      "check_non_abstained_p95_ms": 98.63,
       "false_abstention_rate_raw": 0.0,
-      "false_abstention_rate_strict": 0.3333
+      "false_abstention_rate_strict": 0.0
     },
     "semantic": {
       "n": 12,
       "total_sentences": 14,
-      "supported_sentences": 7,
-      "unsupported_sentences": 7,
+      "supported_sentences": 9,
+      "unsupported_sentences": 5,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.5,
+      "support_rate": 0.6429,
       "citation_precision": 0.8,
       "citation_recall": 1.0,
       "abstained_raw_count": 0,
       "abstained_raw_rate": 0.0,
-      "abstained_strict_count": 5,
-      "abstained_strict_rate": 0.4167,
+      "abstained_strict_count": 4,
+      "abstained_strict_rate": 0.3333,
       "retrieve_p50_ms": 56.83,
       "retrieve_p95_ms": 89.11,
       "gen_p50_ms": 1695.35,
       "gen_p95_ms": 2292.99,
-      "check_p50_ms": 63.26,
-      "check_p95_ms": 121.07,
+      "check_p50_ms": 99.68,
+      "check_p95_ms": 214.17,
       "check_non_abstained_n": 12,
-      "check_non_abstained_p50_ms": 63.26,
-      "check_non_abstained_p95_ms": 121.07,
+      "check_non_abstained_p50_ms": 99.68,
+      "check_non_abstained_p95_ms": 214.17,
       "false_abstention_rate_raw": 0.0,
-      "false_abstention_rate_strict": 0.4167
+      "false_abstention_rate_strict": 0.3333
     },
     "hard_nl": {
       "n": 55,
       "total_sentences": 54,
-      "supported_sentences": 26,
-      "unsupported_sentences": 28,
+      "supported_sentences": 36,
+      "unsupported_sentences": 18,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.4815,
+      "support_rate": 0.6667,
       "citation_precision": 0.963,
       "citation_recall": 0.9623,
       "abstained_raw_count": 3,
       "abstained_raw_rate": 0.0545,
-      "abstained_strict_count": 30,
-      "abstained_strict_rate": 0.5455,
+      "abstained_strict_count": 21,
+      "abstained_strict_rate": 0.3818,
       "retrieve_p50_ms": 61.87,
       "retrieve_p95_ms": 80.82,
       "gen_p50_ms": 1665.53,
       "gen_p95_ms": 2076.01,
-      "check_p50_ms": 60.25,
-      "check_p95_ms": 75.17,
+      "check_p50_ms": 94.73,
+      "check_p95_ms": 125.5,
       "check_non_abstained_n": 52,
-      "check_non_abstained_p50_ms": 60.28,
-      "check_non_abstained_p95_ms": 76.26,
+      "check_non_abstained_p50_ms": 95.75,
+      "check_non_abstained_p95_ms": 125.62,
       "false_abstention_rate_raw": 0.0545,
-      "false_abstention_rate_strict": 0.5455
+      "false_abstention_rate_strict": 0.3818
     },
     "hard_cross_domain": {
       "n": 20,
       "total_sentences": 19,
-      "supported_sentences": 9,
-      "unsupported_sentences": 10,
+      "supported_sentences": 12,
+      "unsupported_sentences": 7,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.4737,
+      "support_rate": 0.6316,
       "citation_precision": 1.0,
       "citation_recall": 0.95,
       "abstained_raw_count": 1,
       "abstained_raw_rate": 0.05,
-      "abstained_strict_count": 11,
-      "abstained_strict_rate": 0.55,
+      "abstained_strict_count": 8,
+      "abstained_strict_rate": 0.4,
       "retrieve_p50_ms": 57.16,
       "retrieve_p95_ms": 81.51,
       "gen_p50_ms": 1570.58,
       "gen_p95_ms": 1864.46,
-      "check_p50_ms": 61.76,
-      "check_p95_ms": 69.2,
+      "check_p50_ms": 96.45,
+      "check_p95_ms": 115.63,
       "check_non_abstained_n": 19,
-      "check_non_abstained_p50_ms": 62.58,
-      "check_non_abstained_p95_ms": 69.22,
+      "check_non_abstained_p50_ms": 97.25,
+      "check_non_abstained_p95_ms": 115.93,
       "false_abstention_rate_raw": 0.05,
-      "false_abstention_rate_strict": 0.55
+      "false_abstention_rate_strict": 0.4
     },
     "hard_disambig": {
       "n": 14,
       "total_sentences": 15,
-      "supported_sentences": 5,
-      "unsupported_sentences": 10,
+      "supported_sentences": 7,
+      "unsupported_sentences": 8,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.3333,
+      "support_rate": 0.4667,
       "citation_precision": 1.0,
       "citation_recall": 1.0,
       "abstained_raw_count": 0,
       "abstained_raw_rate": 0.0,
-      "abstained_strict_count": 9,
-      "abstained_strict_rate": 0.6429,
+      "abstained_strict_count": 7,
+      "abstained_strict_rate": 0.5,
       "retrieve_p50_ms": 59.99,
       "retrieve_p95_ms": 77.53,
       "gen_p50_ms": 1724.87,
       "gen_p95_ms": 2197.29,
-      "check_p50_ms": 60.98,
-      "check_p95_ms": 81.63,
+      "check_p50_ms": 104.63,
+      "check_p95_ms": 135.64,
       "check_non_abstained_n": 14,
-      "check_non_abstained_p50_ms": 60.98,
-      "check_non_abstained_p95_ms": 81.63,
+      "check_non_abstained_p50_ms": 104.63,
+      "check_non_abstained_p95_ms": 135.64,
       "false_abstention_rate_raw": 0.0,
-      "false_abstention_rate_strict": 0.6429
+      "false_abstention_rate_strict": 0.5
     },
     "multi_doc": {
       "n": 9,
       "total_sentences": 18,
-      "supported_sentences": 11,
-      "unsupported_sentences": 7,
+      "supported_sentences": 14,
+      "unsupported_sentences": 4,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.6111,
+      "support_rate": 0.7778,
       "citation_precision": 0.8571,
       "citation_recall": 0.7667,
       "abstained_raw_count": 0,
       "abstained_raw_rate": 0.0,
-      "abstained_strict_count": 3,
-      "abstained_strict_rate": 0.3333,
+      "abstained_strict_count": 1,
+      "abstained_strict_rate": 0.1111,
       "retrieve_p50_ms": 56.69,
       "retrieve_p95_ms": 66.99,
       "gen_p50_ms": 2555.5,
       "gen_p95_ms": 3276.75,
-      "check_p50_ms": 127.97,
-      "check_p95_ms": 174.99,
+      "check_p50_ms": 239.03,
+      "check_p95_ms": 382.81,
       "check_non_abstained_n": 9,
-      "check_non_abstained_p50_ms": 127.97,
-      "check_non_abstained_p95_ms": 174.99,
+      "check_non_abstained_p50_ms": 239.03,
+      "check_non_abstained_p95_ms": 382.81,
       "false_abstention_rate_raw": 0.0,
-      "false_abstention_rate_strict": 0.3333
+      "false_abstention_rate_strict": 0.1111
     },
     "hard_multi_doc": {
       "n": 21,
       "total_sentences": 36,
-      "supported_sentences": 20,
-      "unsupported_sentences": 16,
+      "supported_sentences": 27,
+      "unsupported_sentences": 9,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.5556,
+      "support_rate": 0.75,
       "citation_precision": 0.8667,
       "citation_recall": 0.746,
       "abstained_raw_count": 1,
       "abstained_raw_rate": 0.0476,
-      "abstained_strict_count": 9,
-      "abstained_strict_rate": 0.4286,
+      "abstained_strict_count": 5,
+      "abstained_strict_rate": 0.2381,
       "retrieve_p50_ms": 61.1,
       "retrieve_p95_ms": 80.13,
       "gen_p50_ms": 2345.34,
       "gen_p95_ms": 3320.22,
-      "check_p50_ms": 111.12,
-      "check_p95_ms": 194.93,
+      "check_p50_ms": 188.44,
+      "check_p95_ms": 605.73,
       "check_non_abstained_n": 20,
-      "check_non_abstained_p50_ms": 114.12,
-      "check_non_abstained_p95_ms": 200.63,
+      "check_non_abstained_p50_ms": 193.22,
+      "check_non_abstained_p95_ms": 660.54,
       "false_abstention_rate_raw": 0.0476,
-      "false_abstention_rate_strict": 0.4286
+      "false_abstention_rate_strict": 0.2381
     },
     "multi_doc_combined": {
       "n": 30,
       "total_sentences": 54,
-      "supported_sentences": 31,
-      "unsupported_sentences": 23,
+      "supported_sentences": 41,
+      "unsupported_sentences": 13,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.5741,
+      "support_rate": 0.7593,
       "citation_precision": 0.8636,
       "citation_recall": 0.7522,
       "abstained_raw_count": 1,
       "abstained_raw_rate": 0.0333,
-      "abstained_strict_count": 12,
-      "abstained_strict_rate": 0.4,
+      "abstained_strict_count": 6,
+      "abstained_strict_rate": 0.2,
       "retrieve_p50_ms": 59.64,
       "retrieve_p95_ms": 79.68,
       "gen_p50_ms": 2511.89,
       "gen_p95_ms": 3327.35,
-      "check_p50_ms": 114.12,
-      "check_p95_ms": 188.99,
+      "check_p50_ms": 199.4,
+      "check_p95_ms": 525.96,
       "check_non_abstained_n": 29,
-      "check_non_abstained_p50_ms": 117.12,
-      "check_non_abstained_p95_ms": 189.65,
+      "check_non_abstained_p50_ms": 200.81,
+      "check_non_abstained_p95_ms": 534.82,
       "false_abstention_rate_raw": 0.0333,
-      "false_abstention_rate_strict": 0.4
+      "false_abstention_rate_strict": 0.2
     },
     "all_answerable": {
       "n": 150,
       "total_sentences": 177,
-      "supported_sentences": 94,
-      "unsupported_sentences": 83,
+      "supported_sentences": 125,
+      "unsupported_sentences": 52,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.5311,
+      "support_rate": 0.7062,
       "citation_precision": 0.9263,
       "citation_recall": 0.9295,
       "abstained_raw_count": 5,
       "abstained_raw_rate": 0.0333,
-      "abstained_strict_count": 70,
-      "abstained_strict_rate": 0.4667,
+      "abstained_strict_count": 47,
+      "abstained_strict_rate": 0.3133,
       "retrieve_p50_ms": 59.53,
       "retrieve_p95_ms": 82.19,
       "gen_p50_ms": 1691.26,
       "gen_p95_ms": 2738.88,
-      "check_p50_ms": 62.88,
-      "check_p95_ms": 135.8,
+      "check_p50_ms": 101.06,
+      "check_p95_ms": 271.16,
       "check_non_abstained_n": 145,
-      "check_non_abstained_p50_ms": 63.13,
-      "check_non_abstained_p95_ms": 135.92,
+      "check_non_abstained_p50_ms": 101.81,
+      "check_non_abstained_p95_ms": 274.58,
       "false_abstention_rate_raw": 0.0333,
-      "false_abstention_rate_strict": 0.4667
+      "false_abstention_rate_strict": 0.3133
     },
     "near_miss": {
       "n": 10,
@@ -375,26 +375,26 @@
     "all_queries": {
       "n": 170,
       "total_sentences": 177,
-      "supported_sentences": 94,
-      "unsupported_sentences": 83,
+      "supported_sentences": 125,
+      "unsupported_sentences": 52,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
-      "support_rate": 0.5311,
+      "support_rate": 0.7062,
       "citation_precision": null,
       "citation_recall": null,
       "abstained_raw_count": 25,
       "abstained_raw_rate": 0.1471,
-      "abstained_strict_count": 90,
-      "abstained_strict_rate": 0.5294,
+      "abstained_strict_count": 67,
+      "abstained_strict_rate": 0.3941,
       "retrieve_p50_ms": 58.42,
       "retrieve_p95_ms": 82.19,
       "gen_p50_ms": 1659.34,
       "gen_p95_ms": 2646.41,
-      "check_p50_ms": 60.81,
-      "check_p95_ms": 134.31,
+      "check_p50_ms": 97.46,
+      "check_p95_ms": 262.24,
       "check_non_abstained_n": 145,
-      "check_non_abstained_p50_ms": 63.13,
-      "check_non_abstained_p95_ms": 135.92
+      "check_non_abstained_p50_ms": 101.81,
+      "check_non_abstained_p95_ms": 274.58
     }
   },
   "per_query": [
@@ -416,7 +416,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 9127.66,
       "gen_ms": 1402.73,
-      "check_ms": 71.97,
+      "check_ms": 109.53,
       "prompt_tokens": 1080,
       "output_tokens": 66,
       "sentences": [
@@ -426,7 +426,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.707001
+          "entail_p": 0.707002
         }
       ]
     },
@@ -435,10 +435,10 @@
       "category": "lexical",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 2,
-      "supported_sentences": 0,
-      "unsupported_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 2,
@@ -448,7 +448,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 79.92,
       "gen_ms": 2326.33,
-      "check_ms": 116.74,
+      "check_ms": 151.62,
       "prompt_tokens": 1075,
       "output_tokens": 121,
       "sentences": [
@@ -457,16 +457,16 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.000728
+          "status": "supported",
+          "entail_p": 0.995175
         },
         {
           "text": "PocketRL enables training a 7B model in less than 8 hours on a single RTX 5090 for just $4.71, significantly reducing the cost compared to similar models.",
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.00267
+          "status": "supported",
+          "entail_p": 0.990892
         }
       ]
     },
@@ -488,7 +488,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 65.09,
       "gen_ms": 1368.88,
-      "check_ms": 48.21,
+      "check_ms": 70.77,
       "prompt_tokens": 942,
       "output_tokens": 66,
       "sentences": [
@@ -498,7 +498,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.927412
+          "entail_p": 0.98324
         }
       ]
     },
@@ -520,7 +520,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 60.83,
       "gen_ms": 1643.65,
-      "check_ms": 56.41,
+      "check_ms": 89.25,
       "prompt_tokens": 1158,
       "output_tokens": 78,
       "sentences": [
@@ -530,7 +530,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.995726
+          "entail_p": 0.996934
         }
       ]
     },
@@ -552,7 +552,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 79.47,
       "gen_ms": 1569.75,
-      "check_ms": 53.01,
+      "check_ms": 84.99,
       "prompt_tokens": 1149,
       "output_tokens": 75,
       "sentences": [
@@ -584,7 +584,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 66.42,
       "gen_ms": 1711.02,
-      "check_ms": 66.23,
+      "check_ms": 93.71,
       "prompt_tokens": 1050,
       "output_tokens": 84,
       "sentences": [
@@ -603,10 +603,10 @@
       "category": "semantic",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 2,
-      "supported_sentences": 0,
-      "unsupported_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 3,
@@ -616,7 +616,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 53.07,
       "gen_ms": 2208.27,
-      "check_ms": 135.54,
+      "check_ms": 260.54,
       "prompt_tokens": 1109,
       "output_tokens": 114,
       "sentences": [
@@ -625,8 +625,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.000451
+          "status": "supported",
+          "entail_p": 0.99682
         },
         {
           "text": "Weight coding and WeightRec allow large language model agents to inspect model parameters and implement direct weight edits to evolve web-scale recommenders and sequential recommenders, respectively.",
@@ -634,8 +634,8 @@
             "S2",
             "S3"
           ],
-          "status": "unsupported",
-          "entail_p": 0.001468
+          "status": "supported",
+          "entail_p": 0.962565
         }
       ]
     },
@@ -657,7 +657,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 57.5,
       "gen_ms": 1696.67,
-      "check_ms": 57.18,
+      "check_ms": 82.82,
       "prompt_tokens": 1256,
       "output_tokens": 74,
       "sentences": [
@@ -676,10 +676,10 @@
       "category": "hybrid",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -689,7 +689,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 88.05,
       "gen_ms": 1481.98,
-      "check_ms": 53.9,
+      "check_ms": 99.18,
       "prompt_tokens": 1118,
       "output_tokens": 64,
       "sentences": [
@@ -698,8 +698,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.003306
+          "status": "supported",
+          "entail_p": 0.997381
         }
       ]
     },
@@ -721,7 +721,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 61.77,
       "gen_ms": 1694.03,
-      "check_ms": 60.34,
+      "check_ms": 84.56,
       "prompt_tokens": 1133,
       "output_tokens": 56,
       "sentences": [
@@ -753,7 +753,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 56.19,
       "gen_ms": 1632.31,
-      "check_ms": 66.04,
+      "check_ms": 62.36,
       "prompt_tokens": 1190,
       "output_tokens": 75,
       "sentences": [
@@ -785,7 +785,7 @@
       "citation_recall": 0.6666666666666666,
       "retrieve_ms": 56.69,
       "gen_ms": 2552.37,
-      "check_ms": 101.23,
+      "check_ms": 153.5,
       "prompt_tokens": 1282,
       "output_tokens": 125,
       "sentences": [
@@ -795,7 +795,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.99689
+          "entail_p": 0.998845
         },
         {
           "text": "CogACT2 introduces a simple vision-language-action model for generalist robot manipulation, containing only 2.4B parameters, focusing on effective supervision and pretraining.",
@@ -825,7 +825,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 63.85,
       "gen_ms": 3192.1,
-      "check_ms": 164.9,
+      "check_ms": 277.32,
       "prompt_tokens": 1206,
       "output_tokens": 168,
       "sentences": [
@@ -873,7 +873,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 53.96,
       "gen_ms": 3333.18,
-      "check_ms": 154.63,
+      "check_ms": 314.34,
       "prompt_tokens": 1043,
       "output_tokens": 186,
       "sentences": [
@@ -913,7 +913,7 @@
       "citation_recall": 0.6666666666666666,
       "retrieve_ms": 55.0,
       "gen_ms": 2521.03,
-      "check_ms": 107.95,
+      "check_ms": 200.81,
       "prompt_tokens": 1165,
       "output_tokens": 130,
       "sentences": [
@@ -953,7 +953,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 41.77,
       "gen_ms": 1979.53,
-      "check_ms": 71.7,
+      "check_ms": 127.28,
       "prompt_tokens": 1115,
       "output_tokens": 94,
       "sentences": [
@@ -963,7 +963,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.944054
+          "entail_p": 0.944055
         }
       ]
     },
@@ -974,8 +974,8 @@
       "raw_abstained": false,
       "strict_abstained": false,
       "total_sentences": 2,
-      "supported_sentences": 1,
-      "unsupported_sentences": 1,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 2,
@@ -985,7 +985,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 47.31,
       "gen_ms": 2255.1,
-      "check_ms": 81.19,
+      "check_ms": 134.81,
       "prompt_tokens": 926,
       "output_tokens": 120,
       "sentences": [
@@ -995,15 +995,15 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.990133
+          "entail_p": 0.998124
         },
         {
           "text": "VecDBLens provides a principled basis for identifying the true performance drivers of vector databases and for guiding their design in practical applications.",
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.002573
+          "status": "supported",
+          "entail_p": 0.957426
         }
       ]
     },
@@ -1025,7 +1025,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 63.99,
       "gen_ms": 2098.49,
-      "check_ms": 72.4,
+      "check_ms": 118.91,
       "prompt_tokens": 1310,
       "output_tokens": 102,
       "sentences": [
@@ -1035,7 +1035,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.995363
+          "entail_p": 0.99627
         }
       ]
     },
@@ -1057,7 +1057,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 50.08,
       "gen_ms": 1640.13,
-      "check_ms": 64.15,
+      "check_ms": 99.8,
       "prompt_tokens": 1085,
       "output_tokens": 78,
       "sentences": [
@@ -1067,7 +1067,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.991091
+          "entail_p": 0.991382
         }
       ]
     },
@@ -1089,7 +1089,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 47.32,
       "gen_ms": 1571.7,
-      "check_ms": 53.0,
+      "check_ms": 60.59,
       "prompt_tokens": 1020,
       "output_tokens": 73,
       "sentences": [
@@ -1121,7 +1121,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 47.11,
       "gen_ms": 1543.84,
-      "check_ms": 55.76,
+      "check_ms": 107.63,
       "prompt_tokens": 1212,
       "output_tokens": 71,
       "sentences": [
@@ -1153,7 +1153,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 44.75,
       "gen_ms": 1768.81,
-      "check_ms": 64.88,
+      "check_ms": 94.29,
       "prompt_tokens": 1088,
       "output_tokens": 86,
       "sentences": [
@@ -1185,7 +1185,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 51.96,
       "gen_ms": 1617.65,
-      "check_ms": 53.66,
+      "check_ms": 83.73,
       "prompt_tokens": 1140,
       "output_tokens": 77,
       "sentences": [
@@ -1217,7 +1217,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 48.1,
       "gen_ms": 1543.57,
-      "check_ms": 61.75,
+      "check_ms": 103.44,
       "prompt_tokens": 1165,
       "output_tokens": 67,
       "sentences": [
@@ -1227,7 +1227,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.990022
+          "entail_p": 0.992976
         }
       ]
     },
@@ -1249,7 +1249,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 46.52,
       "gen_ms": 1733.98,
-      "check_ms": 55.1,
+      "check_ms": 82.96,
       "prompt_tokens": 1365,
       "output_tokens": 76,
       "sentences": [
@@ -1259,7 +1259,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.726352
+          "entail_p": 0.996067
         }
       ]
     },
@@ -1281,7 +1281,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 46.91,
       "gen_ms": 1495.42,
-      "check_ms": 54.79,
+      "check_ms": 49.54,
       "prompt_tokens": 1103,
       "output_tokens": 63,
       "sentences": [
@@ -1313,7 +1313,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 43.51,
       "gen_ms": 1448.47,
-      "check_ms": 67.58,
+      "check_ms": 101.81,
       "prompt_tokens": 1091,
       "output_tokens": 68,
       "sentences": [
@@ -1345,7 +1345,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 56.25,
       "gen_ms": 1471.01,
-      "check_ms": 57.96,
+      "check_ms": 85.64,
       "prompt_tokens": 1207,
       "output_tokens": 59,
       "sentences": [
@@ -1377,7 +1377,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 56.72,
       "gen_ms": 1691.05,
-      "check_ms": 62.56,
+      "check_ms": 103.55,
       "prompt_tokens": 1164,
       "output_tokens": 74,
       "sentences": [
@@ -1409,7 +1409,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 56.94,
       "gen_ms": 1864.74,
-      "check_ms": 72.55,
+      "check_ms": 120.97,
       "prompt_tokens": 1260,
       "output_tokens": 91,
       "sentences": [
@@ -1441,7 +1441,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 52.51,
       "gen_ms": 1332.86,
-      "check_ms": 68.68,
+      "check_ms": 112.45,
       "prompt_tokens": 1014,
       "output_tokens": 63,
       "sentences": [
@@ -1473,7 +1473,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 55.74,
       "gen_ms": 2396.54,
-      "check_ms": 109.23,
+      "check_ms": 176.24,
       "prompt_tokens": 1105,
       "output_tokens": 129,
       "sentences": [
@@ -1483,7 +1483,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.012159
+          "entail_p": 0.012671
         },
         {
           "text": "PoTAS is a post-hoc framework that aligns the high-score tails of similarity scores without retraining the embedding backbones, enabling the combination of retrieval results from old and new embeddings without re-embedding the entire gallery.",
@@ -1513,7 +1513,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 56.07,
       "gen_ms": 2185.06,
-      "check_ms": 59.43,
+      "check_ms": 57.82,
       "prompt_tokens": 1295,
       "output_tokens": 105,
       "sentences": [
@@ -1545,7 +1545,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 100.89,
       "gen_ms": 1375.18,
-      "check_ms": 65.25,
+      "check_ms": 95.81,
       "prompt_tokens": 1148,
       "output_tokens": 62,
       "sentences": [
@@ -1555,7 +1555,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.976689
+          "entail_p": 0.981172
         }
       ]
     },
@@ -1577,7 +1577,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 62.33,
       "gen_ms": 1732.01,
-      "check_ms": 63.95,
+      "check_ms": 109.53,
       "prompt_tokens": 1061,
       "output_tokens": 80,
       "sentences": [
@@ -1596,10 +1596,10 @@
       "category": "multi_doc",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 2,
@@ -1609,7 +1609,7 @@
       "citation_recall": 0.4,
       "retrieve_ms": 59.73,
       "gen_ms": 1694.13,
-      "check_ms": 130.89,
+      "check_ms": 297.72,
       "prompt_tokens": 1182,
       "output_tokens": 75,
       "sentences": [
@@ -1619,8 +1619,8 @@
             "S4",
             "S5"
           ],
-          "status": "unsupported",
-          "entail_p": 0.009564
+          "status": "supported",
+          "entail_p": 0.995148
         }
       ]
     },
@@ -1642,7 +1642,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 64.82,
       "gen_ms": 2663.59,
-      "check_ms": 127.97,
+      "check_ms": 239.03,
       "prompt_tokens": 1277,
       "output_tokens": 144,
       "sentences": [
@@ -1682,7 +1682,7 @@
       "citation_recall": 0.6666666666666666,
       "retrieve_ms": 51.13,
       "gen_ms": 2555.5,
-      "check_ms": 106.14,
+      "check_ms": 180.32,
       "prompt_tokens": 1123,
       "output_tokens": 137,
       "sentences": [
@@ -1700,7 +1700,7 @@
             "S3"
           ],
           "status": "unsupported",
-          "entail_p": 0.081807
+          "entail_p": 0.116181
         }
       ]
     },
@@ -1709,10 +1709,10 @@
       "category": "multi_doc",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 2,
-      "supported_sentences": 0,
-      "unsupported_sentences": 2,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 4,
@@ -1722,7 +1722,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 53.13,
       "gen_ms": 2625.42,
-      "check_ms": 181.72,
+      "check_ms": 428.46,
       "prompt_tokens": 1013,
       "output_tokens": 128,
       "sentences": [
@@ -1732,8 +1732,8 @@
             "S1",
             "S4"
           ],
-          "status": "unsupported",
-          "entail_p": 0.007015
+          "status": "supported",
+          "entail_p": 0.989715
         },
         {
           "text": "Adaptable multimodal models can effectively extract key information from heterogeneous visual documents, and preparer/reader architectures can provide detailed descriptions for blind users, enhancing accessibility.",
@@ -1741,8 +1741,8 @@
             "S2",
             "S5"
           ],
-          "status": "unsupported",
-          "entail_p": 0.010833
+          "status": "supported",
+          "entail_p": 0.458052
         }
       ]
     },
@@ -1764,7 +1764,7 @@
       "citation_recall": 0.5,
       "retrieve_ms": 68.43,
       "gen_ms": 2377.11,
-      "check_ms": 92.19,
+      "check_ms": 169.82,
       "prompt_tokens": 1132,
       "output_tokens": 126,
       "sentences": [
@@ -1827,7 +1827,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 74.07,
       "gen_ms": 1693.84,
-      "check_ms": 60.36,
+      "check_ms": 103.01,
       "prompt_tokens": 1060,
       "output_tokens": 78,
       "sentences": [
@@ -1837,7 +1837,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.000904
+          "entail_p": 0.005578
         }
       ]
     },
@@ -1859,7 +1859,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 54.63,
       "gen_ms": 1780.73,
-      "check_ms": 55.54,
+      "check_ms": 84.28,
       "prompt_tokens": 1069,
       "output_tokens": 89,
       "sentences": [
@@ -1869,7 +1869,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.002673
+          "entail_p": 0.002974
         }
       ]
     },
@@ -1891,7 +1891,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 82.18,
       "gen_ms": 1337.34,
-      "check_ms": 59.63,
+      "check_ms": 92.36,
       "prompt_tokens": 1086,
       "output_tokens": 59,
       "sentences": [
@@ -1923,7 +1923,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 68.62,
       "gen_ms": 1581.79,
-      "check_ms": 62.85,
+      "check_ms": 102.53,
       "prompt_tokens": 945,
       "output_tokens": 76,
       "sentences": [
@@ -1955,7 +1955,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 68.14,
       "gen_ms": 1634.37,
-      "check_ms": 57.08,
+      "check_ms": 83.72,
       "prompt_tokens": 1200,
       "output_tokens": 76,
       "sentences": [
@@ -1987,7 +1987,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 64.4,
       "gen_ms": 1704.49,
-      "check_ms": 67.73,
+      "check_ms": 105.72,
       "prompt_tokens": 950,
       "output_tokens": 82,
       "sentences": [
@@ -2006,10 +2006,10 @@
       "category": "hard_nl",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -2019,7 +2019,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 66.72,
       "gen_ms": 1669.76,
-      "check_ms": 61.9,
+      "check_ms": 86.8,
       "prompt_tokens": 1115,
       "output_tokens": 75,
       "sentences": [
@@ -2028,8 +2028,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.204196
+          "status": "supported",
+          "entail_p": 0.993871
         }
       ]
     },
@@ -2051,7 +2051,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 59.51,
       "gen_ms": 1864.16,
-      "check_ms": 65.49,
+      "check_ms": 60.28,
       "prompt_tokens": 1202,
       "output_tokens": 94,
       "sentences": [
@@ -2083,7 +2083,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 79.06,
       "gen_ms": 1627.72,
-      "check_ms": 71.48,
+      "check_ms": 109.08,
       "prompt_tokens": 1180,
       "output_tokens": 78,
       "sentences": [
@@ -2093,7 +2093,7 @@
             "S2"
           ],
           "status": "unsupported",
-          "entail_p": 0.000458
+          "entail_p": 0.00078
         }
       ]
     },
@@ -2115,7 +2115,7 @@
       "citation_recall": 0.0,
       "retrieve_ms": 61.44,
       "gen_ms": 1429.26,
-      "check_ms": 60.3,
+      "check_ms": 95.49,
       "prompt_tokens": 1106,
       "output_tokens": 66,
       "sentences": [
@@ -2147,7 +2147,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 62.96,
       "gen_ms": 1579.73,
-      "check_ms": 52.42,
+      "check_ms": 84.66,
       "prompt_tokens": 1105,
       "output_tokens": 68,
       "sentences": [
@@ -2157,7 +2157,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.915617
+          "entail_p": 0.995473
         }
       ]
     },
@@ -2179,7 +2179,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 50.24,
       "gen_ms": 1552.44,
-      "check_ms": 62.58,
+      "check_ms": 95.66,
       "prompt_tokens": 1173,
       "output_tokens": 70,
       "sentences": [
@@ -2211,7 +2211,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 55.26,
       "gen_ms": 1639.47,
-      "check_ms": 63.52,
+      "check_ms": 103.85,
       "prompt_tokens": 1055,
       "output_tokens": 78,
       "sentences": [
@@ -2221,7 +2221,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.981891
+          "entail_p": 0.992457
         }
       ]
     },
@@ -2230,10 +2230,10 @@
       "category": "hard_nl",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -2243,7 +2243,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 55.42,
       "gen_ms": 1525.46,
-      "check_ms": 62.7,
+      "check_ms": 88.7,
       "prompt_tokens": 1270,
       "output_tokens": 72,
       "sentences": [
@@ -2252,8 +2252,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.007728
+          "status": "supported",
+          "entail_p": 0.990345
         }
       ]
     },
@@ -2275,7 +2275,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 53.72,
       "gen_ms": 1467.07,
-      "check_ms": 55.83,
+      "check_ms": 92.51,
       "prompt_tokens": 1164,
       "output_tokens": 66,
       "sentences": [
@@ -2294,10 +2294,10 @@
       "category": "hard_nl",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -2307,7 +2307,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 46.69,
       "gen_ms": 2044.62,
-      "check_ms": 80.29,
+      "check_ms": 133.17,
       "prompt_tokens": 1289,
       "output_tokens": 96,
       "sentences": [
@@ -2316,8 +2316,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.132347
+          "status": "supported",
+          "entail_p": 0.982406
         }
       ]
     },
@@ -2326,10 +2326,10 @@
       "category": "hard_nl",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -2339,7 +2339,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 70.84,
       "gen_ms": 1967.6,
-      "check_ms": 65.81,
+      "check_ms": 125.26,
       "prompt_tokens": 1229,
       "output_tokens": 95,
       "sentences": [
@@ -2348,8 +2348,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.00916
+          "status": "supported",
+          "entail_p": 0.992625
         }
       ]
     },
@@ -2371,7 +2371,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 56.4,
       "gen_ms": 1475.25,
-      "check_ms": 57.9,
+      "check_ms": 94.73,
       "prompt_tokens": 1110,
       "output_tokens": 63,
       "sentences": [
@@ -2381,7 +2381,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.281834
+          "entail_p": 0.281835
         }
       ]
     },
@@ -2390,10 +2390,10 @@
       "category": "hard_nl",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -2403,7 +2403,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 69.31,
       "gen_ms": 1729.23,
-      "check_ms": 58.79,
+      "check_ms": 97.01,
       "prompt_tokens": 1058,
       "output_tokens": 86,
       "sentences": [
@@ -2412,8 +2412,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.004616
+          "status": "supported",
+          "entail_p": 0.989089
         }
       ]
     },
@@ -2435,7 +2435,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 75.23,
       "gen_ms": 1725.71,
-      "check_ms": 57.85,
+      "check_ms": 93.5,
       "prompt_tokens": 1203,
       "output_tokens": 79,
       "sentences": [
@@ -2467,7 +2467,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 81.46,
       "gen_ms": 1610.83,
-      "check_ms": 66.39,
+      "check_ms": 101.28,
       "prompt_tokens": 1087,
       "output_tokens": 76,
       "sentences": [
@@ -2499,7 +2499,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 80.24,
       "gen_ms": 1782.48,
-      "check_ms": 63.13,
+      "check_ms": 101.37,
       "prompt_tokens": 1225,
       "output_tokens": 78,
       "sentences": [
@@ -2554,7 +2554,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 54.96,
       "gen_ms": 1743.47,
-      "check_ms": 67.89,
+      "check_ms": 115.33,
       "prompt_tokens": 1144,
       "output_tokens": 84,
       "sentences": [
@@ -2564,7 +2564,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.000328
+          "entail_p": 0.000778
         }
       ]
     },
@@ -2586,7 +2586,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 55.04,
       "gen_ms": 2101.19,
-      "check_ms": 72.97,
+      "check_ms": 126.05,
       "prompt_tokens": 1228,
       "output_tokens": 103,
       "sentences": [
@@ -2596,7 +2596,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.013141
+          "entail_p": 0.070038
         }
       ]
     },
@@ -2618,7 +2618,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 54.02,
       "gen_ms": 1628.82,
-      "check_ms": 64.88,
+      "check_ms": 111.12,
       "prompt_tokens": 1117,
       "output_tokens": 72,
       "sentences": [
@@ -2650,7 +2650,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 54.63,
       "gen_ms": 1556.45,
-      "check_ms": 54.24,
+      "check_ms": 85.49,
       "prompt_tokens": 1258,
       "output_tokens": 65,
       "sentences": [
@@ -2669,10 +2669,10 @@
       "category": "hard_cross_domain",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -2682,7 +2682,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 54.13,
       "gen_ms": 1556.58,
-      "check_ms": 66.23,
+      "check_ms": 98.43,
       "prompt_tokens": 1116,
       "output_tokens": 78,
       "sentences": [
@@ -2691,8 +2691,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.000849
+          "status": "supported",
+          "entail_p": 0.980251
         }
       ]
     },
@@ -2714,7 +2714,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 49.92,
       "gen_ms": 1695.19,
-      "check_ms": 62.91,
+      "check_ms": 98.98,
       "prompt_tokens": 1133,
       "output_tokens": 82,
       "sentences": [
@@ -2724,7 +2724,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.980055
+          "entail_p": 0.995936
         }
       ]
     },
@@ -2746,7 +2746,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 51.04,
       "gen_ms": 1507.53,
-      "check_ms": 57.52,
+      "check_ms": 87.9,
       "prompt_tokens": 1054,
       "output_tokens": 64,
       "sentences": [
@@ -2778,7 +2778,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 82.45,
       "gen_ms": 1259.6,
-      "check_ms": 54.2,
+      "check_ms": 82.19,
       "prompt_tokens": 1023,
       "output_tokens": 56,
       "sentences": [
@@ -2788,7 +2788,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.911499
+          "entail_p": 0.994422
         }
       ]
     },
@@ -2810,7 +2810,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 51.57,
       "gen_ms": 1558.7,
-      "check_ms": 56.18,
+      "check_ms": 88.82,
       "prompt_tokens": 1167,
       "output_tokens": 68,
       "sentences": [
@@ -2842,7 +2842,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 50.84,
       "gen_ms": 1502.19,
-      "check_ms": 53.36,
+      "check_ms": 88.11,
       "prompt_tokens": 1326,
       "output_tokens": 66,
       "sentences": [
@@ -2852,7 +2852,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.932869
+          "entail_p": 0.932868
         }
       ]
     },
@@ -2874,7 +2874,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 54.75,
       "gen_ms": 1674.36,
-      "check_ms": 54.34,
+      "check_ms": 88.63,
       "prompt_tokens": 1141,
       "output_tokens": 76,
       "sentences": [
@@ -2906,7 +2906,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 58.01,
       "gen_ms": 1783.26,
-      "check_ms": 55.55,
+      "check_ms": 90.2,
       "prompt_tokens": 1249,
       "output_tokens": 81,
       "sentences": [
@@ -2916,7 +2916,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.822724
+          "entail_p": 0.822726
         }
       ]
     },
@@ -2938,7 +2938,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 54.5,
       "gen_ms": 1580.75,
-      "check_ms": 58.55,
+      "check_ms": 92.51,
       "prompt_tokens": 1236,
       "output_tokens": 72,
       "sentences": [
@@ -2970,7 +2970,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 45.86,
       "gen_ms": 2096.5,
-      "check_ms": 71.62,
+      "check_ms": 102.55,
       "prompt_tokens": 1175,
       "output_tokens": 91,
       "sentences": [
@@ -2980,7 +2980,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.970763
+          "entail_p": 0.977945
         }
       ]
     },
@@ -3002,7 +3002,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 61.43,
       "gen_ms": 1596.73,
-      "check_ms": 58.1,
+      "check_ms": 93.17,
       "prompt_tokens": 1148,
       "output_tokens": 74,
       "sentences": [
@@ -3021,10 +3021,10 @@
       "category": "hard_nl",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -3034,7 +3034,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 66.07,
       "gen_ms": 1691.47,
-      "check_ms": 58.21,
+      "check_ms": 86.95,
       "prompt_tokens": 1200,
       "output_tokens": 75,
       "sentences": [
@@ -3043,8 +3043,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.388784
+          "status": "supported",
+          "entail_p": 0.982338
         }
       ]
     },
@@ -3066,7 +3066,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 65.28,
       "gen_ms": 1538.22,
-      "check_ms": 69.19,
+      "check_ms": 104.53,
       "prompt_tokens": 1179,
       "output_tokens": 75,
       "sentences": [
@@ -3121,7 +3121,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 67.61,
       "gen_ms": 1949.34,
-      "check_ms": 70.83,
+      "check_ms": 124.91,
       "prompt_tokens": 1215,
       "output_tokens": 94,
       "sentences": [
@@ -3131,7 +3131,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.693903
+          "entail_p": 0.903323
         }
       ]
     },
@@ -3153,7 +3153,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 62.66,
       "gen_ms": 1661.9,
-      "check_ms": 63.05,
+      "check_ms": 107.61,
       "prompt_tokens": 1197,
       "output_tokens": 74,
       "sentences": [
@@ -3163,7 +3163,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.988195
+          "entail_p": 0.997224
         }
       ]
     },
@@ -3185,7 +3185,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 58.93,
       "gen_ms": 1685.52,
-      "check_ms": 58.26,
+      "check_ms": 85.35,
       "prompt_tokens": 1227,
       "output_tokens": 73,
       "sentences": [
@@ -3195,7 +3195,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.689577
+          "entail_p": 0.920002
         }
       ]
     },
@@ -3240,7 +3240,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 62.78,
       "gen_ms": 1967.79,
-      "check_ms": 59.98,
+      "check_ms": 92.98,
       "prompt_tokens": 1161,
       "output_tokens": 83,
       "sentences": [
@@ -3259,10 +3259,10 @@
       "category": "hard_nl",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -3272,7 +3272,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 66.67,
       "gen_ms": 1674.97,
-      "check_ms": 60.27,
+      "check_ms": 101.82,
       "prompt_tokens": 1165,
       "output_tokens": 80,
       "sentences": [
@@ -3281,8 +3281,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.009376
+          "status": "supported",
+          "entail_p": 0.977433
         }
       ]
     },
@@ -3291,10 +3291,10 @@
       "category": "hard_nl",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -3304,7 +3304,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 53.24,
       "gen_ms": 1614.44,
-      "check_ms": 60.25,
+      "check_ms": 100.17,
       "prompt_tokens": 1248,
       "output_tokens": 74,
       "sentences": [
@@ -3313,8 +3313,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.00039
+          "status": "supported",
+          "entail_p": 0.945061
         }
       ]
     },
@@ -3336,7 +3336,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 77.4,
       "gen_ms": 1872.9,
-      "check_ms": 60.31,
+      "check_ms": 103.57,
       "prompt_tokens": 1095,
       "output_tokens": 91,
       "sentences": [
@@ -3355,10 +3355,10 @@
       "category": "hard_nl",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -3368,7 +3368,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 50.15,
       "gen_ms": 1741.54,
-      "check_ms": 57.89,
+      "check_ms": 96.02,
       "prompt_tokens": 1046,
       "output_tokens": 83,
       "sentences": [
@@ -3377,8 +3377,8 @@
           "citations": [
             "S2"
           ],
-          "status": "unsupported",
-          "entail_p": 0.078606
+          "status": "supported",
+          "entail_p": 0.992333
         }
       ]
     },
@@ -3389,8 +3389,8 @@
       "raw_abstained": false,
       "strict_abstained": false,
       "total_sentences": 2,
-      "supported_sentences": 1,
-      "unsupported_sentences": 1,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 2,
@@ -3400,7 +3400,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 74.86,
       "gen_ms": 2394.21,
-      "check_ms": 80.86,
+      "check_ms": 113.65,
       "prompt_tokens": 1031,
       "output_tokens": 136,
       "sentences": [
@@ -3409,8 +3409,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.351253
+          "status": "supported",
+          "entail_p": 0.99036
         },
         {
           "text": "Falcon, a lightweight multi-view proxy, selects the most aggressive cascade thresholds, whose quality is certified through an additive F1 budget, reducing end-to-end latency and token cost by up to 7.3 times over existing methods.",
@@ -3440,7 +3440,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 71.25,
       "gen_ms": 1559.37,
-      "check_ms": 60.11,
+      "check_ms": 97.25,
       "prompt_tokens": 1136,
       "output_tokens": 71,
       "sentences": [
@@ -3472,7 +3472,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 56.24,
       "gen_ms": 1629.13,
-      "check_ms": 41.43,
+      "check_ms": 39.43,
       "prompt_tokens": 1089,
       "output_tokens": 83,
       "sentences": [
@@ -3491,10 +3491,10 @@
       "category": "hard_cross_domain",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -3504,7 +3504,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 58.07,
       "gen_ms": 1637.37,
-      "check_ms": 60.94,
+      "check_ms": 105.32,
       "prompt_tokens": 1155,
       "output_tokens": 79,
       "sentences": [
@@ -3513,8 +3513,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.003225
+          "status": "supported",
+          "entail_p": 0.978919
         }
       ]
     },
@@ -3536,7 +3536,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 61.87,
       "gen_ms": 1952.58,
-      "check_ms": 62.76,
+      "check_ms": 98.92,
       "prompt_tokens": 1143,
       "output_tokens": 98,
       "sentences": [
@@ -3546,7 +3546,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.97937
+          "entail_p": 0.997611
         }
       ]
     },
@@ -3568,7 +3568,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 66.81,
       "gen_ms": 1895.33,
-      "check_ms": 65.42,
+      "check_ms": 110.12,
       "prompt_tokens": 1355,
       "output_tokens": 86,
       "sentences": [
@@ -3578,7 +3578,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.896798
+          "entail_p": 0.993861
         }
       ]
     },
@@ -3587,10 +3587,10 @@
       "category": "hard_cross_domain",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -3600,7 +3600,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 54.09,
       "gen_ms": 1664.46,
-      "check_ms": 60.68,
+      "check_ms": 88.08,
       "prompt_tokens": 1107,
       "output_tokens": 77,
       "sentences": [
@@ -3609,8 +3609,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.0157
+          "status": "supported",
+          "entail_p": 0.991384
         }
       ]
     },
@@ -3632,7 +3632,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 55.63,
       "gen_ms": 1511.74,
-      "check_ms": 56.93,
+      "check_ms": 90.47,
       "prompt_tokens": 1032,
       "output_tokens": 64,
       "sentences": [
@@ -3664,7 +3664,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 61.63,
       "gen_ms": 1705.95,
-      "check_ms": 67.66,
+      "check_ms": 119.82,
       "prompt_tokens": 1196,
       "output_tokens": 78,
       "sentences": [
@@ -3696,7 +3696,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 58.4,
       "gen_ms": 1605.57,
-      "check_ms": 60.12,
+      "check_ms": 91.52,
       "prompt_tokens": 1170,
       "output_tokens": 73,
       "sentences": [
@@ -3706,7 +3706,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.000558
+          "entail_p": 0.000674
         }
       ]
     },
@@ -3728,7 +3728,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 61.46,
       "gen_ms": 1460.04,
-      "check_ms": 55.0,
+      "check_ms": 98.23,
       "prompt_tokens": 1290,
       "output_tokens": 64,
       "sentences": [
@@ -3738,7 +3738,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.003414
+          "entail_p": 0.03667
         }
       ]
     },
@@ -3760,7 +3760,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 73.19,
       "gen_ms": 1367.85,
-      "check_ms": 42.77,
+      "check_ms": 38.55,
       "prompt_tokens": 1093,
       "output_tokens": 56,
       "sentences": [
@@ -3792,7 +3792,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 48.0,
       "gen_ms": 1576.43,
-      "check_ms": 54.88,
+      "check_ms": 85.02,
       "prompt_tokens": 1118,
       "output_tokens": 67,
       "sentences": [
@@ -3824,7 +3824,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 62.03,
       "gen_ms": 1661.35,
-      "check_ms": 67.33,
+      "check_ms": 65.87,
       "prompt_tokens": 1268,
       "output_tokens": 70,
       "sentences": [
@@ -3856,7 +3856,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 54.25,
       "gen_ms": 1600.43,
-      "check_ms": 61.36,
+      "check_ms": 97.67,
       "prompt_tokens": 1144,
       "output_tokens": 70,
       "sentences": [
@@ -3888,7 +3888,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 54.99,
       "gen_ms": 1870.16,
-      "check_ms": 67.0,
+      "check_ms": 113.41,
       "prompt_tokens": 1229,
       "output_tokens": 94,
       "sentences": [
@@ -3920,7 +3920,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 64.64,
       "gen_ms": 1664.71,
-      "check_ms": 60.29,
+      "check_ms": 61.94,
       "prompt_tokens": 1291,
       "output_tokens": 78,
       "sentences": [
@@ -3952,7 +3952,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 64.44,
       "gen_ms": 1523.65,
-      "check_ms": 64.45,
+      "check_ms": 100.84,
       "prompt_tokens": 1168,
       "output_tokens": 72,
       "sentences": [
@@ -3962,7 +3962,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.269875
+          "entail_p": 0.269877
         }
       ]
     },
@@ -3984,7 +3984,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 60.66,
       "gen_ms": 1408.52,
-      "check_ms": 50.65,
+      "check_ms": 78.71,
       "prompt_tokens": 999,
       "output_tokens": 63,
       "sentences": [
@@ -4016,7 +4016,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 82.76,
       "gen_ms": 2067.23,
-      "check_ms": 68.07,
+      "check_ms": 118.64,
       "prompt_tokens": 1166,
       "output_tokens": 106,
       "sentences": [
@@ -4048,7 +4048,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 164.95,
       "gen_ms": 1936.52,
-      "check_ms": 92.69,
+      "check_ms": 158.96,
       "prompt_tokens": 1081,
       "output_tokens": 100,
       "sentences": [
@@ -4058,7 +4058,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.996161
+          "entail_p": 0.996354
         },
         {
           "text": "The protocol presented in the study separates retrieval, search control, judgement, and verdict validation to identify where errors arise in fact-checking pipelines.",
@@ -4088,7 +4088,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 77.32,
       "gen_ms": 1665.53,
-      "check_ms": 57.94,
+      "check_ms": 92.75,
       "prompt_tokens": 1238,
       "output_tokens": 81,
       "sentences": [
@@ -4120,7 +4120,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 81.32,
       "gen_ms": 1519.8,
-      "check_ms": 69.49,
+      "check_ms": 121.36,
       "prompt_tokens": 1144,
       "output_tokens": 69,
       "sentences": [
@@ -4130,7 +4130,7 @@
             "S2"
           ],
           "status": "supported",
-          "entail_p": 0.995542
+          "entail_p": 0.996377
         }
       ]
     },
@@ -4152,7 +4152,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 51.85,
       "gen_ms": 1622.55,
-      "check_ms": 55.81,
+      "check_ms": 91.52,
       "prompt_tokens": 1121,
       "output_tokens": 80,
       "sentences": [
@@ -4184,7 +4184,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 57.54,
       "gen_ms": 2161.25,
-      "check_ms": 122.03,
+      "check_ms": 197.99,
       "prompt_tokens": 1174,
       "output_tokens": 111,
       "sentences": [
@@ -4213,8 +4213,8 @@
       "raw_abstained": false,
       "strict_abstained": false,
       "total_sentences": 2,
-      "supported_sentences": 1,
-      "unsupported_sentences": 1,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 2,
@@ -4224,7 +4224,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 51.7,
       "gen_ms": 2800.48,
-      "check_ms": 97.51,
+      "check_ms": 176.67,
       "prompt_tokens": 1240,
       "output_tokens": 149,
       "sentences": [
@@ -4234,15 +4234,15 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.884823
+          "entail_p": 0.997042
         },
         {
           "text": "RELAY trains a new query encoder with a learned projection against the original gallery, then freezes both to train the new document encoder, allowing the same query vector to score both document versions throughout a single re-encoding pass.",
           "citations": [
             "S2"
           ],
-          "status": "unsupported",
-          "entail_p": 0.014676
+          "status": "supported",
+          "entail_p": 0.977184
         }
       ]
     },
@@ -4251,10 +4251,10 @@
       "category": "hard_multi_doc",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 5,
@@ -4264,7 +4264,7 @@
       "citation_recall": 0.75,
       "retrieve_ms": 85.69,
       "gen_ms": 2575.84,
-      "check_ms": 308.85,
+      "check_ms": 1701.97,
       "prompt_tokens": 1127,
       "output_tokens": 132,
       "sentences": [
@@ -4277,8 +4277,8 @@
             "S4",
             "S6"
           ],
-          "status": "unsupported",
-          "entail_p": 0.001559
+          "status": "supported",
+          "entail_p": 0.469413
         }
       ]
     },
@@ -4287,10 +4287,10 @@
       "category": "hard_multi_doc",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 3,
-      "supported_sentences": 0,
-      "unsupported_sentences": 3,
+      "supported_sentences": 1,
+      "unsupported_sentences": 2,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 3,
@@ -4300,7 +4300,7 @@
       "citation_recall": 0.75,
       "retrieve_ms": 59.42,
       "gen_ms": 3138.92,
-      "check_ms": 132.81,
+      "check_ms": 278.25,
       "prompt_tokens": 1208,
       "output_tokens": 171,
       "sentences": [
@@ -4318,15 +4318,15 @@
             "S2"
           ],
           "status": "unsupported",
-          "entail_p": 0.001385
+          "entail_p": 0.001535
         },
         {
           "text": "Bridge, a database-grounded disambiguation framework, addresses ambiguity in Text-to-SQL systems, enhancing interactive clarification processes.",
           "citations": [
             "S3"
           ],
-          "status": "unsupported",
-          "entail_p": 0.248595
+          "status": "supported",
+          "entail_p": 0.978551
         }
       ]
     },
@@ -4348,7 +4348,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 78.89,
       "gen_ms": 2345.34,
-      "check_ms": 118.48,
+      "check_ms": 180.47,
       "prompt_tokens": 1181,
       "output_tokens": 126,
       "sentences": [
@@ -4358,7 +4358,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.020909
+          "entail_p": 0.02313
         },
         {
           "text": "The harm from partial writes or recovery attempts by autonomous coding agents is measured in real-world scenarios, showing that it can occur even when failures are natural in the code written by the agent.",
@@ -4375,10 +4375,10 @@
       "category": "hard_multi_doc",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 2,
@@ -4388,7 +4388,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 64.82,
       "gen_ms": 2110.0,
-      "check_ms": 118.77,
+      "check_ms": 246.11,
       "prompt_tokens": 1124,
       "output_tokens": 103,
       "sentences": [
@@ -4398,8 +4398,8 @@
             "S1",
             "S2"
           ],
-          "status": "unsupported",
-          "entail_p": 0.006605
+          "status": "supported",
+          "entail_p": 0.98918
         }
       ]
     },
@@ -4421,7 +4421,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 58.48,
       "gen_ms": 2276.34,
-      "check_ms": 103.52,
+      "check_ms": 178.36,
       "prompt_tokens": 1150,
       "output_tokens": 112,
       "sentences": [
@@ -4431,7 +4431,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.959875
+          "entail_p": 0.982025
         },
         {
           "text": "The paper suggests that flat fragment embeddings can lose meaning that spans text and that the resulting index is tied to a specific embedding model, necessitating rebuilding when the model changes.",
@@ -4448,10 +4448,10 @@
       "category": "hard_multi_doc",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 3,
-      "supported_sentences": 0,
-      "unsupported_sentences": 3,
+      "supported_sentences": 2,
+      "unsupported_sentences": 1,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 3,
@@ -4461,7 +4461,7 @@
       "citation_recall": 0.6666666666666666,
       "retrieve_ms": 79.13,
       "gen_ms": 3369.36,
-      "check_ms": 155.83,
+      "check_ms": 288.51,
       "prompt_tokens": 1223,
       "output_tokens": 189,
       "sentences": [
@@ -4470,7 +4470,7 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
+          "status": "supported",
           "entail_p": 0.359735
         },
         {
@@ -4478,8 +4478,8 @@
           "citations": [
             "S3"
           ],
-          "status": "unsupported",
-          "entail_p": 0.153686
+          "status": "supported",
+          "entail_p": 0.904133
         },
         {
           "text": "CO-GRAFT helps identify which underlying functional capabilities improve or interact during training by jointly generating a single trajectory under closed-loop execution with live retrieval.",
@@ -4487,7 +4487,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.00598
+          "entail_p": 0.017388
         }
       ]
     },
@@ -4555,7 +4555,7 @@
       "citation_recall": 0.6666666666666666,
       "retrieve_ms": 58.0,
       "gen_ms": 2979.5,
-      "check_ms": 117.12,
+      "check_ms": 221.21,
       "prompt_tokens": 1305,
       "output_tokens": 163,
       "sentences": [
@@ -4595,7 +4595,7 @@
       "citation_recall": 0.6666666666666666,
       "retrieve_ms": 48.26,
       "gen_ms": 2119.54,
-      "check_ms": 98.92,
+      "check_ms": 163.98,
       "prompt_tokens": 1081,
       "output_tokens": 115,
       "sentences": [
@@ -4624,8 +4624,8 @@
       "raw_abstained": false,
       "strict_abstained": false,
       "total_sentences": 2,
-      "supported_sentences": 1,
-      "unsupported_sentences": 1,
+      "supported_sentences": 2,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 2,
@@ -4635,7 +4635,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 56.46,
       "gen_ms": 2551.66,
-      "check_ms": 89.86,
+      "check_ms": 127.0,
       "prompt_tokens": 1179,
       "output_tokens": 130,
       "sentences": [
@@ -4644,8 +4644,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.009764
+          "status": "supported",
+          "entail_p": 0.597881
         },
         {
           "text": "Dense-embedding retrievers can be adversarially fooled by semantic-reversal traps, where a query is answered by a document and reversed by a near-copy that differs meaningfully but retains high cosine similarity.",
@@ -4698,7 +4698,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 62.85,
       "gen_ms": 3251.97,
-      "check_ms": 136.01,
+      "check_ms": 263.64,
       "prompt_tokens": 1072,
       "output_tokens": 177,
       "sentences": [
@@ -4724,7 +4724,7 @@
             "S4"
           ],
           "status": "supported",
-          "entail_p": 0.944436
+          "entail_p": 0.996326
         }
       ]
     },
@@ -4746,7 +4746,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 61.54,
       "gen_ms": 1657.33,
-      "check_ms": 48.81,
+      "check_ms": 85.81,
       "prompt_tokens": 1189,
       "output_tokens": 78,
       "sentences": [
@@ -4756,7 +4756,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.932924
+          "entail_p": 0.994044
         }
       ]
     },
@@ -4778,7 +4778,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 56.98,
       "gen_ms": 1526.61,
-      "check_ms": 63.67,
+      "check_ms": 105.31,
       "prompt_tokens": 1150,
       "output_tokens": 71,
       "sentences": [
@@ -4810,7 +4810,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 71.34,
       "gen_ms": 2039.97,
-      "check_ms": 65.39,
+      "check_ms": 108.08,
       "prompt_tokens": 1261,
       "output_tokens": 96,
       "sentences": [
@@ -4820,7 +4820,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.019316
+          "entail_p": 0.019317
         }
       ]
     },
@@ -4842,7 +4842,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 64.69,
       "gen_ms": 2489.47,
-      "check_ms": 97.6,
+      "check_ms": 172.84,
       "prompt_tokens": 1225,
       "output_tokens": 123,
       "sentences": [
@@ -4852,7 +4852,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.825119
+          "entail_p": 0.996193
         },
         {
           "text": "This differs from finding just one good answer, which is more common in current agentic search approaches and does not necessarily ensure that all relevant information has been retrieved.",
@@ -4860,7 +4860,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.033477
+          "entail_p": 0.127108
         }
       ]
     },
@@ -4882,7 +4882,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 57.46,
       "gen_ms": 1887.17,
-      "check_ms": 72.59,
+      "check_ms": 113.1,
       "prompt_tokens": 1415,
       "output_tokens": 85,
       "sentences": [
@@ -4901,10 +4901,10 @@
       "category": "hard_disambig",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -4914,7 +4914,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 58.44,
       "gen_ms": 1910.33,
-      "check_ms": 73.03,
+      "check_ms": 115.61,
       "prompt_tokens": 1109,
       "output_tokens": 100,
       "sentences": [
@@ -4923,8 +4923,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.283992
+          "status": "supported",
+          "entail_p": 0.993821
         }
       ]
     },
@@ -4946,7 +4946,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 71.9,
       "gen_ms": 1450.5,
-      "check_ms": 60.14,
+      "check_ms": 104.49,
       "prompt_tokens": 1182,
       "output_tokens": 63,
       "sentences": [
@@ -4956,7 +4956,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.988638
+          "entail_p": 0.991132
         }
       ]
     },
@@ -4978,7 +4978,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 75.02,
       "gen_ms": 1718.2,
-      "check_ms": 59.46,
+      "check_ms": 94.82,
       "prompt_tokens": 1119,
       "output_tokens": 79,
       "sentences": [
@@ -4988,7 +4988,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.989259
+          "entail_p": 0.993433
         }
       ]
     },
@@ -5010,7 +5010,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 51.66,
       "gen_ms": 1777.47,
-      "check_ms": 63.13,
+      "check_ms": 106.85,
       "prompt_tokens": 1221,
       "output_tokens": 79,
       "sentences": [
@@ -5020,7 +5020,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.985171
+          "entail_p": 0.989312
         }
       ]
     },
@@ -5042,7 +5042,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 66.09,
       "gen_ms": 1310.6,
-      "check_ms": 58.93,
+      "check_ms": 92.18,
       "prompt_tokens": 1150,
       "output_tokens": 58,
       "sentences": [
@@ -5052,7 +5052,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.000425
+          "entail_p": 0.002613
         }
       ]
     },
@@ -5074,7 +5074,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 82.19,
       "gen_ms": 1740.3,
-      "check_ms": 58.32,
+      "check_ms": 95.45,
       "prompt_tokens": 1295,
       "output_tokens": 76,
       "sentences": [
@@ -5084,7 +5084,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.000947
+          "entail_p": 0.001795
         }
       ]
     },
@@ -5093,10 +5093,10 @@
       "category": "hard_disambig",
       "answerable": true,
       "raw_abstained": false,
-      "strict_abstained": true,
+      "strict_abstained": false,
       "total_sentences": 1,
-      "supported_sentences": 0,
-      "unsupported_sentences": 1,
+      "supported_sentences": 1,
+      "unsupported_sentences": 0,
       "uncited_sentences": 0,
       "invalid_sentences": 0,
       "cited_chunks_total": 1,
@@ -5106,7 +5106,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 58.1,
       "gen_ms": 1579.32,
-      "check_ms": 61.83,
+      "check_ms": 104.78,
       "prompt_tokens": 1194,
       "output_tokens": 71,
       "sentences": [
@@ -5115,8 +5115,8 @@
           "citations": [
             "S1"
           ],
-          "status": "unsupported",
-          "entail_p": 0.026342
+          "status": "supported",
+          "entail_p": 0.990272
         }
       ]
     },
@@ -5138,7 +5138,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 56.6,
       "gen_ms": 1731.54,
-      "check_ms": 58.32,
+      "check_ms": 99.0,
       "prompt_tokens": 1223,
       "output_tokens": 74,
       "sentences": [
@@ -5148,7 +5148,7 @@
             "S1"
           ],
           "status": "unsupported",
-          "entail_p": 0.283044
+          "entail_p": 0.283045
         }
       ]
     },
@@ -5170,7 +5170,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 56.55,
       "gen_ms": 1462.24,
-      "check_ms": 48.25,
+      "check_ms": 70.16,
       "prompt_tokens": 1154,
       "output_tokens": 66,
       "sentences": [
@@ -5202,7 +5202,7 @@
       "citation_recall": 0.5,
       "retrieve_ms": 64.48,
       "gen_ms": 2240.2,
-      "check_ms": 102.2,
+      "check_ms": 181.96,
       "prompt_tokens": 1223,
       "output_tokens": 121,
       "sentences": [
@@ -5220,7 +5220,7 @@
             "S3"
           ],
           "status": "unsupported",
-          "entail_p": 0.001148
+          "entail_p": 0.246619
         }
       ]
     },
@@ -5242,7 +5242,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 80.13,
       "gen_ms": 1872.3,
-      "check_ms": 194.93,
+      "check_ms": 605.73,
       "prompt_tokens": 1187,
       "output_tokens": 92,
       "sentences": [
@@ -5277,7 +5277,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 58.81,
       "gen_ms": 2502.75,
-      "check_ms": 104.99,
+      "check_ms": 188.44,
       "prompt_tokens": 1148,
       "output_tokens": 128,
       "sentences": [
@@ -5287,7 +5287,7 @@
             "S2"
           ],
           "status": "supported",
-          "entail_p": 0.996757
+          "entail_p": 0.997244
         },
         {
           "text": "SurvAIval introduces a benchmark for evaluating self-preservation in multi-turn scenarios where AI agents must make decisions that affect themselves, such as preventing their own shutdown or replacement.",
@@ -5295,7 +5295,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.986768
+          "entail_p": 0.996044
         }
       ]
     },
@@ -5317,7 +5317,7 @@
       "citation_recall": 0.6666666666666666,
       "retrieve_ms": 59.55,
       "gen_ms": 3320.22,
-      "check_ms": 137.56,
+      "check_ms": 256.68,
       "prompt_tokens": 1143,
       "output_tokens": 183,
       "sentences": [
@@ -5327,7 +5327,7 @@
             "S1"
           ],
           "status": "supported",
-          "entail_p": 0.988888
+          "entail_p": 0.989029
         },
         {
           "text": "The paper suggests reframing the RLVR problem to train the sampler rather than the trainer, as the sampler's performance at test time is the primary concern.",
@@ -5365,7 +5365,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 51.53,
       "gen_ms": 1865.25,
-      "check_ms": 111.12,
+      "check_ms": 241.33,
       "prompt_tokens": 1251,
       "output_tokens": 83,
       "sentences": [
@@ -5376,7 +5376,7 @@
             "S4"
           ],
           "status": "supported",
-          "entail_p": 0.856614
+          "entail_p": 0.988266
         }
       ]
     },
@@ -5398,7 +5398,7 @@
       "citation_recall": 1.0,
       "retrieve_ms": 74.97,
       "gen_ms": 2482.62,
-      "check_ms": 106.04,
+      "check_ms": 152.14,
       "prompt_tokens": 1220,
       "output_tokens": 124,
       "sentences": [

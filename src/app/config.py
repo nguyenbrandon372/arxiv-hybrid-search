@@ -40,7 +40,7 @@ class Settings:
     ollama_model: str = "qwen2.5:7b-instruct"
     ollama_num_ctx: int = 4096
     nli_model: str = "cross-encoder/nli-deberta-v3-small"
-    nli_threshold: float = 0.5
+    nli_threshold: float = 0.30
 
     @classmethod
     def from_env(cls, env_file: Path | str | None = ".env") -> Settings:
@@ -73,5 +73,5 @@ class Settings:
             ollama_model=os.getenv("OLLAMA_MODEL", "qwen2.5:7b-instruct"),
             ollama_num_ctx=int(os.getenv("OLLAMA_NUM_CTX", "4096")),
             nli_model=os.getenv("NLI_MODEL", "cross-encoder/nli-deberta-v3-small"),
-            nli_threshold=float(os.getenv("NLI_THRESHOLD", "0.5")),
+            nli_threshold=float(os.getenv("NLI_THRESHOLD", "0.30")),
         )

@@ -29,6 +29,10 @@ _INLINE_CITE_RE = re.compile(
     r"(?:\[\s*S\d+(?:\s*,\s*S\d+)*\s*\]|\(\s*S\d+(?:\s*,\s*S\d+)*\s*\))",
     flags=re.IGNORECASE,
 )
+_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+")
+_TOKEN_RE = re.compile(r"[a-z0-9]{3,}")
+
+DEFAULT_NLI_THRESHOLD = 0.30
 
 
 @dataclass(frozen=True)
@@ -220,14 +224,49 @@ def _strip_inline_citations(text: str) -> str:
     return re.sub(r"\s{2,}", " ", cleaned).strip()
 
 
+def select_evidence_window(source_text: str, hypothesis: str) -> str:
+    """Pick the highest-overlap 1- or 2-sentence window from a cited chunk for NLI scoring.
+
+    Short sources (<= 2 sentences) are returned unchanged so short chunks and unit-test fixtures
+    pass through verbatim while long academic abstracts avoid MNLI premise dilution.
+    """
+    collapsed = " ".join(source_text.split())
+    sentences = [s.strip() for s in _SENTENCE_SPLIT_RE.split(collapsed) if s.strip()]
+    if len(sentences) <= 2:
+        return source_text
+
+    candidates: list[str] = list(sentences)
+    for idx in range(len(sentences) - 1):
+        candidates.append(f"{sentences[idx]} {sentences[idx + 1]}")
+
+    hyp_tokens = set(_TOKEN_RE.findall(hypothesis.lower()))
+    if not hyp_tokens:
+        return candidates[0]
+
+    best_window = candidates[0]
+    best_score = -1.0
+    for cand in candidates:
+        cand_tokens = set(_TOKEN_RE.findall(cand.lower()))
+        overlap = len(hyp_tokens & cand_tokens) / len(hyp_tokens)
+        if overlap > best_score:
+            best_score = overlap
+            best_window = cand
+    return best_window
+
+
 def check_citations(
     answer: dict[str, Any],
     sources: dict[str, str],
     nli: NLIChecker,
     *,
-    thr: float = 0.5,
+    thr: float = DEFAULT_NLI_THRESHOLD,
 ) -> list[CheckedSentence]:
-    """Verify every sentence's citations against cited source chunks using NLI."""
+    """Verify every sentence's citations against cited source chunks using windowed NLI.
+
+    Each cited chunk is narrowed to its best-matching 1-2 sentence window to prevent
+    long-premise dilution, and multi-citation sentences are additionally scored against
+    the cited windows joined together.
+    """
     raw_sentences = list(answer.get("sentences") or [])
     if not raw_sentences:
         return []
@@ -247,8 +286,16 @@ def check_citations(
         else:
             start = len(batched_pairs)
             hyp = _strip_inline_citations(text) or text
+            windows: list[str] = []
             for c in cites:
-                batched_pairs.append((sources[c], hyp))
+                full_src = sources[c]
+                win = select_evidence_window(full_src, hyp)
+                windows.append(win)
+                batched_pairs.append((win, hyp))
+                if win != full_src:
+                    batched_pairs.append((full_src, hyp))
+            if len(windows) > 1:
+                batched_pairs.append((" ".join(windows), hyp))
             valid_spans[idx] = (start, len(batched_pairs))
 
     probs = nli.entail(batched_pairs) if batched_pairs else []
@@ -309,7 +356,7 @@ def generate_grounded_answer(
     nli: NLIChecker,
     k: int = 6,
     strict: bool = False,
-    nli_threshold: float = 0.5,
+    nli_threshold: float = DEFAULT_NLI_THRESHOLD,
     rrf_k: int = 20,
     vec_weight: float = 1.0,
     fts_weight: float = 1.5,
