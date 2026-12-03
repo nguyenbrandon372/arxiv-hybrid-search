@@ -13,10 +13,11 @@ from app.search import HybridSearcher, SearchFilters, SearchResult
 CitationStatus = Literal["supported", "unsupported", "uncited", "invalid"]
 
 SYSTEM_PROMPT = (
-    "You answer questions about arXiv papers using ONLY the numbered sources provided. "
+    "You answer questions or summarize topics about arXiv papers using ONLY the numbered sources "
+    "provided. Write 2 to 4 concise, factual sentences synthesizing all relevant sources. "
     "Every sentence must cite at least one source ID that directly supports it. "
-    "If the sources do not contain the answer, set abstained=true and return no sentences. "
-    "Never use outside knowledge."
+    "If none of the sources contain relevant information to address the query, "
+    "return an empty sentences list and set abstained=true. Never use outside knowledge."
 )
 
 
@@ -69,11 +70,12 @@ def answer_schema(k: int) -> dict[str, Any]:
     """Build a per-request JSON schema restricting citations to S1..Sk."""
     if k < 1:
         raise ValueError("k must be >= 1 to build answer_schema.")
+    # Order ``sentences`` before ``abstained`` so constrained decoding commits to
+    # evidence before deciding whether to abstain (avoids premature abstention).
     return {
         "type": "object",
-        "required": ["abstained", "sentences"],
+        "required": ["sentences", "abstained"],
         "properties": {
-            "abstained": {"type": "boolean"},
             "sentences": {
                 "type": "array",
                 "items": {
@@ -91,6 +93,7 @@ def answer_schema(k: int) -> dict[str, Any]:
                     },
                 },
             },
+            "abstained": {"type": "boolean"},
         },
     }
 
