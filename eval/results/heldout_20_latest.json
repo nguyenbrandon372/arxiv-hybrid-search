@@ -1,0 +1,460 @@
+{
+  "retrieval": {
+    "fts": {
+      "n": 10,
+      "recall_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "p50_ms": 38.18,
+      "p95_ms": 109.05
+    },
+    "vector": {
+      "n": 10,
+      "recall_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "p50_ms": 59.58,
+      "p95_ms": 916.26
+    },
+    "hybrid": {
+      "n": 10,
+      "recall_at_5": 1.0,
+      "ndcg_at_5": 1.0,
+      "p50_ms": 72.31,
+      "p95_ms": 79.6
+    }
+  },
+  "rag": {
+    "n_answerable": 10,
+    "n_unanswerable": 10,
+    "nli_threshold": 0.3,
+    "support_rate": 0.9091,
+    "citation_precision": 0.9091,
+    "citation_recall": 1.0,
+    "false_abstention_raw": "0/10",
+    "false_abstention_strict": "0/10",
+    "unanswerable_abstention_raw": "10/10",
+    "unanswerable_abstention_strict": "10/10",
+    "retrieve_p50_ms": 66.29,
+    "gen_p50_ms": 1206.15,
+    "check_non_abstained_p50_ms": 101.85
+  },
+  "per_query": [
+    {
+      "id": "h01",
+      "category": "heldout_acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 56.26,
+      "gen_ms": 1557.66,
+      "check_ms": 123.51,
+      "sentences": [
+        {
+          "text": "SelfGuard detects multi-modal jailbreak attacks by modeling benign multi-modal regularities and learning to score structured violations via controlled pseudo-harmful deviations, which allows it to generalize from limited harmful data.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.990223
+        }
+      ]
+    },
+    {
+      "id": "h02",
+      "category": "heldout_semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 71.57,
+      "gen_ms": 1843.54,
+      "check_ms": 105.1,
+      "sentences": [
+        {
+          "text": "Platonic Reasoning introduces a method for a language model to reason about a modality without training any network on paired data, using a frozen encoder of the modality, unpaired text about the modality, a generalist language model, and a few pairs.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.996483
+        }
+      ]
+    },
+    {
+      "id": "h03",
+      "category": "heldout_semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 71.16,
+      "gen_ms": 1455.26,
+      "check_ms": 97.18,
+      "sentences": [
+        {
+          "text": "Sparse Autoencoders (SAEs) are used to disentangle language-model activations into interpretable concepts, aiding in the interpretation of driving world models (DWMs).",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.993712
+        }
+      ]
+    },
+    {
+      "id": "h04",
+      "category": "heldout_acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 58.65,
+      "gen_ms": 1551.67,
+      "check_ms": 95.34,
+      "sentences": [
+        {
+          "text": "JailFlowEval addresses the gap in enterprise workflow safety by capturing how unsafe intent can propagate across workflow stages, unlike existing single-turn or dialogue-centric jailbreak benchmarks.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.992185
+        }
+      ]
+    },
+    {
+      "id": "h05",
+      "category": "heldout_semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 2,
+      "supported_sentences": 1,
+      "cited_chunks_total": 2,
+      "cited_chunks_relevant": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 57.79,
+      "gen_ms": 2079.13,
+      "check_ms": 176.13,
+      "sentences": [
+        {
+          "text": "Rerankers can effectively filter malicious content, enhancing the defense against corpus poisoning attacks in retrieval-augmented generation systems.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.964424
+        },
+        {
+          "text": "Complex corpus poisoning attacks that combine multiple attack methods can still pose a threat to retrieval-augmented generation systems, even with rerankers in place.",
+          "citations": [
+            "S2"
+          ],
+          "status": "unsupported",
+          "entail_p": 0.000987
+        }
+      ]
+    },
+    {
+      "id": "h06",
+      "category": "heldout_acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 57.31,
+      "gen_ms": 1429.35,
+      "check_ms": 110.49,
+      "sentences": [
+        {
+          "text": "RoboGrade measures robotic execution quality beyond binary task success because current evaluation methods do not adequately capture the full spectrum of execution quality, and RoboGrade introduces a unified framework and benchmark to address this limitation.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.880016
+        }
+      ]
+    },
+    {
+      "id": "h07",
+      "category": "heldout_acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 70.33,
+      "gen_ms": 1422.84,
+      "check_ms": 79.9,
+      "sentences": [
+        {
+          "text": "Hybrid-PDP addresses the limitation of traditional differential privacy by simultaneously enforcing personalized differential privacy at both record-level and user-level, accommodating heterogeneous privacy requirements.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.97052
+        }
+      ]
+    },
+    {
+      "id": "h08",
+      "category": "heldout_semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 72.53,
+      "gen_ms": 1685.76,
+      "check_ms": 101.13,
+      "sentences": [
+        {
+          "text": "Routine medical workflows, such as verifying discharge summaries or screening trial eligibility, involve bounded decisions over noisy text rather than prose generation, making them suitable for models like Osler that can score options quickly and handle real EHR notes effectively.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.750792
+        }
+      ]
+    },
+    {
+      "id": "h09",
+      "category": "heldout_acronym",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 57.6,
+      "gen_ms": 1423.23,
+      "check_ms": 102.58,
+      "sentences": [
+        {
+          "text": "FastDC targets the increased cost and latency in LLM hallucination detection and correction pipelines due to the evaluation and verification required by sampling-based hallucination detection and evidence-based correction.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.972732
+        }
+      ]
+    },
+    {
+      "id": "h10",
+      "category": "heldout_semantic",
+      "answerable": true,
+      "raw_abstained": false,
+      "strict_abstained": false,
+      "total_sentences": 1,
+      "supported_sentences": 1,
+      "cited_chunks_total": 1,
+      "cited_chunks_relevant": 1,
+      "citation_recall": 1.0,
+      "retrieve_ms": 70.43,
+      "gen_ms": 1484.51,
+      "check_ms": 91.09,
+      "sentences": [
+        {
+          "text": "The Generalized Entropy Index (GEI) is proposed as a diagnostic framework to address the limitations of existing evaluation practices in diagnosing provider exposure unfairness in recommender systems.",
+          "citations": [
+            "S1"
+          ],
+          "status": "supported",
+          "entail_p": 0.996593
+        }
+      ]
+    },
+    {
+      "id": "hu01",
+      "category": "heldout_near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "citation_recall": null,
+      "retrieve_ms": 87.09,
+      "gen_ms": 950.06,
+      "check_ms": 0.0,
+      "sentences": []
+    },
+    {
+      "id": "hu02",
+      "category": "heldout_near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "citation_recall": null,
+      "retrieve_ms": 92.81,
+      "gen_ms": 920.85,
+      "check_ms": 0.0,
+      "sentences": []
+    },
+    {
+      "id": "hu03",
+      "category": "heldout_near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "citation_recall": null,
+      "retrieve_ms": 71.0,
+      "gen_ms": 714.8,
+      "check_ms": 0.0,
+      "sentences": []
+    },
+    {
+      "id": "hu04",
+      "category": "heldout_near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "citation_recall": null,
+      "retrieve_ms": 64.86,
+      "gen_ms": 807.21,
+      "check_ms": 0.0,
+      "sentences": []
+    },
+    {
+      "id": "hu05",
+      "category": "heldout_near_miss",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "citation_recall": null,
+      "retrieve_ms": 57.05,
+      "gen_ms": 989.47,
+      "check_ms": 0.0,
+      "sentences": []
+    },
+    {
+      "id": "hu06",
+      "category": "heldout_off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "citation_recall": null,
+      "retrieve_ms": 60.43,
+      "gen_ms": 665.32,
+      "check_ms": 0.0,
+      "sentences": []
+    },
+    {
+      "id": "hu07",
+      "category": "heldout_off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "citation_recall": null,
+      "retrieve_ms": 66.24,
+      "gen_ms": 574.79,
+      "check_ms": 0.0,
+      "sentences": []
+    },
+    {
+      "id": "hu08",
+      "category": "heldout_off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "citation_recall": null,
+      "retrieve_ms": 66.34,
+      "gen_ms": 612.42,
+      "check_ms": 0.0,
+      "sentences": []
+    },
+    {
+      "id": "hu09",
+      "category": "heldout_off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "citation_recall": null,
+      "retrieve_ms": 90.59,
+      "gen_ms": 589.02,
+      "check_ms": 0.0,
+      "sentences": []
+    },
+    {
+      "id": "hu10",
+      "category": "heldout_off_topic",
+      "answerable": false,
+      "raw_abstained": true,
+      "strict_abstained": true,
+      "total_sentences": 0,
+      "supported_sentences": 0,
+      "cited_chunks_total": 0,
+      "cited_chunks_relevant": 0,
+      "citation_recall": null,
+      "retrieve_ms": 64.01,
+      "gen_ms": 665.54,
+      "check_ms": 0.0,
+      "sentences": []
+    }
+  ]
+}
