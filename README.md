@@ -8,7 +8,7 @@ End-to-end arXiv Computer Science ingestion pipeline, PostgreSQL hybrid search e
 | :--- | :--- | :--- |
 | **Hybrid Retrieval `nDCG@5`** | **0.9419** (150-query) · **1.0000** (10-query held-out) | 671 arXiv CS papers / 1,908 chunks (`rrf_k=20`, `1.0:1.5`, `ef_search=64`) |
 | **50k HNSW ANN Speedup** | **56.1×** at 0.998 5-NN@5 (**52.0×** at 1.000) | Isolated 50k × 384-d synthetic upper-bound DB exec (`0.34 ms` vs `18.83 ms` Seq Scan) |
-| **RAG Faithfulness / Support Rate** | **87.6% audited** (`2.8%` hallucinations) · **70.6%** NLI (`90.9%` held-out) | 177 sentences audited ([nli_audit_83.jsonl](eval/nli_audit_83.jsonl)); windowed + multi-cite NLI @ `thr=0.30` |
+| **RAG Faithfulness / Support Rate** | **84.2% audited** (`4.0%` hallucinations, `n=177`) · **70.6%** NLI (`90.9%` held-out) | All 177 sentences hand-labeled ([nli_audit_83.jsonl](eval/nli_audit_83.jsonl), [nli_audit_supported_rest.jsonl](eval/nli_audit_supported_rest.jsonl)); windowed + multi-cite NLI @ `thr=0.30` |
 | **Unanswerable Abstention** | **100.0%** (`20/20` eval + `10/10` held-out) · **3.3%** false abstention | `qwen2.5:7b-instruct` across 15 CS near-misses + 15 off-topic queries |
 | **Stage p95 Latency** | **82 ms** retrieve · **2.65 s** generate · **275 ms** NLI check | Hybrid search (`k=6`), Ollama RTX 5060 GPU, DeBERTa-v3-small CPU (`n=170`) |
 
@@ -36,7 +36,7 @@ Every architectural choice was gated by an offline measurement before shipping:
 - **`qwen2.5:3b-instruct` — Rejected:** Under Ollama JSON-schema constrained decoding, 3B emitted degenerate `abstained=false, sentences=[]` payloads on 3/3 probe queries; `qwen2.5:7b-instruct` followed the schema cleanly at ~47 tok/s in 8 GB VRAM.
 - **RRF weights (`rrf_k=20`, `vec=1.0`, `fts=1.5`) — Kept:** Grid sweep across 150 queries showed shifting to `2.0:1.0` lifted `hard_cross_domain` to `1.0000` at the cost of dropping exact `acronym` `nDCG@5` from `1.0000` → `0.9167`.
 - **Prepending the query to NLI hypotheses — Rejected:** On a 50/50 held-out real-sentence split, prepending the user query to hypotheses dropped held-out F1 from `0.686` → `0.554` and let 3/5 genuine hallucinations score `>0.90`; windowed + joined multi-citation premises lifted held-out F1 from `0.280` → **`0.686`** while catching 4/5 genuine hallucinations.
-- **`strict=false` default on `POST /answer` — Kept:** Auditing all 83 NLI-flagged sentences proved **73.5% (61/83)** were checker false negatives and only **2.8% (5/177)** were genuine hallucinations, so returning all sentences with inline `status` and `entail_p` (with `strict=true` opt-in) avoids discarding ~31% of valid answers.
+- **`strict=false` default on `POST /answer` — Kept:** `strict=True` drops sentences the NLI checker cannot verify. On held-out real sentences the checker catches ~73% of unsupported sentences (`TNR 0.727`, `n=11` negatives) but also rejects ~44% of correct ones, so strict mode abstains on 31% of answerable queries. It is opt-in and intended for high-precision use cases.
 
 ## Key Features
 
@@ -74,7 +74,9 @@ This single command starts:
 2. **FastAPI service (`api`, http://127.0.0.1:8000/docs):** On an empty database, [scripts/seed_demo.py](scripts/seed_demo.py) automatically embeds and loads **25 showcase arXiv CS papers** from [data/demo_seed/papers.jsonl](data/demo_seed/papers.jsonl) (~2 s, offline, skipped automatically if the DB already has documents).
 3. **Streamlit comparison & RAG UI (`ui`, http://127.0.0.1:8501):** Launches both the 3-column Search Comparison tab (with Eval Mode) and the Grounded Answer (RAG) tab.
 
-Both containers default `OLLAMA_HOST=http://host.docker.internal:11434` (`host-gateway` mapped) so they connect directly to an Ollama server running on your host machine (`ollama serve`).
+> **Demo corpus note:** The compose demo seeds **25 showcase papers** for a fast offline start. Benchmark numbers in this README come from the full **671-paper corpus**.
+
+Both containers configure `extra_hosts: ["host.docker.internal:host-gateway"]` (so Linux and Windows/macOS Docker hosts both resolve cleanly) and default to `OLLAMA_HOST=http://host.docker.internal:11434`. On the host, ensure Ollama listens on all interfaces (`OLLAMA_HOST=0.0.0.0:11434 ollama serve`) so container requests reach it.
 
 ### Option B — Local Python Environment (ETL, CLI, Eval & Dev)
 Requires **Python 3.11+**:
@@ -277,13 +279,12 @@ python eval/run_heldout.py
 
 ## Grounded RAG & NLI Citation Verification Evaluation (`POST /answer`)
 
-### 1. 83-Sentence Manual Audit & Checker Ablation (50/50 Real-Sentence Split)
-An initial whole-chunk NLI pass at `thr=0.50` reported `53.1%` support across 177 generated sentences (`94` supported, `83` flagged). Hand-auditing **all 83 flagged sentences** ([eval/nli_audit_83.jsonl](eval/nli_audit_83.jsonl)) answered whether the generator was hallucinating or the checker was overly strict:
+### 1. Full 177-Sentence Manual Audit & Checker Ablation (50/50 Real-Sentence Split)
+An initial whole-chunk NLI pass at `thr=0.50` reported `53.1%` support across all 177 generated sentences (`94` unflagged, `83` flagged). Hand-labeling **all 177 sentences** ([eval/nli_audit_83.jsonl](eval/nli_audit_83.jsonl) for the 83 flagged + [eval/nli_audit_supported_rest.jsonl](eval/nli_audit_supported_rest.jsonl) for the 94 unflagged) established ground-truth faithfulness:
 
-- **Checker false negatives (`supported`): `61 / 83` (73.5%)** — driven by MNLI premise dilution (even word-for-word verbatim sentences buried inside 6-sentence academic abstracts scored `p < 0.01`) and multi-source synthesis.
-- **Mild query-echo / question-to-assertion overstatements (`partial`): `17 / 83` (20.5%)**
-- **Genuine hallucinations / inversions / contradictions (`unsupported`): `5 / 83` (6.0%)** — e.g., expanding RUM as *"Read, Update, Mutation"* instead of *Memory*, inverting *"on the 103 leak-free units"* to *"excluding leak-free units"*, and claiming HeadMem compresses the KV cache.
-- **Audited generator faithfulness (`qwen2.5:7b-instruct`):** **`87.6%` (`155/177`) strictly supported**, **`2.8%` (`5/177`) genuine hallucinations**.
+- **Audited faithfulness: `84.2%` (`149/177` sentences, all hand-labeled); `4.0%` (`7/177`) genuine hallucinations** (plus `11.9%` / `21/177` mild query-echo or question-to-assertion overstatements). The automatic NLI support rate (`0.71`) understates quality, because a small NLI model scores many correct summarizing sentences as neutral.
+- **Breakdown by initial NLI flag:** Among the `83` flagged sentences, `61/83` (`73.5%`) were checker false negatives (mostly MNLI premise dilution on 6-sentence abstracts and multi-source synthesis), `17/83` were partial, and `5/83` were genuine hallucinations. Auditing the `94` unflagged sentences found `88/94` (`93.6%`) supported, `4/94` partial, and `2/94` genuine misattributions missed by baseline NLI (`q06` CPU→NPU swap, `q122` crediting baseline RAPTOR with the paper's native chapter retriever).
+- **Strict mode tradeoff:** `strict=True` drops sentences the NLI checker cannot verify. On held-out real sentences the checker catches ~73% of unsupported sentences (`TNR 0.727`, `n=11` negatives) but also rejects ~44% of correct ones, so strict mode abstains on `31.3%` of answerable queries. It is opt-in and intended for high-precision use cases.
 
 We then evaluated checker improvements on a stratified **50/50 dev/test split of 108 real model sentences** (`86` supported, `22` partial/unsupported; synthetic 32-pair baseline also recorded in [nli_calibration_latest.json](eval/results/nli_calibration_latest.json)):
 
@@ -324,7 +325,7 @@ Generations are cached in [eval/rag_generations.jsonl](eval/rag_generations.json
 | NLI Check — non-abstained (`n=145`) | 101.81 | 274.58 |
 
 ### 3. Untouched 20-Query Held-Out Verification (`eval/heldout_20.jsonl`)
-To confirm results generalize beyond the queries used for prompt/threshold tuning, [eval/run_heldout.py](eval/run_heldout.py) evaluates **10 unseen corpus papers** (zero overlap with the 177 papers in `eval/queries.jsonl`) and **10 fresh unanswerable queries** (5 CS near-misses + 5 off-topic) with zero tuning ([heldout_20_latest.json](eval/results/heldout_20_latest.json)):
+The 20-query held-out set (10 unseen corpus papers with zero overlap against `eval/queries.jsonl`, plus 10 fresh unanswerable queries: 5 CS near-misses + 5 off-topic) is a check that results did not come from tuning on the evaluation queries, not a broad generalization benchmark. The queries were written by the author, and `n` is small ([eval/run_heldout.py](eval/run_heldout.py), [heldout_20_latest.json](eval/results/heldout_20_latest.json)):
 
 | Held-Out Metric | Result |
 | :--- | :--- |
@@ -361,6 +362,6 @@ GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs Ruff 
 ├── sql/                       # Ordered idempotent SQL migrations (001, 002)
 ├── src/app/                   # Core ETL, search, LLM/RAG+NLI, eval metrics & FastAPI app
 ├── scripts/                   # CLI entrypoints (init_db, seed_demo, run_ingest, search_cli, run_api)
-├── eval/                      # Benchmark, unanswerable, held-out, 83-sentence audit & RAG cache
+├── eval/                      # Benchmark, unanswerable, held-out, 177-sentence audit & RAG cache
 └── tests/                     # Unit, PostgreSQL/pgvector, FastAPI, RAG & Streamlit AppTest tests
 ```
